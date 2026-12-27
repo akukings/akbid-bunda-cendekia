@@ -61,6 +61,70 @@
                 </div>
             @endif
 
+            {{-- Hero Beranda --}}
+            <div class="flex flex-col gap-4 border-b border-outline-variant pb-5 lg:pb-6">
+                <div class="flex flex-col gap-1">
+                    <h2 class="font-headline text-headline-sm text-on-surface">Hero Beranda</h2>
+                    <p class="font-body text-body-md text-on-surface-variant">Atur badge, judul, deskripsi dan foto utama yang tampil paling atas di halaman beranda.</p>
+                </div>
+
+                <label class="flex flex-col gap-1">
+                    <span class="{{ $labelClass }}">Badge Hero</span>
+                    <input type="text" name="hero_badge" value="{{ old('hero_badge', $profile->hero_badge) }}" maxlength="180" @class([$inputBase, 'border-error' => $errors->has('hero_badge'), 'border-outline-variant' => ! $errors->has('hero_badge')])>
+                    @error('hero_badge')<span class="font-label text-label-sm text-error">{{ $message }}</span>@enderror
+                </label>
+
+                <label class="flex flex-col gap-1">
+                    <span class="{{ $labelClass }}">Judul Hero</span>
+                    <input type="text" name="hero_title" value="{{ old('hero_title', $profile->hero_title) }}" maxlength="220" @class([$inputBase, 'border-error' => $errors->has('hero_title'), 'border-outline-variant' => ! $errors->has('hero_title')])>
+                    @error('hero_title')<span class="font-label text-label-sm text-error">{{ $message }}</span>@enderror
+                </label>
+
+                <label class="flex flex-col gap-1">
+                    <span class="{{ $labelClass }}">Deskripsi Hero</span>
+                    <textarea name="hero_description" rows="3" maxlength="1000" @class([$inputBase, 'border-error' => $errors->has('hero_description'), 'border-outline-variant' => ! $errors->has('hero_description')])>{{ old('hero_description', $profile->hero_description) }}</textarea>
+                    @error('hero_description')<span class="font-label text-label-sm text-error">{{ $message }}</span>@enderror
+                </label>
+
+                <div class="flex flex-col gap-1.5" x-data="imageUpload(@js($profile->hero_image_url), @js(old('remove_hero_image') === '1'), 16 / 9)">
+                    <span class="{{ $labelClass }}">Foto Hero</span>
+                    <label for="hero_image" @dragover.prevent="dragOver = true" @dragleave.prevent="dragOver = false" @drop.prevent="dragOver = false; handleDrop($event)" :class="dragOver ? 'border-primary bg-primary-container/40' : 'border-outline-variant bg-surface-container-low'" class="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed p-5 text-center transition-colors duration-150 focus-within:ring-2 focus-within:ring-primary hover:border-primary">
+                        <input id="hero_image" type="file" name="hero_image" accept="image/jpeg,image/png,image/webp" x-ref="input" @change="handleInput($event)" class="sr-only">
+                        <x-icon name="cloud_upload" class="text-[28px] text-primary" />
+                        <span class="font-label text-label-lg text-on-surface">Pilih atau seret foto hero ke sini</span>
+                        <span class="font-label text-label-sm text-on-surface-variant">Format JPG, PNG, atau WebP, maksimal 2 MB</span>
+                        <span x-show="fileName" x-cloak class="font-mono text-mono-sm text-primary" x-text="fileName"></span>
+                    </label>
+                    <p x-show="fileError" x-cloak role="alert" class="font-label text-label-sm text-error" x-text="fileError"></p>
+                    @error('hero_image')<span class="font-label text-label-sm text-error">{{ $message }}</span>@enderror
+                    @include('pages.admin.partials.image-crop-editor')
+                    <input type="hidden" name="remove_hero_image" :value="removeExisting ? '1' : '0'">
+                    <div x-show="!isAdjusting && (preview || (existing && !removeExisting))" x-cloak class="mt-1 flex flex-col gap-2">
+                        <span class="font-label text-label-sm text-on-surface-variant" x-text="preview ? 'Pratinjau foto hero baru' : 'Foto hero saat ini'">Foto hero saat ini</span>
+                        <div class="relative aspect-video w-full max-w-64 overflow-hidden rounded-[8px] border border-outline-variant bg-surface-container-low">
+                            <template x-if="preview"><img :src="preview" alt="Pratinjau foto hero baru" class="h-full w-full object-cover"></template>
+                            <template x-if="!preview && existing && !removeExisting"><img :src="existing" alt="Foto hero saat ini" class="h-full w-full object-cover"></template>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" x-show="preview || (existing && !removeExisting)" @click="startAdjust()" class="inline-flex w-fit items-center gap-1.5 rounded-[8px] border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-label text-label-md text-primary hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                <x-icon name="crop" class="text-[16px]" /><span x-text="preview ? 'Sesuaikan Lagi' : 'Sesuaikan Foto Saat Ini'">Sesuaikan Foto</span>
+                            </button>
+                            <button type="button" x-show="preview" x-cloak @click="clearSelection()" class="inline-flex w-fit items-center gap-1.5 rounded-[8px] border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-label text-label-md text-on-surface-variant hover:border-error hover:text-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">
+                                <x-icon name="close" class="text-[16px]" /><span>Batalkan pilihan foto</span>
+                            </button>
+                            @if ($profile->hasUploadedHeroImage())
+                                <button type="button" x-show="existing && !preview && !removeExisting" @click="removeExisting = true" class="inline-flex w-fit items-center gap-1.5 rounded-[8px] border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-label text-label-md text-error hover:border-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">
+                                    <x-icon name="delete" class="text-[16px]" /><span>Hapus foto hero saat ini</span>
+                                </button>
+                                <button type="button" x-show="removeExisting && !preview" x-cloak @click="removeExisting = false" class="inline-flex w-fit items-center gap-1.5 rounded-[8px] border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-label text-label-md text-primary hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                    <x-icon name="restart_alt" class="text-[16px]" /><span>Batalkan hapus foto</span>
+                                </button>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             {{-- Sambutan Direktur --}}
             <div class="flex flex-col gap-4 border-b border-outline-variant pb-5 lg:pb-6">
                 <div class="flex flex-col gap-1">

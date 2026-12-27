@@ -17,6 +17,13 @@ class CampusProfileRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'hero_badge' => ['nullable', 'string', 'max:180'],
+            'hero_title' => ['nullable', 'string', 'max:220'],
+            'hero_description' => ['nullable', 'string', 'max:1000'],
+            'hero_primary_label' => ['nullable', 'string', 'max:120'],
+            'hero_secondary_label' => ['nullable', 'string', 'max:120'],
+            'hero_image' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'remove_hero_image' => ['nullable', 'boolean'],
             'greeting_label' => ['required', 'string', 'max:120'],
             'greeting_title' => ['required', 'string', 'max:180'],
             'greeting' => ['required', 'string', 'max:3000'],
@@ -43,6 +50,9 @@ class CampusProfileRequest extends FormRequest
     {
         return [
             'greeting_label.required' => 'Label sambutan wajib diisi.',
+            'hero_image.mimes' => 'Format foto hero harus JPG, PNG, atau WebP.',
+            'hero_image.max' => 'Ukuran foto hero maksimal 2 MB.',
+            'hero_image.uploaded' => 'Foto hero gagal diunggah. Pastikan ukurannya tidak melebihi 2 MB.',
             'greeting_title.required' => 'Judul sambutan wajib diisi.',
             'greeting.required' => 'Teks sambutan direktur wajib diisi.',
             'greeting.max' => 'Teks sambutan direktur terlalu panjang.',
@@ -70,6 +80,12 @@ class CampusProfileRequest extends FormRequest
     public function attributes(): array
     {
         return [
+            'hero_badge' => 'label hero',
+            'hero_title' => 'judul hero',
+            'hero_description' => 'deskripsi hero',
+            'hero_primary_label' => 'label tombol utama hero',
+            'hero_secondary_label' => 'label tombol kedua hero',
+            'hero_image' => 'foto hero',
             'greeting_label' => 'label sambutan',
             'greeting_title' => 'judul sambutan',
             'greeting' => 'sambutan direktur',

@@ -19,9 +19,10 @@
             @php
                 $navItems = [
                     ['label' => 'Beranda', 'href' => route('home'), 'active' => request()->routeIs('home')],
-                    ['label' => 'Program Studi', 'href' => route('home').'#program-studi', 'active' => false],
+                    ['label' => 'Berita', 'href' => route('news.index'), 'active' => request()->routeIs('news.*')],
+                    ['label' => 'Pengumuman', 'href' => route('announcements.index'), 'active' => request()->routeIs('announcements.*')],
                     ['label' => 'Pengabdian', 'href' => route('community-services.index'), 'active' => request()->routeIs('community-services.*')],
-                    ['label' => 'Berita', 'href' => route('news.index'), 'active' => request()->routeIs('news.*', 'announcements.*')],
+                    ['label' => 'Program Studi', 'href' => route('home').'#program-studi', 'active' => false],
                     ['label' => 'Fasilitas', 'href' => route('home').'#fasilitas', 'active' => false],
                 ];
             @endphp

@@ -27,16 +27,16 @@
             <div class="flex flex-col gap-4 lg:col-span-6 lg:gap-6">
                 <div>
                     <span class="inline-flex items-center rounded-full bg-secondary-container px-3 py-1 font-label text-label-sm text-on-secondary-container">
-                        Terakreditasi Baik Sekali • PMB 2026/2027
+                        {{ $profile->hero_badge ?: 'Terakreditasi Baik Sekali • PMB 2026/2027' }}
                     </span>
                 </div>
 
                 <h1 class="font-headline text-display-lg-mobile text-on-surface text-balance lg:text-display-lg">
-                    Mencetak Bidan Profesional, Hangat, dan Berintegritas
+                    {{ $profile->hero_title ?: 'Mencetak Bidan Profesional, Hangat, dan Berintegritas' }}
                 </h1>
 
                 <p class="font-body text-body-md text-on-surface-variant text-pretty lg:text-body-lg">
-                    Akademi Kebidanan Bunda Cendekia menghadirkan pendidikan vokasi D-III Kebidanan berbasis praktik klinis modern dan pengabdian nyata bagi kesehatan ibu dan anak di Indonesia.
+                    {{ $profile->hero_description ?: 'Akademi Kebidanan Bunda Cendekia menghadirkan pendidikan vokasi D-III Kebidanan berbasis praktik klinis modern dan pengabdian nyata bagi kesehatan ibu dan anak di Indonesia.' }}
                 </p>
 
                 <div class="flex flex-col gap-2 pt-1 lg:flex-row lg:flex-wrap lg:items-center lg:gap-4 lg:pt-2">
@@ -52,9 +52,9 @@
             <div class="lg:col-span-6">
                 <div class="overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest lg:rounded-xl">
                     <img
-                        src="{{ asset('images/hero_kampus_kebidanan.jpg') }}"
-                        alt="Mahasiswa Akademi Kebidanan Bunda Cendekia berdiskusi di halaman kampus"
-                        class="h-48 w-full object-cover lg:h-[380px]"
+                        src="{{ $profile->hero_image_url }}"
+                        alt="{{ $profile->hero_title ?: 'Kegiatan Akademi Kebidanan Bunda Cendekia' }}"
+                        class="aspect-video w-full object-cover"
                     >
                 </div>
             </div>

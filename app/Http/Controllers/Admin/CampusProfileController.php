@@ -23,8 +23,9 @@ class CampusProfileController extends Controller
         $profile = $this->profile();
         $data = $request->validated();
         $removePhoto = $request->boolean('remove_director_photo');
+        $removeHeroImage = $request->boolean('remove_hero_image');
 
-        unset($data['director_photo'], $data['remove_director_photo']);
+        unset($data['director_photo'], $data['remove_director_photo'], $data['hero_image'], $data['remove_hero_image']);
 
         $oldPhoto = $profile->director_photo;
         $photoChanged = false;
@@ -37,10 +38,25 @@ class CampusProfileController extends Controller
             $photoChanged = true;
         }
 
+        $oldHeroImage = $profile->hero_image;
+        $heroImageChanged = false;
+
+        if ($request->hasFile('hero_image')) {
+            $data['hero_image'] = $request->file('hero_image')->store('campus-profile', 'public');
+            $heroImageChanged = true;
+        } elseif ($removeHeroImage) {
+            $data['hero_image'] = null;
+            $heroImageChanged = true;
+        }
+
         $profile->update($data);
 
         if ($photoChanged && filled($oldPhoto) && ! str_starts_with($oldPhoto, 'images/')) {
             Storage::disk('public')->delete($oldPhoto);
+        }
+
+        if ($heroImageChanged && filled($oldHeroImage) && ! str_starts_with($oldHeroImage, 'images/')) {
+            Storage::disk('public')->delete($oldHeroImage);
         }
 
         return redirect()
@@ -53,6 +69,11 @@ class CampusProfileController extends Controller
         return CampusProfile::query()->firstOrCreate(
             ['id' => 1],
             [
+                'hero_badge' => 'Terakreditasi Baik Sekali • PMB 2026/2027',
+                'hero_title' => 'Mencetak Bidan Profesional, Hangat, dan Berintegritas',
+                'hero_description' => 'Akademi Kebidanan Bunda Cendekia menghadirkan pendidikan vokasi D-III Kebidanan berbasis praktik klinis modern dan pengabdian nyata bagi kesehatan ibu dan anak di Indonesia.',
+                'hero_primary_label' => 'Jelajahi Program D-III',
+                'hero_secondary_label' => 'Lihat Pengabdian Masyarakat',
                 'greeting_label' => 'Sambutan Direktur Akademi',
                 'greeting_title' => 'Mendidik dengan Ilmu, Melayani dengan Ketulusan Hati',
                 'greeting' => 'Selamat datang di portal resmi Akademi Kebidanan Bunda Cendekia.',

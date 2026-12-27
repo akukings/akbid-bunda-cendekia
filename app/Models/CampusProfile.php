@@ -13,7 +13,15 @@ class CampusProfile extends Model
 
     public const DEFAULT_DIRECTOR_PHOTO = 'images/direktur_potret.jpg';
 
+    public const DEFAULT_HERO_IMAGE = 'images/hero_kampus_kebidanan.jpg';
+
     protected $fillable = [
+        'hero_badge',
+        'hero_title',
+        'hero_description',
+        'hero_primary_label',
+        'hero_secondary_label',
+        'hero_image',
         'greeting',
         'greeting_label',
         'greeting_title',
@@ -49,6 +57,16 @@ class CampusProfile extends Model
     public function getDirectorPhotoUrlAttribute(): string
     {
         return PublicStorage::url($this->director_photo) ?? asset(self::DEFAULT_DIRECTOR_PHOTO);
+    }
+
+    public function getHeroImageUrlAttribute(): string
+    {
+        return PublicStorage::url($this->hero_image) ?? asset(self::DEFAULT_HERO_IMAGE);
+    }
+
+    public function hasUploadedHeroImage(): bool
+    {
+        return PublicStorage::isStored($this->hero_image);
     }
 
     public function hasUploadedDirectorPhoto(): bool
