@@ -1,0 +1,80 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\CommunityService;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class CommunityServicePageTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_daftar_pengabdian_menampilkan_enam_kegiatan_per_halaman(): void
+    {
+        $this->seed();
+
+        $response = $this->get('/pengabdian');
+
+        $response->assertOk();
+        $response->assertViewHas('services', function ($services): bool {
+            return $services->count() === 6
+                && $services->total() === 18
+                && $services->perPage() === 6
+                && $services->lastPage() === 3;
+        });
+
+        $response->assertSee('Daftar Pengabdian Masyarakat');
+
+        $secondPage = $this->get('/pengabdian?page=2');
+        $secondPage->assertOk();
+        $secondPage->assertViewHas('services', fn ($services): bool => $services->currentPage() === 2
+            && $services->count() === 6);
+    }
+
+    public function test_pencarian_dan_filter_status_bekerja_serta_mempertahankan_query(): void
+    {
+        $this->seed();
+
+        $search = $this->get('/pengabdian?q=stunting');
+        $search->assertOk();
+        $search->assertViewHas('services', fn ($services): bool => $services->total() === 2);
+        $search->assertSee('Edukasi Gizi Ibu Hamil &amp; Pencegahan Stunting di Desa Sukamaju', false);
+
+        $doneCount = CommunityService::query()->done()->count();
+        $filtered = $this->get('/pengabdian?status=done');
+        $filtered->assertOk();
+        $filtered->assertViewHas('services', fn ($services): bool => $services->total() === $doneCount
+            && $services->every(fn (CommunityService $service): bool => $service->status === 'done'));
+
+        $combined = $this->get('/pengabdian?q=Posyandu&status=upcoming');
+        $combined->assertOk();
+        $combined->assertViewHas('services', function ($services): bool {
+            return $services->total() > 0
+                && $services->every(fn (CommunityService $service): bool => $service->status === 'upcoming');
+        });
+
+        $empty = $this->get('/pengabdian?q=zzz-tidak-ada');
+        $empty->assertOk();
+        $empty->assertSee('Kegiatan tidak ditemukan');
+    }
+
+    public function test_halaman_detail_pengabdian_tampil_berdasarkan_slug_dan_404_untuk_slug_tidak_ada(): void
+    {
+        $this->seed();
+
+        $service = CommunityService::query()->where('code', 'PKM-2026-04')->firstOrFail();
+
+        $response = $this->get('/pengabdian/'.$service->slug);
+
+        $response->assertOk();
+        $response->assertSee($service->title);
+        $response->assertSee('Informasi Pelaksanaan');
+        $response->assertSee('Latar Belakang &amp; Tujuan', false);
+        $response->assertSee('Rangkaian Kegiatan');
+        $response->assertSee('Skrining antropometri, tekanan darah, dan kadar hemoglobin bagi 45 ibu hamil.');
+        $response->assertSee($service->person_in_charge);
+
+        $this->get('/pengabdian/slug-yang-tidak-ada')->assertNotFound();
+    }
+}
