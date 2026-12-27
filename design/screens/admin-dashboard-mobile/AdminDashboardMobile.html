@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard Mobile — Akademi Kebidanan Bunda Cendekia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="px-page-margin-mobile h-16 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-label-lg text-on-surface leading-tight">Panel Admin</span>
+            <span class="font-label text-label-sm text-secondary">Dashboard</span>
+          </div>
+        </div>
+        <a href="../admin-tambah-kegiatan-mobile/AdminTambahKegiatanMobile.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+          <span>Kegiatan</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 py-gutter-lg px-page-margin-mobile flex flex-col gap-gutter-lg">
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <a href="../admin-tabel-pengabdian-mobile/AdminTabelPengabdianMobile.html" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">Pengabdian</span>
+          <p class="font-headline text-headline-lg text-primary tabular-nums">18</p>
+        </a>
+        <a href="../admin-berita-info-mobile/AdminBeritaInfoMobile.html" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">Berita &amp; Info</span>
+          <p class="font-headline text-headline-lg text-secondary tabular-nums">24</p>
+        </a>
+        <a href="../admin-program-studi-mobile/AdminProgramStudiMobile.html" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">Mahasiswa D-III</span>
+          <p class="font-headline text-headline-lg text-primary tabular-nums">248</p>
+        </a>
+        <a href="../admin-fasilitas-mobile/AdminFasilitasMobile.html" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-variant">Fasilitas</span>
+          <p class="font-headline text-headline-lg text-secondary tabular-nums">6</p>
+        </a>
+      </div>
+
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm text-on-surface">Pengabdian Terbaru</h2>
+          <a href="../admin-tabel-pengabdian-mobile/AdminTabelPengabdianMobile.html" class="font-label text-label-md text-primary">Semua</a>
+        </div>
+        <div class="divide-y divide-outline-variant">
+          <div class="py-2.5 flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-on-surface-variant">PKM-2026-04</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Berlangsung</span>
+            </div>
+            <p class="font-label text-label-lg text-on-surface">Edukasi Gizi Ibu Hamil</p>
+          </div>
+          <div class="py-2.5 flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-on-surface-variant">PKM-2026-05</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Terjadwal</span>
+            </div>
+            <p class="font-label text-label-lg text-on-surface">Skrining Anemia Remaja</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+  </div>
+</body>
+</html>

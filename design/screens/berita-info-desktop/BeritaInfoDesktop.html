@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Berita &amp; Pengumuman — Akademi Kebidanan Bunda Cendekia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Navbar (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-[1240px] mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../beranda-desktop/BerandaDesktop.html" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">health_and_safety</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-surface leading-tight">Akademi Kebidanan</span>
+            <span class="font-label text-label-md text-secondary">Bunda Cendekia</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="flex items-center gap-gutter-xl">
+          <a href="../beranda-desktop/BerandaDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary">Beranda</a>
+          <a href="../program-studi-desktop/ProgramStudiDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary">Program Studi</a>
+          <a href="../daftar-pengabdian-desktop/DaftarPengabdianDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary">Pengabdian</a>
+          <a href="../berita-info-desktop/BeritaInfoDesktop.html" class="font-label text-label-lg text-primary border-b-2 border-primary py-1">Berita</a>
+          <a href="../fasilitas-desktop/FasilitasDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary">Fasilitas</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../login-desktop/LoginDesktop.html" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+            <span>Masuk</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-section">
+      <div class="max-w-[1240px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+
+        <!-- Header -->
+        <div class="flex flex-col gap-gutter-xs border-b border-outline-variant pb-gutter-lg">
+          <span class="font-label text-label-md text-secondary">Kabar &amp; Informasi Resmi</span>
+          <h1 class="font-headline text-display-md text-on-surface">Berita &amp; Pengumuman Kampus</h1>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-2xl">
+            Informasi akademik, prestasi mahasiswa, kerja sama mitra kesehatan, serta pengumuman resmi Akademi Kebidanan Bunda Cendekia.
+          </p>
+        </div>
+
+        <!-- Toolbar Pencarian & Filter -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="relative w-80 flex items-center">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Cari berita atau pengumuman..." aria-label="Cari berita atau pengumuman" class="w-full rounded border border-outline-variant bg-surface pl-9 pr-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" class="px-4 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md">Semua (24)</button>
+            <button type="button" class="px-4 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Berita Kampus</button>
+            <button type="button" class="px-4 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Pengumuman</button>
+            <button type="button" class="px-4 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant font-label text-label-md">Kemahasiswaan</button>
+          </div>
+        </div>
+
+        <!-- Grid Berita + Sidebar Pengumuman -->
+        <div class="grid grid-cols-12 gap-gutter-xl items-start">
+          <div class="col-span-8 flex flex-col gap-gutter-lg">
+            <!-- Featured -->
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden grid grid-cols-12">
+              <div class="col-span-5">
+                <img src="../../images/hero_kampus_kebidanan.jpg" alt="Kelulusan Uji Kompetensi Bidan" class="w-full h-full min-h-[220px] object-cover">
+              </div>
+              <div class="col-span-7 p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Berita Utama</span>
+                    <span class="font-label text-label-sm text-on-surface-variant">14 Oktober 2026</span>
+                  </div>
+                  <h2 class="font-headline text-headline-md text-on-surface">Tingkat Kelulusan Uji Kompetensi Bidan Mencapai 98,4%</h2>
+                  <p class="font-body text-body-md text-on-surface-variant">Sebanyak 62 lulusan angkatan XVII dinyatakan kompeten pada Uji Kompetensi Nasional periode September 2026.</p>
+                </div>
+                <a href="#" class="font-label text-label-lg text-primary hover:underline inline-flex items-center gap-1">Baca Selengkapnya <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
+              </div>
+            </article>
+
+            <div class="grid grid-cols-2 gap-gutter-lg items-stretch">
+              <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-on-surface-variant">08 Oktober 2026 • Kerja Sama</span>
+                  <h3 class="font-headline text-headline-sm text-on-surface">Kerja Sama Praktik Klinik dengan RSUD Sleman</h3>
+                  <p class="font-body text-body-md text-on-surface-variant">Memperluas wahana praktik asuhan persalinan dan neonatus bagi mahasiswa semester akhir.</p>
+                </div>
+                <a href="#" class="font-label text-label-md text-primary hover:underline">Baca Selengkapnya →</a>
+              </article>
+
+              <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-on-surface-variant">01 Oktober 2026 • Akademik</span>
+                  <h3 class="font-headline text-headline-sm text-on-surface">Kuliah Pakar Kegawatdaruratan Maternal</h3>
+                  <p class="font-body text-body-md text-on-surface-variant">Menghadirkan dokter spesialis obstetri dan ginekologi untuk pembekalan praktik klinik.</p>
+                </div>
+                <a href="#" class="font-label text-label-md text-primary hover:underline">Baca Selengkapnya →</a>
+              </article>
+            </div>
+          </div>
+
+          <aside class="col-span-4 bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-on-surface border-b border-outline-variant pb-gutter-sm">Pengumuman Resmi</h2>
+            <div class="flex flex-col divide-y divide-outline-variant">
+              <a href="#" class="py-3 flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Penting</span>
+                  <span class="font-label text-label-sm text-on-surface-variant">20 Okt 2026</span>
+                </div>
+                <h3 class="font-label text-label-lg text-on-surface">Jadwal Pengisian KRS Semester Ganjil 2026/2027</h3>
+              </a>
+              <a href="#" class="py-3 flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Akademik</span>
+                  <span class="font-label text-label-sm text-on-surface-variant">15 Okt 2026</span>
+                </div>
+                <h3 class="font-label text-label-lg text-on-surface">Pendaftaran Beasiswa Yayasan Bunda Cendekia</h3>
+              </a>
+              <a href="#" class="py-3 flex flex-col gap-1">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Kemahasiswaan</span>
+                  <span class="font-label text-label-sm text-on-surface-variant">10 Okt 2026</span>
+                </div>
+                <h3 class="font-label text-label-lg text-on-surface">Pembekalan Praktik Kebidanan Komunitas</h3>
+              </a>
+            </div>
+          </aside>
+        </div>
+
+      </div>
+    </main>
+
+    <footer class="bg-primary text-on-primary py-section border-t border-outline-variant">
+      <div class="max-w-[1240px] mx-auto px-page-margin flex items-center justify-between font-label text-label-sm text-primary-container">
+        <span>© 2026 Akademi Kebidanan Bunda Cendekia. Seluruh hak cipta dilindungi.</span>
+        <span>Jl. Pendidikan Kesehatan No. 45, Sleman, Yogyakarta</span>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program Studi D-III Kebidanan — Akademi Kebidanan Bunda Cendekia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Navbar (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-[1240px] mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../beranda-desktop/BerandaDesktop.html" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">health_and_safety</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-surface leading-tight">Akademi Kebidanan</span>
+            <span class="font-label text-label-md text-secondary">Bunda Cendekia</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="flex items-center gap-gutter-xl">
+          <a href="../beranda-desktop/BerandaDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Beranda</a>
+          <a href="../program-studi-desktop/ProgramStudiDesktop.html" class="font-label text-label-lg text-primary border-b-2 border-primary py-1">Program Studi</a>
+          <a href="../daftar-pengabdian-desktop/DaftarPengabdianDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Pengabdian</a>
+          <a href="../berita-info-desktop/BeritaInfoDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Berita</a>
+          <a href="../fasilitas-desktop/FasilitasDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Fasilitas</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../login-desktop/LoginDesktop.html" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+            <span>Masuk</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Header Program Studi -->
+      <section class="bg-surface-container-low border-b border-outline-variant py-section">
+        <div class="max-w-[1240px] mx-auto px-page-margin grid grid-cols-12 gap-gutter-xl items-center">
+          <div class="col-span-7 flex flex-col gap-gutter-md">
+            <div>
+              <span class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                Terakreditasi Baik Sekali • LAM-PTKes
+              </span>
+            </div>
+            <h1 class="font-headline text-display-lg text-on-surface text-balance">
+              Program Studi D-III Kebidanan
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
+              Mempersiapkan ahli madya kebidanan (A.Md.Keb.) yang terampil dalam asuhan kebidanan fisiologis, kegawatdaruratan maternal-neonatal, serta pendampingan kesehatan ibu dan anak di komunitas.
+            </p>
+          </div>
+          <div class="col-span-5 grid grid-cols-2 gap-gutter-md">
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md">
+              <p class="font-headline text-headline-lg text-primary tabular-nums">112 SKS</p>
+              <p class="font-body text-body-md text-on-surface-variant">Total Beban Studi (6 Semester)</p>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md">
+              <p class="font-headline text-headline-lg text-secondary tabular-nums">60%</p>
+              <p class="font-body text-body-md text-on-surface-variant">Praktik Lab &amp; Klinik</p>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md">
+              <p class="font-headline text-headline-lg text-primary tabular-nums">98,4%</p>
+              <p class="font-body text-body-md text-on-surface-variant">Kelulusan UKOM Nasional</p>
+            </div>
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md">
+              <p class="font-headline text-headline-lg text-secondary">A.Md.Keb.</p>
+              <p class="font-body text-body-md text-on-surface-variant">Gelar Lulusan Vokasi</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Struktur Kurikulum per Semester -->
+      <section class="py-section">
+        <div class="max-w-[1240px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-primary">Struktur Kurikulum</span>
+            <h2 class="font-headline text-display-md text-on-surface">Sebaran Mata Kuliah Inti</h2>
+            <p class="font-body text-body-lg text-on-surface-variant max-w-2xl">
+              Dirancang mengacu pada Kurikulum Inti Pendidikan D-III Kebidanan AIPKIND dengan penguatan kebidanan komunitas.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-primary">Semester I &amp; II</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant">38 SKS</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-on-surface">Fondasi Ilmu Kebidanan</h3>
+              <ul class="flex flex-col gap-2 font-body text-body-md text-on-surface-variant">
+                <li>• Anatomi &amp; Fisiologi Reproduksi</li>
+                <li>• Keterampilan Dasar Praktik Kebidanan</li>
+                <li>• Konsep Kebidanan &amp; Etika Profesi</li>
+                <li>• Komunikasi Efektif dalam Pelayanan</li>
+              </ul>
+            </article>
+
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-primary">Semester III &amp; IV</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant">40 SKS</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-on-surface">Asuhan Kebidanan Klinis</h3>
+              <ul class="flex flex-col gap-2 font-body text-body-md text-on-surface-variant">
+                <li>• Asuhan Kehamilan (Antenatal Care)</li>
+                <li>• Asuhan Persalinan &amp; Bayi Baru Lahir</li>
+                <li>• Asuhan Masa Nifas &amp; Menyusui</li>
+                <li>• Kesehatan Reproduksi &amp; KB</li>
+              </ul>
+            </article>
+
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-secondary">Semester V &amp; VI</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant">34 SKS</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-on-surface">Komunitas &amp; Tugas Akhir</h3>
+              <ul class="flex flex-col gap-2 font-body text-body-md text-on-surface-variant">
+                <li>• Praktik Kebidanan Komunitas (Desa Binaan)</li>
+                <li>• Kegawatdaruratan Maternal &amp; Neonatal</li>
+                <li>• Praktik Klinik Kebidanan Terpadu</li>
+                <li>• Laporan Tugas Akhir (LTA) &amp; OSCE</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Prospek Lulusan & Persyaratan -->
+      <section class="py-section bg-surface-container-low border-y border-outline-variant">
+        <div class="max-w-[1240px] mx-auto px-page-margin grid grid-cols-12 gap-gutter-xl">
+          <div class="col-span-6 bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+            <span class="font-label text-label-md text-primary">Karier Lulusan</span>
+            <h2 class="font-headline text-headline-lg text-on-surface">Prospek Profesi Bidan</h2>
+            <ul class="flex flex-col gap-3 font-body text-body-md text-on-surface-variant">
+              <li class="flex items-start gap-3"><span class="material-symbols-outlined text-[20px] text-primary mt-0.5" aria-hidden="true">check_circle</span><span>Bidan Pelaksana di Rumah Sakit Pemerintah, RS Swasta, dan Puskesmas.</span></li>
+              <li class="flex items-start gap-3"><span class="material-symbols-outlined text-[20px] text-primary mt-0.5" aria-hidden="true">check_circle</span><span>Bidan Desa dan Pengelola Program Kesehatan Ibu &amp; Anak (KIA).</span></li>
+              <li class="flex items-start gap-3"><span class="material-symbols-outlined text-[20px] text-primary mt-0.5" aria-hidden="true">check_circle</span><span>Pendamping Klinik Pratama Kebidanan &amp; Edukator Kesehatan Reproduksi.</span></li>
+            </ul>
+          </div>
+
+          <div class="col-span-6 bg-primary text-on-primary rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="font-label text-label-md text-primary-container">Penerimaan Mahasiswa Baru 2026/2027</span>
+              <h2 class="font-headline text-headline-lg text-on-primary">Persyaratan Pendaftaran</h2>
+              <p class="font-body text-body-md text-primary-container">
+                Terbuka bagi lulusan SMA/MA/SMK Kesehatan dengan tinggi badan minimal 150 cm, sehat jasmani rohani, dan memiliki komitmen pelayanan kesehatan.
+              </p>
+            </div>
+            <div class="flex items-center gap-gutter-md">
+              <a href="../fasilitas-desktop/FasilitasDesktop.html" class="px-5 py-2.5 rounded bg-surface-container-lowest text-primary font-label text-label-lg hover:bg-primary-container">Lihat Fasilitas Kampus</a>
+              <a href="../daftar-pengabdian-desktop/DaftarPengabdianDesktop.html" class="font-label text-label-lg text-on-primary hover:underline">Kegiatan Mahasiswa →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="bg-primary text-on-primary py-section border-t border-outline-variant">
+      <div class="max-w-[1240px] mx-auto px-page-margin flex items-center justify-between font-label text-label-sm text-primary-container">
+        <span>© 2026 Akademi Kebidanan Bunda Cendekia. Seluruh hak cipta dilindungi.</span>
+        <span>Jl. Pendidikan Kesehatan No. 45, Sleman, Yogyakarta</span>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin: Tambah Kegiatan — Akademi Kebidanan Bunda Cendekia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+
+    <!-- Sidebar Admin (Shell Parity) -->
+    <aside class="w-[260px] min-h-screen bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between shrink-0">
+      <div class="flex flex-col">
+        <div class="h-20 px-gutter-lg border-b border-outline-variant flex items-center gap-3">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">health_and_safety</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-label-lg text-on-surface leading-tight">Panel Admin</span>
+            <span class="font-label text-label-sm text-secondary">Bunda Cendekia</span>
+          </div>
+        </div>
+
+        <nav aria-label="Navigasi panel admin" class="p-gutter-md flex flex-col gap-1">
+          <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Ringkasan</span>
+          </a>
+          <a href="#" class="flex items-center justify-between px-3.5 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volunteer_activism</span>
+              <span>Pengabdian</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">18</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">newspaper</span>
+            <span>Berita &amp; Info</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+            <span>Program Studi</span>
+          </a>
+          <a href="#" class="flex items-center gap-3 px-3.5 py-2.5 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apartment</span>
+            <span>Fasilitas</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+        <a href="#" class="flex items-center gap-3 px-3.5 py-2 rounded font-label text-label-md text-error hover:bg-error-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span>Keluar</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Konten Form -->
+    <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-lg max-w-4xl">
+      <div class="flex flex-col gap-gutter-xs">
+        <a href="#" class="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:underline w-fit">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>Kembali ke Daftar Pengabdian</span>
+        </a>
+        <h1 class="font-headline text-headline-lg text-on-surface">Tambah Kegiatan Pengabdian Masyarakat</h1>
+        <p class="font-body text-body-md text-on-surface-variant">Lengkapi rincian kegiatan agar tampil di portal publik setelah disimpan.</p>
+      </div>
+
+      <form class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-lg" action="#" method="post">
+        <div class="grid grid-cols-12 gap-gutter-md">
+          <label class="col-span-8 flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface">Judul Kegiatan</span>
+            <input type="text" placeholder="Contoh: Penyuluhan Kesehatan Ibu Hamil &amp; Pemantauan Gizi" required class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+
+          <label class="col-span-4 flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface">Status Pelaksanaan</span>
+            <select class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+              <option value="terjadwal">Terjadwal</option>
+              <option value="berlangsung">Berlangsung</option>
+              <option value="selesai">Selesai</option>
+              <option value="draf">Draf</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-12 gap-gutter-md">
+          <label class="col-span-4 flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface">Kode Kegiatan</span>
+            <input type="text" value="PKM-2026-08" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+          <label class="col-span-4 flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface">Tanggal Mulai</span>
+            <input type="date" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+          <label class="col-span-4 flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface">Tanggal Selesai</span>
+            <input type="date" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+        </div>
+
+        <div class="grid grid-cols-12 gap-gutter-md">
+          <label class="col-span-6 flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface">Lokasi / Mitra Sasaran</span>
+            <input type="text" placeholder="Contoh: Posyandu Melati, Desa Sukamaju" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+          <label class="col-span-6 flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface">Ketua Tim Pelaksana</span>
+            <input type="text" placeholder="Contoh: Bdn. Rahmawati, S.ST., M.Keb." class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface">Deskripsi &amp; Tujuan Kegiatan</span>
+          <textarea rows="4" placeholder="Tuliskan latar belakang, sasaran peserta, dan rangkaian kegiatan yang akan dilaksanakan..." class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"></textarea>
+        </label>
+
+        <div class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface">Foto Dokumentasi Utama</span>
+          <div class="border border-dashed border-outline-variant rounded-md bg-surface-container-low p-gutter-lg flex flex-col items-center justify-center text-center gap-1.5">
+            <span class="material-symbols-outlined text-[28px] text-primary" aria-hidden="true">cloud_upload</span>
+            <p class="font-label text-label-lg text-on-surface">Pilih atau seret foto kegiatan ke sini</p>
+            <p class="font-label text-label-sm text-on-surface-variant">Format JPG atau PNG, ukuran maksimal 5 MB</p>
+          </div>
+        </div>
+
+        <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-end gap-gutter-sm">
+          <button type="button" class="px-5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-primary font-label text-label-lg hover:bg-primary-container">Batal</button>
+          <button type="submit" class="px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95">Simpan Kegiatan</button>
+        </div>
+      </form>
+    </main>
+
+  </div>
+
+
+</body></html>

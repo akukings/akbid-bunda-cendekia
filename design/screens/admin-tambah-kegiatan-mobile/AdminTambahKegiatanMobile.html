@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambah Kegiatan Mobile — Akademi Kebidanan Bunda Cendekia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Header Kontekstual Mobile -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="px-page-margin-mobile h-16 flex items-center justify-between gap-2">
+        <a href="../admin-tabel-pengabdian-mobile/AdminTabelPengabdianMobile.html" class="inline-flex items-center gap-2 font-label text-label-lg text-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          <span>Tambah Kegiatan</span>
+        </a>
+        <span class="font-label text-label-sm text-on-surface-variant">Panel Admin</span>
+      </div>
+    </header>
+
+    <main class="flex-1 py-gutter-lg px-page-margin-mobile">
+      <form class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md" action="#" method="post">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface">Judul Kegiatan</span>
+          <input
+            type="text"
+            placeholder="Contoh: Penyuluhan Gizi Ibu Hamil"
+            required
+            class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+          >
+        </label>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface">Kode</span>
+            <input type="text" value="PKM-2026-08" class="w-full rounded border border-outline-variant bg-surface px-3 py-2.5 font-mono text-mono-sm text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-md text-on-surface">Status</span>
+            <select class="w-full rounded border border-outline-variant bg-surface px-3 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+              <option value="terjadwal">Terjadwal</option>
+              <option value="berlangsung">Berlangsung</option>
+              <option value="selesai">Selesai</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface">Tanggal Pelaksanaan</span>
+          <input type="date" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface">Lokasi / Mitra Sasaran</span>
+          <input type="text" placeholder="Posyandu Melati, Desa Sukamaju" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface">Ketua Tim Pelaksana</span>
+          <input type="text" placeholder="Bdn. Rahmawati, M.Keb." class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+        </label>
+
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-md text-on-surface">Deskripsi Kegiatan</span>
+          <textarea rows="3" placeholder="Tuliskan tujuan dan rangkaian kegiatan..." class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none"></textarea>
+        </label>
+
+        <div class="pt-gutter-sm border-t border-outline-variant flex flex-col gap-2">
+          <button type="submit" class="w-full px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg">Simpan Kegiatan</button>
+          <button type="button" class="w-full px-5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-primary font-label text-label-lg">Batal</button>
+        </div>
+      </form>
+    </main>
+
+  </div>
+</body>
+</html>

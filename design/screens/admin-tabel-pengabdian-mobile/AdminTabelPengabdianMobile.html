@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Pengabdian Mobile — Akademi Kebidanan Bunda Cendekia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Header Admin Mobile -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="px-page-margin-mobile h-16 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <button type="button" aria-label="Buka menu sidebar admin" class="w-9 h-9 rounded border border-outline-variant bg-surface-container-lowest text-on-surface inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div class="flex flex-col">
+            <span class="font-headline text-label-lg text-on-surface leading-tight">Panel Admin</span>
+            <span class="font-label text-label-sm text-secondary">Data Pengabdian</span>
+          </div>
+        </div>
+        <button type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+          <span>Tambah</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 py-gutter-lg px-page-margin-mobile flex flex-col gap-gutter-md">
+
+      <div class="flex items-center justify-between">
+        <h1 class="font-headline text-headline-md text-on-surface">Kelola Pengabdian</h1>
+        <span class="font-label text-label-sm text-on-surface-variant tabular-nums">18 data</span>
+      </div>
+
+      <!-- Search -->
+      <div class="relative flex items-center">
+        <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+        <input
+          type="search"
+          placeholder="Cari kode atau judul..."
+          aria-label="Cari kegiatan pengabdian"
+          class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-9 pr-3 py-2 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+        >
+      </div>
+
+      <!-- List CRUD Mobile -->
+      <div class="flex flex-col gap-gutter-sm">
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-on-surface-variant">PKM-2026-04</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Berlangsung</span>
+          </div>
+          <h2 class="font-label text-label-lg text-on-surface">Edukasi Gizi Ibu Hamil &amp; Pencegahan Stunting</h2>
+          <p class="font-body text-body-md text-on-surface-variant">Desa Sukamaju • 18 Okt 2026</p>
+          <div class="pt-2 border-t border-outline-variant flex items-center justify-end gap-2">
+            <button type="button" class="px-3 py-1.5 rounded border border-outline-variant text-primary font-label text-label-md">Ubah</button>
+            <button type="button" class="px-3 py-1.5 rounded bg-error-container text-on-error-container font-label text-label-md">Hapus</button>
+          </div>
+        </article>
+
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-on-surface-variant">PKM-2026-05</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Terjadwal</span>
+          </div>
+          <h2 class="font-label text-label-lg text-on-surface">Skrining Anemia &amp; Kesehatan Reproduksi Remaja</h2>
+          <p class="font-body text-body-md text-on-surface-variant">SMAN 2 Kalasan • 29 Okt 2026</p>
+          <div class="pt-2 border-t border-outline-variant flex items-center justify-end gap-2">
+            <button type="button" class="px-3 py-1.5 rounded border border-outline-variant text-primary font-label text-label-md">Ubah</button>
+            <button type="button" class="px-3 py-1.5 rounded bg-error-container text-on-error-container font-label text-label-md">Hapus</button>
+          </div>
+        </article>
+
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-mono text-mono-sm text-on-surface-variant">PKM-2026-03</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Selesai</span>
+          </div>
+          <h2 class="font-label text-label-lg text-on-surface">Pelatihan Pijat Bayi &amp; Konseling ASI Eksklusif</h2>
+          <p class="font-body text-body-md text-on-surface-variant">Puskesmas Depok II • 02 Okt 2026</p>
+          <div class="pt-2 border-t border-outline-variant flex items-center justify-end gap-2">
+            <button type="button" class="px-3 py-1.5 rounded border border-outline-variant text-primary font-label text-label-md">Ubah</button>
+            <button type="button" class="px-3 py-1.5 rounded bg-error-container text-on-error-container font-label text-label-md">Hapus</button>
+          </div>
+        </article>
+      </div>
+
+    </main>
+
+  </div>
+</body>
+</html>

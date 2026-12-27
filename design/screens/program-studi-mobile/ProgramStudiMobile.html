@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program Studi Mobile — Akademi Kebidanan Bunda Cendekia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="px-page-margin-mobile h-16 flex items-center justify-between gap-2">
+        <a href="../beranda-mobile/BerandaMobile.html" class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">health_and_safety</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-label-lg text-on-surface leading-tight">Akbid Bunda Cendekia</span>
+            <span class="font-label text-label-sm text-secondary">Program Studi</span>
+          </div>
+        </a>
+        <a href="../login-mobile/LoginMobile.html" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md">Masuk</a>
+      </div>
+    </header>
+
+    <main class="flex-1 py-section-mobile px-page-margin-mobile flex flex-col gap-gutter-lg">
+
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="inline-flex w-fit items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Terakreditasi Baik Sekali</span>
+        <h1 class="font-headline text-display-md-mobile text-on-surface">Program Studi D-III Kebidanan</h1>
+        <p class="font-body text-body-md text-on-surface-variant">Mempersiapkan ahli madya kebidanan (A.Md.Keb.) yang terampil secara klinis dan berempati.</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-3.5">
+          <p class="font-headline text-headline-md text-primary tabular-nums">112 SKS</p>
+          <p class="font-label text-label-sm text-on-surface-variant">6 Semester</p>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-3.5">
+          <p class="font-headline text-headline-md text-secondary tabular-nums">60%</p>
+          <p class="font-label text-label-sm text-on-surface-variant">Praktik Klinik</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-md text-on-surface">Kurikulum Inti</h2>
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-primary">Semester I &amp; II</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">38 SKS</span>
+          </div>
+          <h3 class="font-headline text-headline-sm text-on-surface">Fondasi Ilmu Kebidanan</h3>
+          <p class="font-body text-body-md text-on-surface-variant">Anatomi reproduksi, keterampilan dasar praktik, dan etika profesi.</p>
+        </article>
+
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-primary">Semester III &amp; IV</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">40 SKS</span>
+          </div>
+          <h3 class="font-headline text-headline-sm text-on-surface">Asuhan Kebidanan Klinis</h3>
+          <p class="font-body text-body-md text-on-surface-variant">Asuhan kehamilan, persalinan, nifas, bayi baru lahir, dan KB.</p>
+        </article>
+
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-secondary">Semester V &amp; VI</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant">34 SKS</span>
+          </div>
+          <h3 class="font-headline text-headline-sm text-on-surface">Komunitas &amp; Tugas Akhir</h3>
+          <p class="font-body text-body-md text-on-surface-variant">Praktik kebidanan komunitas, kegawatdaruratan maternal, dan OSCE.</p>
+        </article>
+      </div>
+
+      <div class="bg-primary text-on-primary rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-on-primary">PMB 2026/2027 Dibuka</h2>
+        <p class="font-body text-body-md text-primary-container">Terbuka untuk lulusan SMA/MA/SMK Kesehatan.</p>
+        <a href="../fasilitas-mobile/FasilitasMobile.html" class="w-fit px-4 py-2 rounded bg-surface-container-lowest text-primary font-label text-label-md">Lihat Fasilitas</a>
+      </div>
+
+    </main>
+
+    <footer class="bg-primary text-on-primary py-6 px-page-margin-mobile font-label text-label-sm text-primary-container">
+      © 2026 Akademi Kebidanan Bunda Cendekia
+    </footer>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — Akademi Kebidanan Bunda Cendekia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-[1240px] mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../beranda-desktop/BerandaDesktop.html" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <div class="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">health_and_safety</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-surface leading-tight">Akademi Kebidanan</span>
+            <span class="font-label text-label-md text-secondary">Bunda Cendekia</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="flex items-center gap-gutter-xl">
+          <a href="../beranda-desktop/BerandaDesktop.html" class="font-label text-label-lg text-primary border-b-2 border-primary py-1">Beranda</a>
+          <a href="../program-studi-desktop/ProgramStudiDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Program Studi</a>
+          <a href="../daftar-pengabdian-desktop/DaftarPengabdianDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Pengabdian</a>
+          <a href="../berita-info-desktop/BeritaInfoDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Berita</a>
+          <a href="../fasilitas-desktop/FasilitasDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Fasilitas</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <a
+            href="../login-desktop/LoginDesktop.html"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+          >
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg">Masuk</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Hero Section -->
+      <section class="bg-surface-container-low border-b border-outline-variant py-section">
+        <div class="max-w-[1240px] mx-auto px-page-margin grid grid-cols-12 gap-gutter-xl items-center">
+          <div class="col-span-6 flex flex-col gap-gutter-lg">
+            <div>
+              <span data-component-id="badge-accent" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                <span data-design-text-token="label-sm">Terakreditasi Baik Sekali • PMB 2026/2027</span>
+              </span>
+            </div>
+            <h1 class="font-headline text-display-lg text-on-surface text-balance">
+              Mencetak Bidan Profesional, Hangat, dan Berintegritas
+            </h1>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty max-w-prose">
+              Akademi Kebidanan Bunda Cendekia menghadirkan pendidikan vokasi D-III Kebidanan berbasis praktik klinis modern dan pengabdian nyata bagi kesehatan ibu dan anak di Indonesia.
+            </p>
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <button
+                data-component-id="button-primary"
+                data-component-type="button"
+                data-component-variant="primary"
+                type="button"
+                class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              >
+                <span data-design-text-token="label-lg">Jelajahi Program D-III</span>
+              </button>
+              <button
+                data-component-id="button-secondary"
+                data-component-type="button"
+                data-component-variant="secondary"
+                type="button"
+                class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              >
+                <span data-design-text-token="label-lg">Lihat Pengabdian Masyarakat</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="col-span-6">
+            <div class="rounded-lg overflow-hidden border border-outline-variant bg-surface-container-lowest">
+              <img
+                src="../../images/hero_kampus_kebidanan.jpg"
+                alt="Mahasiswa Akademi Kebidanan Bunda Cendekia berdiskusi di halaman kampus"
+                class="w-full h-[380px] object-cover"
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sambutan Direktur -->
+      <section class="py-section">
+        <div class="max-w-[1240px] mx-auto px-page-margin">
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-xl grid grid-cols-12 gap-gutter-xl items-center">
+            <div class="col-span-4">
+              <div class="rounded-md overflow-hidden border border-outline-variant bg-surface-container">
+                <img
+                  src="../../images/direktur_potret.jpg"
+                  alt="Dr. Hj. Ratna Kusumawardani, S.SiT., M.Keb., Direktur Akademi Kebidanan Bunda Cendekia"
+                  class="w-full h-[340px] object-cover object-top"
+                >
+              </div>
+            </div>
+            <div class="col-span-8 flex flex-col gap-gutter-md">
+              <span class="font-label text-label-md text-secondary">Sambutan Direktur Akademi</span>
+              <h2 class="font-headline text-headline-lg text-on-surface text-balance">
+                Mendidik dengan Ilmu, Melayani dengan Ketulusan Hati
+              </h2>
+              <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+                "Selamat datang di portal resmi Akademi Kebidanan Bunda Cendekia. Kami percaya bahwa bidan bukan sekadar tenaga kesehatan, melainkan pendamping pertama kehidupan yang memadukan ketajaman klinis dengan empati mendalam kepada ibu, bayi, dan keluarga."
+              </p>
+              <p class="font-body text-body-md text-on-surface-variant text-pretty">
+                Melalui kurikulum terpadu dan program pengabdian masyarakat berkelanjutan di desa binaan, mahasiswa dibekali pengalaman lapangan yang matang sejak semester awal.
+              </p>
+              <div class="pt-gutter-sm border-t border-outline-variant">
+                <p class="font-headline text-headline-sm text-on-surface">Dr. Hj. Ratna Kusumawardani, S.SiT., M.Keb.</p>
+                <p class="font-body text-body-md text-on-surface-variant">Direktur Akademi Kebidanan Bunda Cendekia</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Berita & Pengumuman -->
+      <section id="berita" class="py-section bg-surface-container-low border-y border-outline-variant">
+        <div class="max-w-[1240px] mx-auto px-page-margin grid grid-cols-12 gap-gutter-xl">
+          <!-- Berita Terbaru (8 cols) -->
+          <div class="col-span-8 flex flex-col gap-gutter-lg">
+            <div class="flex items-end justify-between">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-primary">Kabar Kampus</span>
+                <h2 class="font-headline text-headline-lg text-on-surface">Berita Terbaru</h2>
+              </div>
+              <a href="../berita-info-desktop/BeritaInfoDesktop.html" class="font-label text-label-lg text-primary hover:underline inline-flex items-center gap-1">
+                <span>Semua Berita</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-2 gap-gutter-lg items-stretch">
+              <!-- COMPONENT: card-interactive -->
+              <a
+                href="../berita-info-desktop/BeritaInfoDesktop.html"
+                data-component-id="card-interactive"
+                data-component-type="card"
+                data-component-variant="interactive"
+                class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary h-full"
+              >
+                <div class="flex flex-col gap-gutter-sm">
+                  <header class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">14 Oktober 2026</span>
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Tingkat Kelulusan Uji Kompetensi Bidan Mencapai 98,4%</h3>
+                  </header>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    Sebanyak 62 lulusan angkatan XVII dinyatakan kompeten pada UKOM Nasional periode September 2026.
+                  </p>
+                </div>
+                <span class="font-label text-label-md text-primary inline-flex items-center gap-1">Baca selengkapnya <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span></span>
+              </a>
+
+              <a
+                href="../berita-info-desktop/BeritaInfoDesktop.html"
+                data-component-id="card-interactive"
+                data-component-type="card"
+                data-component-variant="interactive"
+                class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md transition-colors duration-state-change ease-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary h-full"
+              >
+                <div class="flex flex-col gap-gutter-sm">
+                  <header class="flex flex-col gap-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">08 Oktober 2026</span>
+                    <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Kerja Sama Praktik Klinik dengan RSUD Sleman</h3>
+                  </header>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    Penandatanganan nota kesepahaman untuk memperluas wahana praktik asuhan persalinan dan neonatus mahasiswa.
+                  </p>
+                </div>
+                <span class="font-label text-label-md text-primary inline-flex items-center gap-1">Baca selengkapnya <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span></span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Pengumuman (4 cols) -->
+          <div class="col-span-4 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-secondary">Papan Informasi</span>
+              <h2 class="font-headline text-headline-lg text-on-surface">Pengumuman</h2>
+            </div>
+
+            <div class="bg-surface-container-lowest border border-outline-variant rounded-md divide-y divide-outline-variant">
+              <a href="../berita-info-desktop/BeritaInfoDesktop.html" class="p-gutter-md flex flex-col gap-gutter-xs hover:bg-surface-container-low transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Penting</span>
+                  <span class="font-label text-label-sm text-on-surface-variant">20 Okt 2026</span>
+                </div>
+                <h3 class="font-label text-label-lg text-on-surface">Jadwal Pengisian KRS Semester Ganjil 2026/2027</h3>
+              </a>
+
+              <a href="../berita-info-desktop/BeritaInfoDesktop.html" class="p-gutter-md flex flex-col gap-gutter-xs hover:bg-surface-container-low transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Akademik</span>
+                  <span class="font-label text-label-sm text-on-surface-variant">15 Okt 2026</span>
+                </div>
+                <h3 class="font-label text-label-lg text-on-surface">Pendaftaran Beasiswa Yayasan Bunda Cendekia</h3>
+              </a>
+
+              <a href="../berita-info-desktop/BeritaInfoDesktop.html" class="p-gutter-md flex flex-col gap-gutter-xs hover:bg-surface-container-low transition-colors duration-state-change">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Kemahasiswaan</span>
+                  <span class="font-label text-label-sm text-on-surface-variant">10 Okt 2026</span>
+                </div>
+                <h3 class="font-label text-label-lg text-on-surface">Pembekalan Praktik Kebidanan Komunitas</h3>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kegiatan Pengabdian Masyarakat -->
+      <section id="pengabdian" class="py-section">
+        <div class="max-w-[1240px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex items-end justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-secondary">Tri Dharma Perguruan Tinggi</span>
+              <h2 class="font-headline text-display-md text-on-surface">Kegiatan Pengabdian Masyarakat</h2>
+              <p class="font-body text-body-lg text-on-surface-variant max-w-2xl">
+                Program pendampingan kesehatan ibu, bayi, dan remaja yang dilaksanakan dosen bersama mahasiswa di wilayah binaan.
+              </p>
+            </div>
+            <a href="../daftar-pengabdian-desktop/DaftarPengabdianDesktop.html" class="inline-flex items-center gap-gutter-sm px-5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change shrink-0">
+              <span>Lihat Semua Pengabdian</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Card 1 -->
+            <article
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full"
+            >
+              <div>
+                <img src="../../images/pengabdian_posyandu.jpg" alt="Edukasi Gizi Ibu Hamil di Desa Sukamaju" class="w-full h-44 object-cover">
+                <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+                      <span data-design-text-token="label-sm">Berlangsung</span>
+                    </span>
+                    <span class="font-mono text-mono-sm text-on-surface-variant">PKM-2026-04</span>
+                  </div>
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Edukasi Gizi Ibu Hamil &amp; Pencegahan Stunting</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    Pendampingan menu bergizi seimbang dan pemantauan kadar hemoglobin di Posyandu Melati, Desa Sukamaju.
+                  </p>
+                </div>
+              </div>
+              <footer class="px-gutter-lg py-gutter-md border-t border-outline-variant flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">18 Oktober 2026</span>
+                <a href="../detail-pengabdian-desktop/DetailPengabdianDesktop.html" class="font-label text-label-lg text-primary hover:underline inline-flex items-center gap-1">
+                  <span data-design-text-token="label-lg">Lihat Detail</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Card 2 -->
+            <article
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full"
+            >
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Terjadwal</span>
+                  </span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant">PKM-2026-05</span>
+                </div>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Skrining Anemia &amp; Kesehatan Reproduksi Remaja</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Pemeriksaan hemoglobin gratis dan penyuluhan tablet tambah darah bagi siswi SMA Negeri 2 Kalasan.
+                </p>
+                <div class="pt-gutter-sm flex flex-col gap-1.5 text-on-surface-variant font-body text-body-md">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">location_on</span>
+                    <span>Kecamatan Kalasan, Sleman</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">person</span>
+                    <span>Bdn. Sri Wahyuni, M.Keb.</span>
+                  </div>
+                </div>
+              </div>
+              <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">29 Oktober 2026</span>
+                <a href="../detail-pengabdian-desktop/DetailPengabdianDesktop.html" class="font-label text-label-lg text-primary hover:underline inline-flex items-center gap-1">
+                  <span data-design-text-token="label-lg">Lihat Detail</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Card 3 -->
+            <article
+              data-component-id="card-action"
+              data-component-type="card"
+              data-component-variant="action"
+              class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full"
+            >
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+                    <span data-design-text-token="label-sm">Selesai</span>
+                  </span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant">PKM-2026-03</span>
+                </div>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Pelatihan Pijat Bayi &amp; Konseling ASI Eksklusif</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Pendampingan teknik menyusui yang benar dan stimulasi tumbuh kembang bayi usia 0–6 bulan bagi ibu muda.
+                </p>
+                <div class="pt-gutter-sm flex flex-col gap-1.5 text-on-surface-variant font-body text-body-md">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">location_on</span>
+                    <span>Puskesmas Depok II</span>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">person</span>
+                    <span>Bdn. Dian Permata, M.Tr.Keb.</span>
+                  </div>
+                </div>
+              </div>
+              <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">02 Oktober 2026</span>
+                <a href="../detail-pengabdian-desktop/DetailPengabdianDesktop.html" class="font-label text-label-lg text-primary hover:underline inline-flex items-center gap-1">
+                  <span data-design-text-token="label-lg">Lihat Detail</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Visi & Misi + Program Studi D-III Kebidanan -->
+      <section id="prodi" class="py-section bg-surface-container-low border-y border-outline-variant">
+        <div class="max-w-[1240px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <!-- Visi & Misi -->
+          <div class="grid grid-cols-12 gap-gutter-xl items-start">
+            <div class="col-span-5 bg-primary text-on-primary rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+              <span class="font-label text-label-md text-primary-container">Visi Institusi</span>
+              <h2 class="font-headline text-headline-lg text-on-primary text-balance">
+                Menjadi Akademi Kebidanan Unggul dalam Asuhan Kebidanan Komunitas pada Tahun 2030
+              </h2>
+              <p class="font-body text-body-md text-primary-container">
+                Menghasilkan lulusan bidan vokasi yang terampil secara klinis, berempati tinggi, dan aktif berkontribusi dalam penurunan angka kematian ibu dan bayi.
+              </p>
+            </div>
+            <div class="col-span-7 bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+              <span class="font-label text-label-md text-secondary">Misi Akademi</span>
+              <h3 class="font-headline text-headline-md text-on-surface">Empat Pilar Penyelenggaraan Pendidikan</h3>
+              <ul class="flex flex-col gap-gutter-md">
+                <li class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-[20px] text-primary mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                  <span class="font-body text-body-md text-on-surface-variant">Menyelenggarakan pendidikan vokasi D-III Kebidanan yang adaptif terhadap perkembangan teknologi pelayanan kesehatan maternal.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-[20px] text-primary mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                  <span class="font-body text-body-md text-on-surface-variant">Melaksanakan penelitian terapan di bidang kesehatan ibu, anak, dan keluarga berencana.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-[20px] text-primary mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                  <span class="font-body text-body-md text-on-surface-variant">Mengembangkan program pengabdian masyarakat berkelanjutan di posyandu, puskesmas, dan desa binaan.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-[20px] text-primary mt-0.5 shrink-0" aria-hidden="true">check_circle</span>
+                  <span class="font-body text-body-md text-on-surface-variant">Membangun jejaring kemitraan dengan rumah sakit dan klinik kebidanan terakreditasi.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Program Studi D-III Kebidanan -->
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-xl grid grid-cols-12 gap-gutter-xl items-center">
+            <div class="col-span-7 flex flex-col gap-gutter-md">
+              <span class="font-label text-label-md text-primary">Program Unggulan</span>
+              <h2 class="font-headline text-display-md text-on-surface">Program Studi D-III Kebidanan</h2>
+              <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+                Ditempuh dalam 6 semester (112 SKS) dengan proporsi 60% praktik laboratorium dan klinik serta 40% pendalaman teori. Lulusan menyandang gelar Ahli Madya Kebidanan (A.Md.Keb.) dan siap mengikuti Uji Kompetensi Nasional.
+              </p>
+            </div>
+            <div class="col-span-5 grid grid-cols-2 gap-gutter-md">
+              <div class="bg-surface-container-low rounded-md p-gutter-md border border-outline-variant">
+                <p class="font-headline text-headline-lg text-primary tabular-nums">6 Sem</p>
+                <p class="font-body text-body-md text-on-surface-variant">Masa Studi Efektif</p>
+              </div>
+              <div class="bg-surface-container-low rounded-md p-gutter-md border border-outline-variant">
+                <p class="font-headline text-headline-lg text-secondary tabular-nums">60%</p>
+                <p class="font-body text-body-md text-on-surface-variant">Porsi Praktik Klinik</p>
+              </div>
+              <div class="bg-surface-container-low rounded-md p-gutter-md border border-outline-variant">
+                <p class="font-headline text-headline-lg text-primary tabular-nums">98,4%</p>
+                <p class="font-body text-body-md text-on-surface-variant">Kelulusan UKOM</p>
+              </div>
+              <div class="bg-surface-container-low rounded-md p-gutter-md border border-outline-variant">
+                <p class="font-headline text-headline-lg text-secondary tabular-nums">24+</p>
+                <p class="font-body text-body-md text-on-surface-variant">Mitra RS &amp; Puskesmas</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fasilitas Kampus -->
+      <section id="fasilitas" class="py-section">
+        <div class="max-w-[1240px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-primary">Sarana Pembelajaran</span>
+            <h2 class="font-headline text-display-md text-on-surface">Fasilitas Kampus</h2>
+          </div>
+
+          <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col h-full">
+              <img src="../../images/fasilitas_lab_kebidanan.jpg" alt="Laboratorium Asuhan Persalinan Akademi Kebidanan Bunda Cendekia" class="w-full h-48 object-cover">
+              <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-sm text-on-surface">Laboratorium Asuhan Persalinan</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Ruang simulasi persalinan, perawatan nifas, dan resusitasi bayi baru lahir berstandar OSCE nasional.</p>
+              </div>
+            </article>
+
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="w-11 h-11 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu_book</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-on-surface">Perpustakaan Kebidanan &amp; E-Journal</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Koleksi 4.800+ buku teks kebidanan, akses jurnal kesehatan internasional, serta ruang diskusi tenang.</p>
+              </div>
+              <span class="font-label text-label-md text-primary">Buka Senin–Sabtu, 08.00–17.00 WIB</span>
+            </article>
+
+            <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="w-11 h-11 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">local_hospital</span>
+                </div>
+                <h3 class="font-headline text-headline-sm text-on-surface">Klinik Pratama Bunda Cendekia</h3>
+                <p class="font-body text-body-md text-on-surface-variant">Wahana layanan kesehatan ibu dan anak terpadu bagi masyarakat sekitar sekaligus praktik terawasi mahasiswa.</p>
+              </div>
+              <span class="font-label text-label-md text-secondary">Layanan ANC, Imunisasi &amp; Konseling</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary text-on-primary py-section border-t border-outline-variant">
+      <div class="max-w-[1240px] mx-auto px-page-margin grid grid-cols-12 gap-gutter-xl">
+        <div class="col-span-5 flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded bg-surface-container-lowest text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">health_and_safety</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-sm text-on-primary">Akademi Kebidanan Bunda Cendekia</span>
+              <span class="font-label text-label-sm text-primary-container">Pendidikan Vokasi D-III Kebidanan</span>
+            </div>
+          </div>
+          <p class="font-body text-body-md text-primary-container max-w-sm">
+            Jl. Pendidikan Kesehatan No. 45, Sleman, Daerah Istimewa Yogyakarta 55281
+          </p>
+        </div>
+
+        <div class="col-span-3 flex flex-col gap-gutter-sm">
+          <h4 class="font-label text-label-lg text-on-primary">Tautan Cepat</h4>
+          <ul class="flex flex-col gap-2 font-body text-body-md text-primary-container">
+            <li><a href="../beranda-desktop/BerandaDesktop.html" class="hover:text-on-primary">Beranda</a></li>
+            <li><a href="../program-studi-desktop/ProgramStudiDesktop.html" class="hover:text-on-primary">Program Studi D-III</a></li>
+            <li><a href="../daftar-pengabdian-desktop/DaftarPengabdianDesktop.html" class="hover:text-on-primary">Pengabdian Masyarakat</a></li>
+            <li><a href="../fasilitas-desktop/FasilitasDesktop.html" class="hover:text-on-primary">Fasilitas Kampus</a></li>
+          </ul>
+        </div>
+
+        <div class="col-span-4 flex flex-col gap-gutter-sm">
+          <h4 class="font-label text-label-lg text-on-primary">Hubungi Kami</h4>
+          <p class="font-body text-body-md text-primary-container">Telepon: (0274) 558-2190</p>
+          <p class="font-body text-body-md text-primary-container">Email: info@bundacendekia.ac.id</p>
+          <p class="font-body text-body-md text-primary-container">Senin – Jumat, 08.00 – 16.00 WIB</p>
+        </div>
+      </div>
+      <div class="max-w-[1240px] mx-auto px-page-margin mt-gutter-xl pt-gutter-lg border-t border-on-primary/20 flex items-center justify-between font-label text-label-sm text-primary-container">
+        <span>© 2026 Akademi Kebidanan Bunda Cendekia. Seluruh hak cipta dilindungi.</span>
+        <span>Portal Akademik &amp; Pengabdian Masyarakat</span>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>

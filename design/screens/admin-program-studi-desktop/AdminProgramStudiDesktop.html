@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin: Program Studi — Akademi Kebidanan Bunda Cendekia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+
+    <!-- Sidebar Admin -->
+    <aside class="w-[260px] min-h-screen bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between shrink-0">
+      <div class="flex flex-col">
+        <div class="h-20 px-gutter-lg border-b border-outline-variant flex items-center gap-3">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">health_and_safety</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-label-lg text-on-surface leading-tight">Panel Admin</span>
+            <span class="font-label text-label-sm text-secondary">Bunda Cendekia</span>
+          </div>
+        </div>
+
+        <nav aria-label="Navigasi panel admin" class="p-gutter-md flex flex-col gap-1">
+          <a href="../admin-dashboard-desktop/AdminDashboardDesktop.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../admin-tabel-pengabdian-desktop/AdminTabelPengabdianDesktop.html" class="flex items-center justify-between px-3.5 py-2.5 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volunteer_activism</span>
+              <span>Pengabdian</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">18</span>
+          </a>
+          <a href="../admin-berita-info-desktop/AdminBeritaInfoDesktop.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">newspaper</span>
+            <span>Berita &amp; Info</span>
+          </a>
+          <a href="../admin-program-studi-desktop/AdminProgramStudiDesktop.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+            <span>Program Studi</span>
+          </a>
+          <a href="../admin-fasilitas-desktop/AdminFasilitasDesktop.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apartment</span>
+            <span>Fasilitas</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+        <div class="px-2 py-1 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-label text-label-md shrink-0">AD</div>
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-on-surface">Admin LPPM</span>
+            <span class="font-label text-label-sm text-on-surface-variant">lppm@bundacendekia.ac.id</span>
+          </div>
+        </div>
+        <a href="../login-desktop/LoginDesktop.html" class="flex items-center gap-3 px-3.5 py-2 rounded font-label text-label-md text-error hover:bg-error-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span>Keluar</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Konten Utama -->
+    <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-lg min-w-0">
+
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-on-surface">Kelola Program Studi D-III Kebidanan</h1>
+          <p class="font-body text-body-md text-on-surface-variant">Perbarui profil program studi, status akreditasi, kurikulum, dan daftar mata kuliah inti.</p>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../program-studi-desktop/ProgramStudiDesktop.html" class="px-4 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-primary font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">Lihat Halaman Publik</a>
+          <button type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+            <span>Simpan Perubahan</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Form Profil Prodi -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-sm text-on-surface border-b border-outline-variant pb-gutter-sm">Informasi Umum Program Studi</h2>
+        <div class="grid grid-cols-2 gap-gutter-lg">
+          <div class="flex flex-col gap-1.5">
+            <label for="nama-prodi" class="font-label text-label-md text-on-surface">Nama Program Studi</label>
+            <input id="nama-prodi" type="text" value="D-III Kebidanan" class="px-3.5 py-2.5 rounded border border-outline-variant bg-surface text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="akreditasi" class="font-label text-label-md text-on-surface">Status Akreditasi (LAM-PTKes)</label>
+            <input id="akreditasi" type="text" value="Baik Sekali (SK No. 0412/LAM-PTKes/Akr/Dip/VIII/2025)" class="px-3.5 py-2.5 rounded border border-outline-variant bg-surface text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="kaprodi" class="font-label text-label-md text-on-surface">Ketua Program Studi</label>
+            <input id="kaprodi" type="text" value="Bdn. Ratna Dewi Puspitasari, S.ST., M.Keb." class="px-3.5 py-2.5 rounded border border-outline-variant bg-surface text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="sks" class="font-label text-label-md text-on-surface">Total Beban Studi &amp; Lama Tempuh</label>
+            <input id="sks" type="text" value="110 SKS • 6 Semester (3 Tahun)" class="px-3.5 py-2.5 rounded border border-outline-variant bg-surface text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </div>
+      </section>
+
+      <!-- Tabel Mata Kuliah Inti -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+        <div class="p-gutter-lg border-b border-outline-variant flex items-center justify-between">
+          <div>
+            <h2 class="font-headline text-headline-sm text-on-surface">Struktur Kurikulum &amp; Mata Kuliah Inti</h2>
+            <p class="font-body text-body-md text-on-surface-variant">Daftar mata kuliah kebidanan yang ditampilkan pada halaman publik Program Studi.</p>
+          </div>
+          <button type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded border border-primary text-primary font-label text-label-md hover:bg-primary-container focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>Tambah Mata Kuliah</span>
+          </button>
+        </div>
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-surface-container-low border-b border-outline-variant">
+              <th class="px-gutter-lg py-3 font-label text-label-md text-on-surface-variant">Kode</th>
+              <th class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Mata Kuliah</th>
+              <th class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Semester</th>
+              <th class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">Bobot SKS</th>
+              <th class="px-gutter-lg py-3 font-label text-label-md text-on-surface-variant text-right">Aksi</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant">
+            <tr class="hover:bg-surface-container-low/50">
+              <td class="px-gutter-lg py-3.5 font-mono text-mono-sm text-primary">BD-104</td>
+              <td class="px-gutter-md py-3.5 font-label text-label-lg text-on-surface">Asuhan Kebidanan Kehamilan Fisiologis</td>
+              <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant">Semester 2</td>
+              <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-on-surface">4 SKS (2T / 2P)</td>
+              <td class="px-gutter-lg py-3.5 text-right">
+                <button type="button" class="font-label text-label-md text-primary hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Ubah</button>
+              </td>
+            </tr>
+            <tr class="hover:bg-surface-container-low/50">
+              <td class="px-gutter-lg py-3.5 font-mono text-mono-sm text-primary">BD-201</td>
+              <td class="px-gutter-md py-3.5 font-label text-label-lg text-on-surface">Asuhan Kebidanan Persalinan &amp; Bayi Baru Lahir</td>
+              <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant">Semester 3</td>
+              <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-on-surface">5 SKS (2T / 3P)</td>
+              <td class="px-gutter-lg py-3.5 text-right">
+                <button type="button" class="font-label text-label-md text-primary hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Ubah</button>
+              </td>
+            </tr>
+            <tr class="hover:bg-surface-container-low/50">
+              <td class="px-gutter-lg py-3.5 font-mono text-mono-sm text-primary">BD-305</td>
+              <td class="px-gutter-md py-3.5 font-label text-label-lg text-on-surface">Asuhan Kebidanan Kegawatdaruratan Maternal Neonatal</td>
+              <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant">Semester 5</td>
+              <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-on-surface">4 SKS (1T / 3P)</td>
+              <td class="px-gutter-lg py-3.5 text-right">
+                <button type="button" class="font-label text-label-md text-primary hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Ubah</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+    </main>
+
+  </div>
+</body>
+</html>

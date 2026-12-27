@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda Mobile — Akademi Kebidanan Bunda Cendekia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Navbar Mobile -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="px-page-margin-mobile h-16 flex items-center justify-between gap-2">
+        <a href="../beranda-mobile/BerandaMobile.html" class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">health_and_safety</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-label-lg text-on-surface leading-tight">Akbid Bunda Cendekia</span>
+            <span class="font-label text-label-sm text-secondary">D-III Kebidanan</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-2">
+          <a href="../login-mobile/LoginMobile.html" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md">Masuk</a>
+          <button
+            data-component-id="button-icon"
+            data-component-type="button"
+            data-component-variant="icon"
+            type="button"
+            aria-label="Buka menu navigasi"
+            class="inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface-container-lowest text-on-surface"
+          >
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Hero Mobile -->
+      <section class="bg-surface-container-low border-b border-outline-variant py-section-mobile px-page-margin-mobile flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-md">
+          <div>
+            <span data-component-id="badge-accent" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+              <span data-design-text-token="label-sm">Terakreditasi Baik Sekali</span>
+            </span>
+          </div>
+          <h1 class="font-headline text-display-lg-mobile text-on-surface text-balance">
+            Mencetak Bidan Profesional, Hangat, dan Berintegritas
+          </h1>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">
+            Pendidikan vokasi D-III Kebidanan berbasis praktik klinis modern dan pengabdian nyata bagi kesehatan ibu dan anak.
+          </p>
+          <div class="flex flex-col gap-gutter-sm pt-1">
+            <button
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              type="button"
+              class="w-full inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg"
+            >
+              <span data-design-text-token="label-lg">Jelajahi Program D-III</span>
+            </button>
+            <button
+              data-component-id="button-secondary"
+              data-component-type="button"
+              data-component-variant="secondary"
+              type="button"
+              class="w-full inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-primary font-label text-label-lg"
+            >
+              <span data-design-text-token="label-lg">Lihat Pengabdian Masyarakat</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="rounded-md overflow-hidden border border-outline-variant bg-surface-container-lowest">
+          <img
+            src="../../images/hero_kampus_kebidanan.jpg"
+            alt="Mahasiswa Akademi Kebidanan Bunda Cendekia di halaman kampus"
+            class="w-full h-48 object-cover"
+          >
+        </div>
+      </section>
+
+      <!-- Sambutan Direktur Mobile -->
+      <section class="py-section-mobile px-page-margin-mobile">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <img
+              src="../../images/direktur_potret.jpg"
+              alt="Dr. Hj. Ratna Kusumawardani"
+              class="w-20 h-24 object-cover object-top rounded border border-outline-variant shrink-0"
+            >
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-secondary">Sambutan Direktur</span>
+              <h2 class="font-headline text-headline-sm text-on-surface">Dr. Hj. Ratna Kusumawardani, M.Keb.</h2>
+            </div>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">
+            "Kami percaya bidan adalah pendamping pertama kehidupan yang memadukan ketajaman klinis dengan empati mendalam kepada ibu, bayi, dan keluarga."
+          </p>
+        </div>
+      </section>
+
+      <!-- Berita & Pengumuman Mobile -->
+      <section class="py-section-mobile px-page-margin-mobile bg-surface-container-low border-y border-outline-variant flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-on-surface">Berita Terbaru</h2>
+            <a href="../berita-info-mobile/BeritaInfoMobile.html" class="font-label text-label-md text-primary">Semua</a>
+          </div>
+          <div class="flex flex-col gap-gutter-md">
+            <a href="../berita-info-mobile/BeritaInfoMobile.html" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-on-surface-variant">14 Oktober 2026</span>
+              <h3 class="font-headline text-headline-sm text-on-surface">Kelulusan Uji Kompetensi Bidan Mencapai 98,4%</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Sebanyak 62 lulusan angkatan XVII dinyatakan kompeten pada UKOM Nasional.</p>
+            </a>
+            <a href="../berita-info-mobile/BeritaInfoMobile.html" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-on-surface-variant">08 Oktober 2026</span>
+              <h3 class="font-headline text-headline-sm text-on-surface">Kerja Sama Praktik Klinik dengan RSUD Sleman</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Memperluas wahana praktik asuhan persalinan dan neonatus mahasiswa.</p>
+            </a>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md text-on-surface">Pengumuman</h2>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded-md divide-y divide-outline-variant">
+            <a href="../berita-info-mobile/BeritaInfoMobile.html" class="p-gutter-md flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Penting</span>
+                <span class="font-label text-label-sm text-on-surface-variant">20 Okt 2026</span>
+              </div>
+              <h3 class="font-label text-label-lg text-on-surface">Jadwal Pengisian KRS Semester Ganjil 2026/2027</h3>
+            </a>
+            <a href="../berita-info-mobile/BeritaInfoMobile.html" class="p-gutter-md flex flex-col gap-1">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Akademik</span>
+                <span class="font-label text-label-sm text-on-surface-variant">15 Okt 2026</span>
+              </div>
+              <h3 class="font-label text-label-lg text-on-surface">Pendaftaran Beasiswa Yayasan Bunda Cendekia</h3>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kegiatan Pengabdian Mobile -->
+      <section class="py-section-mobile px-page-margin-mobile flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-display-md-mobile text-on-surface">Pengabdian Masyarakat</h2>
+          <a href="../daftar-pengabdian-mobile/DaftarPengabdianMobile.html" class="font-label text-label-md text-primary shrink-0">Lihat Semua</a>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col">
+            <img src="../../images/pengabdian_posyandu.jpg" alt="Edukasi Gizi Ibu Hamil" class="w-full h-40 object-cover">
+            <div class="p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Berlangsung</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant">PKM-2026-04</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-on-surface">Edukasi Gizi Ibu Hamil &amp; Pencegahan Stunting</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Pendampingan menu bergizi seimbang di Posyandu Melati, Desa Sukamaju.</p>
+              <a href="../detail-pengabdian-mobile/DetailPengabdianMobile.html" class="font-label text-label-lg text-primary inline-flex items-center gap-1 pt-1">
+                <span>Lihat Detail</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Terjadwal</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant">PKM-2026-05</span>
+            </div>
+            <h3 class="font-headline text-headline-sm text-on-surface">Skrining Anemia &amp; Kesehatan Reproduksi Remaja</h3>
+            <p class="font-body text-body-md text-on-surface-variant">Pemeriksaan HB gratis bagi siswi SMA Negeri 2 Kalasan.</p>
+            <a href="../detail-pengabdian-mobile/DetailPengabdianMobile.html" class="font-label text-label-lg text-primary inline-flex items-center gap-1 pt-1">
+              <span>Lihat Detail</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Visi Misi & Prodi D-III Mobile -->
+      <section class="py-section-mobile px-page-margin-mobile bg-surface-container-low border-y border-outline-variant flex flex-col gap-gutter-lg">
+        <div class="bg-primary text-on-primary rounded-md p-gutter-lg flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-md text-primary-container">Visi &amp; Misi</span>
+          <h2 class="font-headline text-headline-md text-on-primary">Unggul dalam Asuhan Kebidanan Komunitas 2030</h2>
+          <p class="font-body text-body-md text-primary-container">Menghasilkan lulusan bidan vokasi yang terampil secara klinis, berempati, dan aktif menurunkan angka kematian ibu dan bayi.</p>
+        </div>
+
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <span class="font-label text-label-md text-secondary">Program Studi</span>
+          <h2 class="font-headline text-headline-md text-on-surface">D-III Kebidanan</h2>
+          <p class="font-body text-body-md text-on-surface-variant">6 semester (112 SKS) dengan 60% praktik laboratorium dan klinik berstandar nasional.</p>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="bg-surface-container-low rounded p-3 border border-outline-variant">
+              <p class="font-headline text-headline-sm text-primary tabular-nums">6 Sem</p>
+              <p class="font-label text-label-sm text-on-surface-variant">Masa Studi</p>
+            </div>
+            <div class="bg-surface-container-low rounded p-3 border border-outline-variant">
+              <p class="font-headline text-headline-sm text-secondary tabular-nums">98,4%</p>
+              <p class="font-label text-label-sm text-on-surface-variant">Lulus UKOM</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fasilitas Mobile -->
+      <section class="py-section-mobile px-page-margin-mobile flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-display-md-mobile text-on-surface">Fasilitas Kampus</h2>
+        <div class="flex flex-col gap-gutter-md">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+            <img src="../../images/fasilitas_lab_kebidanan.jpg" alt="Laboratorium Asuhan Persalinan" class="w-full h-40 object-cover">
+            <div class="p-gutter-md flex flex-col gap-1">
+              <h3 class="font-headline text-headline-sm text-on-surface">Laboratorium Asuhan Persalinan</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Ruang simulasi persalinan dan resusitasi bayi baru lahir berstandar OSCE.</p>
+            </div>
+          </article>
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+            <h3 class="font-headline text-headline-sm text-on-surface">Klinik Pratama Bunda Cendekia</h3>
+            <p class="font-body text-body-md text-on-surface-variant">Wahana layanan kesehatan ibu dan anak terpadu bagi masyarakat sekitar.</p>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer Mobile -->
+    <footer class="bg-primary text-on-primary py-section-mobile px-page-margin-mobile flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-2">
+        <span class="font-headline text-headline-sm text-on-primary">Akademi Kebidanan Bunda Cendekia</span>
+        <p class="font-body text-body-md text-primary-container">Jl. Pendidikan Kesehatan No. 45, Sleman, Yogyakarta</p>
+        <p class="font-body text-body-md text-primary-container">info@bundacendekia.ac.id • (0274) 558-2190</p>
+      </div>
+      <div class="pt-gutter-md border-t border-on-primary/20 font-label text-label-sm text-primary-container">
+        © 2026 Akademi Kebidanan Bunda Cendekia
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>

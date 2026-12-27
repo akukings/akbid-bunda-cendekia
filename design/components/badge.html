@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badge — Akademi Kebidanan Bunda Cendekia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body p-gutter-xl max-w-5xl mx-auto">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-on-surface mb-2">Badge</h1>
+    <p class="font-body text-body-md text-on-surface-variant">
+      Lencana status kegiatan pengabdian masyarakat (Berlangsung, Terjadwal, Selesai, Draf) dan penghitung numerik.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">status</h2>
+    <p class="font-body text-body-md text-on-surface-variant mb-6">
+      Digunakan untuk menandai status pelaksanaan kegiatan pengabdian di portal publik maupun tabel admin.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-md">
+      <!-- COMPONENT: badge-success -->
+      <span
+        data-component-id="badge-success"
+        data-component-type="badge"
+        data-component-variant="success"
+        role="status"
+        class="inline-flex items-center px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm"
+      >
+        <span data-design-text-token="label-sm">Berlangsung</span>
+      </span>
+
+      <!-- COMPONENT: badge-warning -->
+      <span
+        data-component-id="badge-warning"
+        data-component-type="badge"
+        data-component-variant="warning"
+        role="status"
+        class="inline-flex items-center px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm"
+      >
+        <span data-design-text-token="label-sm">Terjadwal</span>
+      </span>
+
+      <!-- COMPONENT: badge-status -->
+      <span
+        data-component-id="badge-status"
+        data-component-type="badge"
+        data-component-variant="status"
+        role="status"
+        class="inline-flex items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm"
+      >
+        <span data-design-text-token="label-sm">Selesai</span>
+      </span>
+
+      <!-- COMPONENT: badge-accent -->
+      <span
+        data-component-id="badge-accent"
+        data-component-type="badge"
+        data-component-variant="status"
+        role="status"
+        class="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm"
+      >
+        <span data-design-text-token="label-sm">Pengumuman Penting</span>
+      </span>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">numeric</h2>
+    <p class="font-body text-body-md text-on-surface-variant mb-6">
+      Menampilkan jumlah item atau notifikasi ringkas pada navigasi admin.
+    </p>
+    <div class="flex flex-wrap items-center gap-gutter-md">
+      <!-- COMPONENT: badge-numeric -->
+      <span
+        data-component-id="badge-numeric"
+        data-component-type="badge"
+        data-component-variant="numeric"
+        role="status"
+        class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm tabular-nums"
+      >
+        <span data-design-text-token="label-sm">12</span>
+      </span>
+    </div>
+  </section>
+
+</body>
+</html>

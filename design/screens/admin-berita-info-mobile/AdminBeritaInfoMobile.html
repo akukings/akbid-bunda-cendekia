@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Berita &amp; Info Mobile — Akademi Kebidanan Bunda Cendekia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="px-page-margin-mobile h-16 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <a href="../admin-dashboard-mobile/AdminDashboardMobile.html" aria-label="Kembali ke Dashboard" class="w-9 h-9 rounded bg-surface-container-low text-on-surface flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex flex-col">
+            <span class="font-headline text-label-lg text-on-surface leading-tight">Panel Admin</span>
+            <span class="font-label text-label-sm text-secondary">Berita &amp; Info</span>
+          </div>
+        </div>
+        <button type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+          <span>Tambah</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 py-gutter-lg px-page-margin-mobile flex flex-col gap-gutter-md">
+      <div class="relative">
+        <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+        <input type="search" placeholder="Cari berita atau pengumuman..." class="w-full pl-9 pr-3 py-2.5 rounded border border-outline-variant bg-surface-container-lowest text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Pengumuman</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Terbit</span>
+          </div>
+          <h2 class="font-label text-label-lg text-on-surface">Jadwal Pengisian KRS Semester Ganjil 2026/2027</h2>
+          <div class="flex items-center justify-between pt-1 border-t border-outline-variant">
+            <span class="font-mono text-mono-sm text-on-surface-variant">20/10/2026</span>
+            <div class="flex items-center gap-3">
+              <button type="button" class="font-label text-label-md text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Edit</button>
+              <button type="button" class="font-label text-label-md text-error focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Hapus</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Berita</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Terbit</span>
+          </div>
+          <h2 class="font-label text-label-lg text-on-surface">Tingkat Kelulusan Uji Kompetensi Bidan Mencapai 98,4%</h2>
+          <div class="flex items-center justify-between pt-1 border-t border-outline-variant">
+            <span class="font-mono text-mono-sm text-on-surface-variant">14/10/2026</span>
+            <div class="flex items-center gap-3">
+              <button type="button" class="font-label text-label-md text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Edit</button>
+              <button type="button" class="font-label text-label-md text-error focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Hapus</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Pengumuman</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Draf</span>
+          </div>
+          <h2 class="font-label text-label-lg text-on-surface">Pendaftaran Beasiswa Yayasan Bunda Cendekia 2027</h2>
+          <div class="flex items-center justify-between pt-1 border-t border-outline-variant">
+            <span class="font-mono text-mono-sm text-on-surface-variant">03/10/2026</span>
+            <div class="flex items-center gap-3">
+              <button type="button" class="font-label text-label-md text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Edit</button>
+              <button type="button" class="font-label text-label-md text-error focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Hapus</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+
+  </div>
+</body>
+</html>

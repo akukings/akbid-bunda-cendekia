@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Program Studi Mobile — Akademi Kebidanan Bunda Cendekia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="px-page-margin-mobile h-16 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <a href="../admin-dashboard-mobile/AdminDashboardMobile.html" aria-label="Kembali ke Dashboard" class="w-9 h-9 rounded bg-surface-container-low text-on-surface flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          </a>
+          <div class="flex flex-col">
+            <span class="font-headline text-label-lg text-on-surface leading-tight">Panel Admin</span>
+            <span class="font-label text-label-sm text-secondary">Program Studi</span>
+          </div>
+        </div>
+        <button type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">save</span>
+          <span>Simpan</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 py-gutter-lg px-page-margin-mobile flex flex-col gap-gutter-md">
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-sm text-on-surface">Profil Program Studi</h2>
+        <div class="flex flex-col gap-1">
+          <label for="prodi-m" class="font-label text-label-md text-on-surface">Nama Prodi</label>
+          <input id="prodi-m" type="text" value="D-III Kebidanan" class="px-3 py-2 rounded border border-outline-variant bg-surface text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="akr-m" class="font-label text-label-md text-on-surface">Akreditasi</label>
+          <input id="akr-m" type="text" value="Baik Sekali (LAM-PTKes)" class="px-3 py-2 rounded border border-outline-variant bg-surface text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="kaprodi-m" class="font-label text-label-md text-on-surface">Ketua Program Studi</label>
+          <input id="kaprodi-m" type="text" value="Bdn. Ratna Dewi Puspitasari, M.Keb." class="px-3 py-2 rounded border border-outline-variant bg-surface text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        </div>
+      </section>
+
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-sm text-on-surface">Mata Kuliah Inti</h2>
+          <button type="button" class="font-label text-label-md text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">+ Tambah</button>
+        </div>
+        <div class="divide-y divide-outline-variant">
+          <div class="py-2.5 flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary">BD-104</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant">4 SKS</span>
+            </div>
+            <p class="font-label text-label-lg text-on-surface">Asuhan Kebidanan Kehamilan Fisiologis</p>
+          </div>
+          <div class="py-2.5 flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary">BD-201</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant">5 SKS</span>
+            </div>
+            <p class="font-label text-label-lg text-on-surface">Asuhan Kebidanan Persalinan &amp; BBL</p>
+          </div>
+          <div class="py-2.5 flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-mono-sm text-primary">BD-305</span>
+              <span class="font-mono text-mono-sm text-on-surface-variant">4 SKS</span>
+            </div>
+            <p class="font-label text-label-lg text-on-surface">Kegawatdaruratan Maternal Neonatal</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+  </div>
+</body>
+</html>

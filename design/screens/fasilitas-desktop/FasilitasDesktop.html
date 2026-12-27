@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fasilitas Kampus — Akademi Kebidanan Bunda Cendekia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Navbar (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-[1240px] mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../beranda-desktop/BerandaDesktop.html" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">health_and_safety</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-surface leading-tight">Akademi Kebidanan</span>
+            <span class="font-label text-label-md text-secondary">Bunda Cendekia</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="flex items-center gap-gutter-xl">
+          <a href="../beranda-desktop/BerandaDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary">Beranda</a>
+          <a href="../program-studi-desktop/ProgramStudiDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary">Program Studi</a>
+          <a href="../daftar-pengabdian-desktop/DaftarPengabdianDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary">Pengabdian</a>
+          <a href="../berita-info-desktop/BeritaInfoDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary">Berita</a>
+          <a href="../fasilitas-desktop/FasilitasDesktop.html" class="font-label text-label-lg text-primary border-b-2 border-primary py-1">Fasilitas</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../login-desktop/LoginDesktop.html" class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+            <span>Masuk</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-section">
+      <div class="max-w-[1240px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+
+        <div class="flex flex-col gap-gutter-xs border-b border-outline-variant pb-gutter-lg">
+          <span class="font-label text-label-md text-secondary">Sarana &amp; Prasarana Pembelajaran</span>
+          <h1 class="font-headline text-display-md text-on-surface">Fasilitas Kampus &amp; Laboratorium</h1>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-2xl">
+            Lingkungan belajar modern yang mendukung penguasaan keterampilan klinis kebidanan sesuai standar uji kompetensi nasional.
+          </p>
+        </div>
+
+        <!-- Featured Lab -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-lg overflow-hidden grid grid-cols-12 items-center">
+          <div class="col-span-6">
+            <img src="../../images/fasilitas_lab_kebidanan.jpg" alt="Laboratorium Asuhan Persalinan Terpadu" class="w-full h-[320px] object-cover">
+          </div>
+          <div class="col-span-6 p-gutter-xl flex flex-col gap-gutter-md">
+            <span class="inline-flex w-fit items-center px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Fasilitas Unggulan</span>
+            <h2 class="font-headline text-headline-lg text-on-surface">Laboratorium Asuhan Persalinan &amp; OSCE</h2>
+            <p class="font-body text-body-md text-on-surface-variant">
+              Dilengkapi manekin persalinan anatomis, meja resusitasi neonatus, serta ruang observasi dua arah untuk evaluasi praktik mahasiswa oleh dosen pembimbing.
+            </p>
+            <div class="grid grid-cols-2 gap-gutter-sm pt-2">
+              <div class="bg-surface-container-low rounded p-3">
+                <p class="font-label text-label-sm text-on-surface-variant">Lokasi</p>
+                <p class="font-label text-label-lg text-on-surface">Gedung Utama Lt. 2</p>
+              </div>
+              <div class="bg-surface-container-low rounded p-3">
+                <p class="font-label text-label-sm text-on-surface-variant">Kapasitas</p>
+                <p class="font-label text-label-lg text-on-surface tabular-nums">30 Mahasiswa / Sesi</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Grid 6 Fasilitas -->
+        <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="w-11 h-11 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">pregnant_woman</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-on-surface">Lab Antenatal &amp; Nifas</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Simulasi pemeriksaan kehamilan, palpasi Leopold, doppler janin, dan perawatan ibu nifas.</p>
+            </div>
+            <span class="font-label text-label-sm text-primary">Gedung Utama Lt. 2 • Tersedia</span>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="w-11 h-11 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">child_care</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-on-surface">Lab Neonatus &amp; Tumbuh Kembang</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Ruang praktik perawatan bayi baru lahir, pijat bayi, imunisasi, dan pemantauan gizi balita.</p>
+            </div>
+            <span class="font-label text-label-sm text-secondary">Gedung Utama Lt. 1 • Tersedia</span>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="w-11 h-11 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">local_hospital</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-on-surface">Klinik Pratama Bunda Cendekia</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Wahana layanan kesehatan ibu dan anak bagi masyarakat sekaligus praktik terawasi mahasiswa.</p>
+            </div>
+            <span class="font-label text-label-sm text-primary">Sayap Barat Kampus • Buka 08.00–20.00</span>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="w-11 h-11 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">menu_book</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-on-surface">Perpustakaan &amp; E-Journal</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Koleksi 4.800+ buku teks kebidanan, akses jurnal ilmiah, dan ruang baca tenang.</p>
+            </div>
+            <span class="font-label text-label-sm text-primary">Gedung Akademik Lt. 3 • Tersedia</span>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="w-11 h-11 rounded-md bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">computer</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-on-surface">Ruang CBT Uji Kompetensi</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Laboratorium komputer berkapasitas 50 unit untuk simulasi Computer-Based Test UKOM.</p>
+            </div>
+            <span class="font-label text-label-sm text-secondary">Gedung Akademik Lt. 2 • Tersedia</span>
+          </article>
+
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="w-11 h-11 rounded-md bg-primary-container text-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">home_work</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-on-surface">Asrama Mahasiswa Putri</h3>
+              <p class="font-body text-body-md text-on-surface-variant">Hunian aman dan nyaman di lingkungan kampus dengan ruang belajar bersama 24 jam.</p>
+            </div>
+            <span class="font-label text-label-sm text-primary">Kompleks Timur • 120 Kamar</span>
+          </article>
+        </div>
+
+      </div>
+    </main>
+
+    <footer class="bg-primary text-on-primary py-section border-t border-outline-variant">
+      <div class="max-w-[1240px] mx-auto px-page-margin flex items-center justify-between font-label text-label-sm text-primary-container">
+        <span>© 2026 Akademi Kebidanan Bunda Cendekia. Seluruh hak cipta dilindungi.</span>
+        <span>Jl. Pendidikan Kesehatan No. 45, Sleman, Yogyakarta</span>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>

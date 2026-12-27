@@ -1,0 +1,310 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk Panel Admin — Akademi Kebidanan Bunda Cendekia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen grid grid-cols-12">
+
+    <!-- Panel Kiri: Showcase Visual Kampus Interaktif -->
+    <aside class="col-span-7 relative min-h-screen bg-primary text-on-primary overflow-hidden flex flex-col justify-between p-gutter-xl">
+      <!-- Gambar Latar Kampus -->
+      <img id="showcase-image" src="../../images/hero_kampus_kebidanan.jpg" alt="Gedung Kampus Akademi Kebidanan Bunda Cendekia" class="absolute inset-0 w-full h-full object-cover transition-opacity duration-state-change">
+      <div class="absolute inset-0 bg-gradient-to-b from-primary/90 via-primary/80 to-primary"></div>
+
+      <!-- Header Kiri: Identitas Institusi -->
+      <div class="relative z-10 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-md bg-surface-container-lowest text-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">health_and_safety</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-primary leading-tight">Akademi Kebidanan</span>
+            <span class="font-label text-label-md text-on-primary/90">Bunda Cendekia</span>
+          </div>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span>
+          <span>Terakreditasi Baik Sekali</span>
+        </span>
+      </div>
+
+      <!-- Konten Bawah Kiri: Narasi & Kontrol Slide Kampus -->
+      <div class="relative z-10 flex flex-col gap-gutter-lg max-w-2xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <span id="showcase-eyebrow" class="font-label text-label-md text-on-primary">Portal Pengelola Akademik &amp; LPPM</span>
+          <h2 id="showcase-title" class="font-headline text-display-md text-on-primary leading-tight">
+            Mencetak Bidan Profesional, Humanis, dan Berdaya Saing
+          </h2>
+          <p id="showcase-desc" class="font-body text-body-lg text-on-primary/95">
+            Kelola publikasi kegiatan pengabdian masyarakat, berita akademik, kurikulum D-III Kebidanan, dan sarana laboratorium terpadu dalam satu sistem.
+          </p>
+        </div>
+
+        <!-- Statistik Ringkas -->
+        <div class="grid grid-cols-3 gap-gutter-md pt-gutter-sm border-t border-on-primary/20">
+          
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-lg text-on-primary tabular-nums">18</span>
+            <span class="font-label text-label-sm text-primary-container">Program Pengabdian</span>
+          </div>
+          
+        </div>
+
+        <!-- Pemilih Slide Gambar Interaktif -->
+        <div class="flex items-center justify-between gap-gutter-md pt-2">
+          <div class="flex items-center gap-2" role="tablist" aria-label="Pilih sorotan kampus">
+            <button type="button" data-slide="0" aria-selected="true" class="slide-dot px-3 py-1.5 rounded-full bg-surface-container-lowest text-primary font-label text-label-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-on-primary">
+              Kampus Utama
+            </button>
+            <button type="button" data-slide="1" aria-selected="false" class="slide-dot px-3 py-1.5 rounded-full bg-on-primary/15 text-on-primary hover:bg-on-primary/25 font-label text-label-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-on-primary">
+              Lab Kebidanan
+            </button>
+            <button type="button" data-slide="2" aria-selected="false" class="slide-dot px-3 py-1.5 rounded-full bg-on-primary/15 text-on-primary hover:bg-on-primary/25 font-label text-label-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-on-primary">
+              Posyandu Binaan
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Panel Kanan: Kotak Inputan Login -->
+    <main class="col-span-5 min-h-screen bg-surface-container-lowest flex flex-col justify-between p-gutter-xl border-l border-outline-variant">
+
+      <!-- Navigasi Kembali -->
+      <div class="flex items-center justify-between gap-2">
+        <a href="../beranda-desktop/BerandaDesktop.html" class="inline-flex items-center gap-2 font-label text-label-md text-primary hover:underline rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>Kembali ke Beranda</span>
+        </a>
+        <span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Akses Pengelola</span>
+      </div>
+
+      <!-- Form Login Interaktif -->
+      <div class="w-full max-w-[400px] mx-auto my-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-1.5">
+          <span class="font-label text-label-md text-secondary">Selamat Datang Kembali</span>
+          <h1 class="font-headline text-headline-lg text-on-surface">Masuk ke Panel Admin</h1>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Gunakan email institusi terdaftar untuk mengelola data portal Akademi Kebidanan Bunda Cendekia.
+          </p>
+        </div>
+
+        <!-- Tab Peran Interaktif -->
+        
+
+        <!-- Form Utama -->
+        <form id="login-form" class="flex flex-col gap-gutter-md" action="../admin-dashboard-desktop/AdminDashboardDesktop.html" method="get" novalidate>
+          <!-- Pesan Status / Error -->
+          <div id="login-feedback" hidden class="p-3 rounded bg-error-container text-on-error-container font-body text-body-md flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">error</span>
+            <span id="login-feedback-text">Mohon lengkapi email dan kata sandi institusi.</span>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface">Email Institusi</span>
+              
+            </div>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">mail</span>
+              <input id="email-input" type="email" placeholder="lppm@bundacendekia.ac.id" autocomplete="username" required class="w-full rounded border border-outline-variant bg-surface pl-10 pr-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Kata Sandi</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">lock</span>
+              <input id="password-input" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password" required class="w-full rounded border border-outline-variant bg-surface pl-10 pr-10 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <button type="button" id="toggle-password-btn" aria-label="Tampilkan kata sandi" class="absolute right-3 text-on-surface-variant hover:text-on-surface rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span id="toggle-password-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <div class="flex items-center justify-between pt-1">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" class="rounded border-outline-variant text-primary focus:ring-primary">
+              <span class="font-body text-body-md text-on-surface-variant">Ingat sesi saya</span>
+            </label>
+            <button type="button" id="forgot-toggle-btn" class="font-label text-label-md text-primary hover:underline rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              Lupa kata sandi?
+            </button>
+          </div>
+
+          <button id="submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full mt-2 inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+            <span id="submit-btn-label" data-design-text-token="label-lg">Masuk ke Panel Admin</span>
+          </button>
+        </form>
+
+        <!-- Panel Interaktif Lupa Kata Sandi -->
+        <div id="forgot-panel" hidden class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-lg text-on-surface">Atur Ulang Kata Sandi</span>
+            <button type="button" id="forgot-close-btn" aria-label="Tutup panel lupa kata sandi" class="text-on-surface-variant hover:text-on-surface rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Masukkan email institusi Anda untuk menerima tautan pemulihan kata sandi dari unit TI kampus.
+          </p>
+          <div class="flex items-center gap-2">
+            <input id="reset-email-input" type="email" placeholder="nama@bundacendekia.ac.id" class="flex-1 rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <button type="button" id="send-reset-btn" class="px-3.5 py-2 rounded bg-secondary text-on-secondary font-label text-label-md hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              Kirim
+            </button>
+          </div>
+          <p id="reset-status" hidden class="font-label text-label-sm text-success">
+            Tautan pemulihan telah dikirim ke email institusi Anda.
+          </p>
+        </div>
+      </div>
+
+      <!-- Footer Kanan -->
+      <footer class="text-center font-label text-label-sm text-on-surface-variant">
+        © 2026 Akademi Kebidanan Bunda Cendekia • Sistem Informasi Akademik
+      </footer>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const slides = [
+        {
+          src: '../../images/hero_kampus_kebidanan.jpg',
+          alt: 'Gedung Kampus Akademi Kebidanan Bunda Cendekia',
+          eyebrow: 'Portal Pengelola Akademik & LPPM',
+          title: 'Mencetak Bidan Profesional, Humanis, dan Berdaya Saing',
+          desc: 'Kelola publikasi kegiatan pengabdian masyarakat, berita akademik, kurikulum D-III Kebidanan, dan sarana laboratorium terpadu dalam satu sistem.'
+        },
+        {
+          src: '../../images/fasilitas_lab_kebidanan.jpg',
+          alt: 'Laboratorium Keterampilan Kebidanan Akademi Kebidanan Bunda Cendekia',
+          eyebrow: 'Fasilitas Laboratorium Terstandar OSCE',
+          title: 'Simulasi Praktik Klinik Kebidanan Modern & Terukur',
+          desc: 'Pantau jadwal penggunaan bilik praktik, kesiapan alat persalinan, dan dokumentasi fasilitas pembelajaran mahasiswa D-III Kebidanan.'
+        },
+        {
+          src: '../../images/pengabdian_posyandu.jpg',
+          alt: 'Kegiatan Pengabdian Masyarakat Posyandu Bunda Cendekia',
+          eyebrow: 'Tri Dharma Perguruan Tinggi',
+          title: 'Pengabdian Nyata untuk Kesehatan Ibu & Anak',
+          desc: 'Catat, perbarui, dan publikasikan laporan kegiatan dosen serta mahasiswa di posyandu dan desa binaan secara real-time.'
+        }
+      ];
+
+      const imgEl = document.getElementById('showcase-image');
+      const eyebrowEl = document.getElementById('showcase-eyebrow');
+      const titleEl = document.getElementById('showcase-title');
+      const descEl = document.getElementById('showcase-desc');
+      const dots = document.querySelectorAll('.slide-dot');
+
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          const idx = Number(dot.dataset.slide);
+          const item = slides[idx];
+          if (!item) return;
+          imgEl.src = item.src;
+          imgEl.alt = item.alt;
+          eyebrowEl.textContent = item.eyebrow;
+          titleEl.textContent = item.title;
+          descEl.textContent = item.desc;
+
+          dots.forEach((d, i) => {
+            const active = i === idx;
+            d.setAttribute('aria-selected', String(active));
+            d.className = active
+              ? 'slide-dot px-3 py-1.5 rounded-full bg-surface-container-lowest text-primary font-label text-label-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-on-primary'
+              : 'slide-dot px-3 py-1.5 rounded-full bg-on-primary/15 text-on-primary hover:bg-on-primary/25 font-label text-label-sm transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-on-primary';
+          });
+        });
+      });
+
+      // Role Tab Switcher
+      const roleTabs = document.querySelectorAll('.role-tab');
+      const emailInput = document.getElementById('email-input');
+      const passwordInput = document.getElementById('password-input');
+      let currentRole = 'admin';
+
+      roleTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          currentRole = tab.id === 'role-admin' ? 'admin' : 'akademik';
+          emailInput.placeholder = currentRole === 'admin'
+            ? 'lppm@bundacendekia.ac.id'
+            : 'akademik@bundacendekia.ac.id';
+
+          roleTabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'role-tab py-2 px-3 rounded bg-surface-container-lowest text-primary font-label text-label-md border border-outline-variant transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary'
+              : 'role-tab py-2 px-3 rounded text-on-surface-variant hover:text-on-surface font-label text-label-md border border-transparent transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          });
+        });
+      });
+
+      // Toggle Password Visibility
+      const togglePassBtn = document.getElementById('toggle-password-btn');
+      const togglePassIcon = document.getElementById('toggle-password-icon');
+      togglePassBtn.addEventListener('click', () => {
+        const isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        togglePassIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+        togglePassBtn.setAttribute('aria-label', isHidden ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+      });
+
+      // Demo Fill
+      document.getElementById('demo-fill-btn').addEventListener('click', () => {
+        emailInput.value = currentRole === 'admin' ? 'lppm@bundacendekia.ac.id' : 'akademik@bundacendekia.ac.id';
+        passwordInput.value = 'BundaCendekia2026!';
+        document.getElementById('login-feedback').hidden = true;
+      });
+
+      // Forgot Password Panel
+      const forgotPanel = document.getElementById('forgot-panel');
+      const resetStatus = document.getElementById('reset-status');
+      document.getElementById('forgot-toggle-btn').addEventListener('click', () => {
+        forgotPanel.hidden = !forgotPanel.hidden;
+        resetStatus.hidden = true;
+      });
+      document.getElementById('forgot-close-btn').addEventListener('click', () => {
+        forgotPanel.hidden = true;
+      });
+      document.getElementById('send-reset-btn').addEventListener('click', () => {
+        const resetEmail = document.getElementById('reset-email-input').value.trim();
+        if (resetEmail) {
+          resetStatus.hidden = false;
+        }
+      });
+
+      // Form Submit Validation
+      const form = document.getElementById('login-form');
+      const feedback = document.getElementById('login-feedback');
+      const feedbackText = document.getElementById('login-feedback-text');
+      const submitLabel = document.getElementById('submit-btn-label');
+
+      form.addEventListener('submit', (e) => {
+        if (!emailInput.value.trim() || !passwordInput.value.trim()) {
+          e.preventDefault();
+          feedbackText.textContent = 'Mohon masukkan email institusi dan kata sandi terlebih dahulu.';
+          feedback.hidden = false;
+          return;
+        }
+        feedback.hidden = true;
+        submitLabel.textContent = 'Memproses...';
+      });
+    })();
+  </script>
+
+
+</body></html>

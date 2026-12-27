@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card — Akademi Kebidanan Bunda Cendekia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body p-gutter-xl max-w-5xl mx-auto">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-on-surface mb-2">Card</h1>
+    <p class="font-body text-body-md text-on-surface-variant">
+      Kartu konten modular untuk berita kampus, kegiatan pengabdian masyarakat, pengumuman, dan fasilitas.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">elevated</h2>
+    <p class="font-body text-body-md text-on-surface-variant mb-6">
+      Kartu tampilan standar dengan latar putih bersih dan tepi halus untuk informasi fasilitas atau profil.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-elevated -->
+      <article
+        data-component-id="card-elevated"
+        data-component-type="card"
+        data-component-variant="elevated"
+        class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col"
+      >
+        <div class="h-44 bg-surface-container flex items-center justify-center text-on-surface-variant">
+          <span class="material-symbols-outlined text-[36px]" aria-hidden="true">medical_services</span>
+        </div>
+        <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+          <header class="flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Laboratorium Asuhan Persalinan</h3>
+            <p data-design-text-token="label-md" class="font-label text-label-md text-primary">Gedung Utama Lantai 2</p>
+          </header>
+          <div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Dilengkapi manekin persalinan modern dan ruang simulasi klinis sesuai standar uji kompetensi nasional.
+            </p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">action</h2>
+    <p class="font-body text-body-md text-on-surface-variant mb-6">
+      Kartu pengabdian masyarakat atau berita yang memiliki tautan atau tombol aksi eksplisit di bagian bawah.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-action -->
+      <article
+        data-component-id="card-action"
+        data-component-type="card"
+        data-component-variant="action"
+        class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md"
+      >
+        <div class="flex flex-col gap-gutter-sm">
+          <header class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-secondary">Pengabdian Masyarakat</span>
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Edukasi Gizi Ibu Hamil di Desa Sukamaju</h3>
+          </header>
+          <div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Pendampingan pola makan sehat dan pemeriksaan kadar hemoglobin bersama bidan desa setempat.
+            </p>
+          </div>
+        </div>
+        <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">18 Oktober 2026</span>
+          <a href="#" class="font-label text-label-lg text-primary hover:underline inline-flex items-center gap-1">
+            <span data-design-text-token="label-lg">Lihat Detail</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">interactive</h2>
+    <p class="font-body text-body-md text-on-surface-variant mb-6">
+      Kartu yang seluruh permukaannya dapat diklik untuk membuka detail berita atau pengumuman.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-interactive -->
+      <a
+        href="#"
+        data-component-id="card-interactive"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change ease-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      >
+        <header class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">12 Oktober 2026</span>
+          <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Penerimaan Mahasiswa Baru Gelombang II</h3>
+        </header>
+        <div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Informasi jadwal seleksi tertulis, tes kesehatan, dan wawancara calon mahasiswa D-III Kebidanan.
+          </p>
+        </div>
+      </a>
+    </div>
+  </section>
+
+</body>
+</html>

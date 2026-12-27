@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table — Akademi Kebidanan Bunda Cendekia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body p-gutter-xl max-w-5xl mx-auto">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-on-surface mb-2">Table</h1>
+    <p class="font-body text-body-md text-on-surface-variant">
+      Tabel data terstruktur untuk pengelolaan CRUD kegiatan pengabdian masyarakat pada panel admin.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">standard</h2>
+    <p class="font-body text-body-md text-on-surface-variant mb-6">
+      Tabel dasar dengan header tonal lembut dan pemisah baris yang rapi.
+    </p>
+    <!-- COMPONENT: table-standard -->
+    <div
+      data-component-id="table-standard"
+      data-component-type="table"
+      data-component-variant="standard"
+      class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden"
+    >
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-container-low border-b border-outline-variant">
+            <tr>
+              <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">
+                <span data-design-text-token="label-md">Kode</span>
+              </th>
+              <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">
+                <span data-design-text-token="label-md">Judul Kegiatan</span>
+              </th>
+              <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">
+                <span data-design-text-token="label-md">Lokasi</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant">
+            <tr class="hover:bg-surface-container-low/60 transition-colors duration-state-change">
+              <td class="px-gutter-md py-3.5 font-mono text-mono-sm text-on-surface-variant">
+                <span data-design-text-token="mono-sm">PKM-2026-01</span>
+              </td>
+              <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface">
+                <span data-design-text-token="body-md">Kelas Ibu Hamil &amp; Pemantauan Gizi</span>
+              </td>
+              <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant">
+                <span data-design-text-token="body-md">Desa Sukamaju</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">interactive</h2>
+    <p class="font-body text-body-md text-on-surface-variant mb-6">
+      Tabel CRUD interaktif dengan kolom aksi (detail, ubah, hapus) dan paginasi.
+    </p>
+    <!-- COMPONENT: table-interactive -->
+    <div
+      data-component-id="table-interactive"
+      data-component-type="table"
+      data-component-variant="interactive"
+      class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden"
+    >
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-container-low border-b border-outline-variant">
+            <tr>
+              <th scope="col" aria-sort="none" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">
+                <span data-design-text-token="label-md">Nama Kegiatan</span>
+              </th>
+              <th scope="col" aria-sort="ascending" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">
+                <span data-design-text-token="label-md">Tanggal</span>
+              </th>
+              <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-right">
+                <span data-design-text-token="label-md">Aksi</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant">
+            <tr class="hover:bg-surface-container-low/60 transition-colors duration-state-change">
+              <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface">
+                <span data-design-text-token="body-md">Pemeriksaan HB &amp; Konseling Remaja Putri</span>
+              </td>
+              <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant tabular-nums">
+                <span data-design-text-token="body-md">24 Oktober 2026</span>
+              </td>
+              <td class="px-gutter-md py-3.5 text-right">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary">Ubah</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

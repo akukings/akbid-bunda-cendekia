@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin: Dashboard — Akademi Kebidanan Bunda Cendekia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex">
+
+    <!-- Sidebar Admin (Shell Parity) -->
+    <aside class="w-[260px] min-h-screen bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between shrink-0">
+      <div class="flex flex-col">
+        <div class="h-20 px-gutter-lg border-b border-outline-variant flex items-center gap-3">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">health_and_safety</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-label-lg text-on-surface leading-tight">Panel Admin</span>
+            <span class="font-label text-label-sm text-secondary">Bunda Cendekia</span>
+          </div>
+        </div>
+
+        <nav aria-label="Navigasi panel admin" class="p-gutter-md flex flex-col gap-1">
+          <a href="../admin-dashboard-desktop/AdminDashboardDesktop.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="../admin-tabel-pengabdian-desktop/AdminTabelPengabdianDesktop.html" class="flex items-center justify-between px-3.5 py-2.5 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volunteer_activism</span>
+              <span>Pengabdian</span>
+            </span>
+            <span class="px-2 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">18</span>
+          </a>
+          <a href="../admin-berita-info-desktop/AdminBeritaInfoDesktop.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">newspaper</span>
+            <span>Berita &amp; Info</span>
+          </a>
+          <a href="../admin-program-studi-desktop/AdminProgramStudiDesktop.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+            <span>Program Studi</span>
+          </a>
+          <a href="../admin-fasilitas-desktop/AdminFasilitasDesktop.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded font-label text-label-lg text-on-surface-variant hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apartment</span>
+            <span>Fasilitas</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-md border-t border-outline-variant flex flex-col gap-gutter-sm">
+        <div class="px-2 py-1 flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-label text-label-md shrink-0">AD</div>
+          <div class="flex flex-col">
+            <span class="font-label text-label-md text-on-surface">Admin LPPM</span>
+            <span class="font-label text-label-sm text-on-surface-variant">lppm@bundacendekia.ac.id</span>
+          </div>
+        </div>
+        <a href="../login-desktop/LoginDesktop.html" class="flex items-center gap-3 px-3.5 py-2 rounded font-label text-label-md text-error hover:bg-error-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+          <span>Keluar</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Konten Dashboard -->
+    <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-xl min-w-0">
+
+      <div class="flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg text-on-surface">Dashboard Portal Akademik</h1>
+          <p class="font-body text-body-md text-on-surface-variant">Ringkasan data pengabdian masyarakat, publikasi berita, program studi, dan fasilitas.</p>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../beranda-desktop/BerandaDesktop.html" class="px-4 py-2.5 rounded bg-surface-container-lowest border border-outline-variant text-primary font-label text-label-lg hover:bg-primary-container">Lihat Portal Publik</a>
+          <a href="../admin-tambah-kegiatan-desktop/AdminTambahKegiatanDesktop.html" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:opacity-95">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>Tambah Kegiatan</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-4 gap-gutter-lg items-stretch">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant">Total Pengabdian</span>
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">volunteer_activism</span>
+          </div>
+          <p class="font-headline text-display-md text-on-surface tabular-nums">18</p>
+          <span class="font-label text-label-sm text-success">4 kegiatan sedang berlangsung</span>
+        </div>
+
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant">Berita &amp; Pengumuman</span>
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">newspaper</span>
+          </div>
+          <p class="font-headline text-display-md text-on-surface tabular-nums">24</p>
+          <span class="font-label text-label-sm text-on-surface-variant">3 pengumuman aktif</span>
+        </div>
+
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant">Mahasiswa D-III</span>
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">school</span>
+          </div>
+          <p class="font-headline text-display-md text-on-surface tabular-nums">248</p>
+          <span class="font-label text-label-sm text-on-surface-variant">Akreditasi Baik Sekali</span>
+        </div>
+
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant">Fasilitas Kampus</span>
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">apartment</span>
+          </div>
+          <p class="font-headline text-display-md text-on-surface tabular-nums">6</p>
+          <span class="font-label text-label-sm text-on-surface-variant">Semua laboratorium siap pakai</span>
+        </div>
+      </div>
+
+      <!-- Two-Column Summary -->
+      <div class="grid grid-cols-12 gap-gutter-lg items-start">
+        <section class="col-span-7 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <h2 class="font-headline text-headline-sm text-on-surface">Kegiatan Pengabdian Terbaru</h2>
+            <a href="../admin-tabel-pengabdian-desktop/AdminTabelPengabdianDesktop.html" class="font-label text-label-md text-primary hover:underline">Kelola Semua →</a>
+          </div>
+          <div class="divide-y divide-outline-variant">
+            <div class="py-3 flex items-center justify-between gap-4">
+              <div>
+                <p class="font-label text-label-lg text-on-surface">Edukasi Gizi Ibu Hamil &amp; Pencegahan Stunting</p>
+                <p class="font-body text-body-md text-on-surface-variant">Desa Sukamaju • 18 Okt 2026</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm shrink-0">Berlangsung</span>
+            </div>
+            <div class="py-3 flex items-center justify-between gap-4">
+              <div>
+                <p class="font-label text-label-lg text-on-surface">Skrining Anemia &amp; Kesehatan Reproduksi Remaja</p>
+                <p class="font-body text-body-md text-on-surface-variant">SMAN 2 Kalasan • 29 Okt 2026</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm shrink-0">Terjadwal</span>
+            </div>
+            <div class="py-3 flex items-center justify-between gap-4">
+              <div>
+                <p class="font-label text-label-lg text-on-surface">Pelatihan Pijat Bayi &amp; Konseling ASI Eksklusif</p>
+                <p class="font-body text-body-md text-on-surface-variant">Puskesmas Depok II • 02 Okt 2026</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm shrink-0">Selesai</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="col-span-5 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <h2 class="font-headline text-headline-sm text-on-surface">Berita &amp; Info Terkini</h2>
+            <a href="../admin-berita-info-desktop/AdminBeritaInfoDesktop.html" class="font-label text-label-md text-primary hover:underline">Kelola →</a>
+          </div>
+          <div class="divide-y divide-outline-variant">
+            <div class="py-3 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-secondary">Pengumuman • 20 Okt 2026</span>
+              <p class="font-label text-label-lg text-on-surface">Jadwal Pengisian KRS Semester Ganjil 2026/2027</p>
+            </div>
+            <div class="py-3 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-primary">Berita • 14 Okt 2026</span>
+              <p class="font-label text-label-lg text-on-surface">Tingkat Kelulusan Uji Kompetensi Bidan Mencapai 98,4%</p>
+            </div>
+            <div class="py-3 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-primary">Berita • 08 Okt 2026</span>
+              <p class="font-label text-label-lg text-on-surface">Kerja Sama Praktik Klinik dengan RSUD Sleman</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </main>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Pengabdian Masyarakat — Akademi Kebidanan Bunda Cendekia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Navbar (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-[1240px] mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="../beranda-desktop/BerandaDesktop.html" class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">health_and_safety</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-surface leading-tight">Akademi Kebidanan</span>
+            <span class="font-label text-label-md text-secondary">Bunda Cendekia</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="flex items-center gap-gutter-xl">
+          <a href="../beranda-desktop/BerandaDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Beranda</a>
+          <a href="../program-studi-desktop/ProgramStudiDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Program Studi</a>
+          <a href="../daftar-pengabdian-desktop/DaftarPengabdianDesktop.html" class="font-label text-label-lg text-primary border-b-2 border-primary py-1">Pengabdian</a>
+          <a href="../berita-info-desktop/BeritaInfoDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Berita</a>
+          <a href="../fasilitas-desktop/FasilitasDesktop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change">Fasilitas</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a
+            href="../login-desktop/LoginDesktop.html"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="inline-flex items-center justify-center gap-gutter-sm px-5 py-2.5 rounded bg-primary text-on-primary font-label text-label-lg"
+          >
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+            <span data-design-text-token="label-lg">Masuk</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-section">
+      <div class="max-w-[1240px] mx-auto px-page-margin flex flex-col gap-gutter-xl">
+
+        <!-- Header Halaman -->
+        <div class="flex flex-col gap-gutter-xs border-b border-outline-variant pb-gutter-lg">
+          <span class="font-label text-label-md text-secondary">Tri Dharma Perguruan Tinggi</span>
+          <h1 class="font-headline text-display-md text-on-surface">Daftar Pengabdian Masyarakat</h1>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-2xl">
+            Arsip dan agenda kegiatan pengabdian sivitas akademika Akademi Kebidanan Bunda Cendekia bersama mitra puskesmas, posyandu, dan desa binaan.
+          </p>
+        </div>
+
+        <!-- Pencarian & Filter Status -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="relative flex-1 min-w-[300px] max-w-md flex items-center">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+            <input
+              type="search"
+              placeholder="Cari judul kegiatan, desa binaan, atau ketua tim..."
+              aria-label="Cari kegiatan pengabdian masyarakat"
+              class="w-full rounded border border-outline-variant bg-surface pl-10 pr-4 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
+            >
+          </div>
+
+          <div class="flex items-center gap-gutter-sm" role="group" aria-label="Filter status kegiatan">
+            <button type="button" class="px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md">Semua (18)</button>
+            <button type="button" class="px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-primary font-label text-label-md">Berlangsung (4)</button>
+            <button type="button" class="px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-primary font-label text-label-md">Terjadwal (5)</button>
+            <button type="button" class="px-4 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface-variant hover:border-primary font-label text-label-md">Selesai (9)</button>
+          </div>
+        </div>
+
+        <!-- Grid Daftar Pengabdian (6 Kartu) -->
+        <div class="grid grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- 1 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Berlangsung</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant">PKM-2026-04</span>
+              </div>
+              <h2 class="font-headline text-headline-sm text-on-surface">Edukasi Gizi Ibu Hamil &amp; Pencegahan Stunting</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Pendampingan menu bergizi seimbang dan pemantauan kadar HB ibu hamil trimester II–III.</p>
+              <div class="pt-1 flex flex-col gap-1 text-on-surface-variant font-body text-body-md">
+                <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">location_on</span><span>Posyandu Melati, Desa Sukamaju</span></div>
+                <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">person</span><span>Bdn. Rahmawati, M.Keb.</span></div>
+              </div>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant">18 Oktober 2026</span>
+              <a href="../detail-pengabdian-desktop/DetailPengabdianDesktop.html" class="font-label text-label-lg text-primary hover:underline inline-flex items-center gap-1">Lihat Detail <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
+            </footer>
+          </article>
+
+          <!-- 2 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Terjadwal</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant">PKM-2026-05</span>
+              </div>
+              <h2 class="font-headline text-headline-sm text-on-surface">Skrining Anemia &amp; Kesehatan Reproduksi Remaja</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Pemeriksaan kadar hemoglobin gratis dan konseling konsumsi tablet tambah darah.</p>
+              <div class="pt-1 flex flex-col gap-1 text-on-surface-variant font-body text-body-md">
+                <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">location_on</span><span>SMA Negeri 2 Kalasan</span></div>
+                <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">person</span><span>Bdn. Sri Wahyuni, M.Keb.</span></div>
+              </div>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant">29 Oktober 2026</span>
+              <a href="../detail-pengabdian-desktop/DetailPengabdianDesktop.html" class="font-label text-label-lg text-primary hover:underline inline-flex items-center gap-1">Lihat Detail <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
+            </footer>
+          </article>
+
+          <!-- 3 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Berlangsung</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant">PKM-2026-06</span>
+              </div>
+              <h2 class="font-headline text-headline-sm text-on-surface">Kelas Senam Hamil &amp; Persiapan Persalinan</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Latihan pernapasan, postur tubuh, dan manajemen nyeri persalinan bagi ibu hamil.</p>
+              <div class="pt-1 flex flex-col gap-1 text-on-surface-variant font-body text-body-md">
+                <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">location_on</span><span>Klinik Pratama Bunda Cendekia</span></div>
+                <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">person</span><span>Bdn. Lestari Handayani, M.Kes.</span></div>
+              </div>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant">21 Oktober 2026</span>
+              <a href="../detail-pengabdian-desktop/DetailPengabdianDesktop.html" class="font-label text-label-lg text-primary hover:underline inline-flex items-center gap-1">Lihat Detail <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
+            </footer>
+          </article>
+
+          <!-- 4 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Selesai</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant">PKM-2026-03</span>
+              </div>
+              <h2 class="font-headline text-headline-sm text-on-surface">Pelatihan Pijat Bayi &amp; Konseling ASI Eksklusif</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Pendampingan teknik menyusui yang benar dan stimulasi tumbuh kembang bayi 0–6 bulan.</p>
+              <div class="pt-1 flex flex-col gap-1 text-on-surface-variant font-body text-body-md">
+                <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">location_on</span><span>Puskesmas Depok II</span></div>
+                <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">person</span><span>Bdn. Dian Permata, M.Tr.Keb.</span></div>
+              </div>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant">02 Oktober 2026</span>
+              <a href="../detail-pengabdian-desktop/DetailPengabdianDesktop.html" class="font-label text-label-lg text-primary hover:underline inline-flex items-center gap-1">Lihat Detail <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
+            </footer>
+          </article>
+
+          <!-- 5 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Terjadwal</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant">PKM-2026-07</span>
+              </div>
+              <h2 class="font-headline text-headline-sm text-on-surface">Pelatihan Kader Posyandu Deteksi Dini Risiko Tinggi</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Penguatan kapasitas kader dalam mengenali tanda bahaya kehamilan dan rujukan cepat.</p>
+              <div class="pt-1 flex flex-col gap-1 text-on-surface-variant font-body text-body-md">
+                <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">location_on</span><span>Balai Desa Condongcatur</span></div>
+                <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">person</span><span>Bdn. Nurul Hidayah, M.Keb.</span></div>
+              </div>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant">05 November 2026</span>
+              <a href="../detail-pengabdian-desktop/DetailPengabdianDesktop.html" class="font-label text-label-lg text-primary hover:underline inline-flex items-center gap-1">Lihat Detail <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
+            </footer>
+          </article>
+
+          <!-- 6 -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Selesai</span>
+                <span class="font-mono text-mono-sm text-on-surface-variant">PKM-2026-02</span>
+              </div>
+              <h2 class="font-headline text-headline-sm text-on-surface">Penyuluhan KB Pasca Persalinan &amp; Kesehatan Ibu Nifas</h2>
+              <p class="font-body text-body-md text-on-surface-variant">Konseling pemilihan kontrasepsi aman bagi ibu menyusui dan perawatan masa nifas.</p>
+              <div class="pt-1 flex flex-col gap-1 text-on-surface-variant font-body text-body-md">
+                <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">location_on</span><span>Puskesmas Ngemplak</span></div>
+                <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">person</span><span>Bdn. Rahmawati, M.Keb.</span></div>
+              </div>
+            </div>
+            <footer class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+              <span class="font-label text-label-sm text-on-surface-variant">19 September 2026</span>
+              <a href="../detail-pengabdian-desktop/DetailPengabdianDesktop.html" class="font-label text-label-lg text-primary hover:underline inline-flex items-center gap-1">Lihat Detail <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Paginasi -->
+        <div class="pt-gutter-md border-t border-outline-variant flex items-center justify-between">
+          <p class="font-body text-body-md text-on-surface-variant tabular-nums">
+            Menampilkan <span class="font-label text-on-surface">1–6</span> dari <span class="font-label text-on-surface">18</span> kegiatan
+          </p>
+          <nav aria-label="Paginasi daftar pengabdian" class="flex items-center gap-2">
+            <button type="button" disabled class="px-3.5 py-2 rounded border border-outline-variant bg-surface-container-low text-on-surface-variant opacity-60 font-label text-label-md">Sebelumnya</button>
+            <button type="button" aria-current="page" class="w-9 h-9 rounded bg-primary text-on-primary font-label text-label-md tabular-nums">1</button>
+            <button type="button" class="w-9 h-9 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-primary-container font-label text-label-md tabular-nums">2</button>
+            <button type="button" class="w-9 h-9 rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-primary-container font-label text-label-md tabular-nums">3</button>
+            <button type="button" class="px-3.5 py-2 rounded border border-outline-variant bg-surface-container-lowest text-primary hover:bg-primary-container font-label text-label-md">Berikutnya</button>
+          </nav>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Footer (Shell Parity) -->
+    <footer class="bg-primary text-on-primary py-section border-t border-outline-variant">
+      <div class="max-w-[1240px] mx-auto px-page-margin flex items-center justify-between font-label text-label-sm text-primary-container">
+        <span>© 2026 Akademi Kebidanan Bunda Cendekia. Seluruh hak cipta dilindungi.</span>
+        <span>Jl. Pendidikan Kesehatan No. 45, Sleman, Yogyakarta</span>
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>

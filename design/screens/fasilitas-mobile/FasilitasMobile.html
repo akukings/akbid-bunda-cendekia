@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fasilitas Mobile — Akademi Kebidanan Bunda Cendekia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="px-page-margin-mobile h-16 flex items-center justify-between gap-2">
+        <a href="../beranda-mobile/BerandaMobile.html" class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">health_and_safety</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-label-lg text-on-surface leading-tight">Akbid Bunda Cendekia</span>
+            <span class="font-label text-label-sm text-secondary">Fasilitas Kampus</span>
+          </div>
+        </a>
+        <a href="../login-mobile/LoginMobile.html" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-md">Masuk</a>
+      </div>
+    </header>
+
+    <main class="flex-1 py-section-mobile px-page-margin-mobile flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-1">
+        <span class="font-label text-label-md text-secondary">Sarana Pembelajaran</span>
+        <h1 class="font-headline text-display-md-mobile text-on-surface">Fasilitas Kampus</h1>
+        <p class="font-body text-body-md text-on-surface-variant">Laboratorium klinis, klinik pratama, dan sarana penunjang akademik.</p>
+      </div>
+
+      <article class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+        <img src="../../images/fasilitas_lab_kebidanan.jpg" alt="Lab Asuhan Persalinan" class="w-full h-44 object-cover">
+        <div class="p-gutter-md flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-primary">Fasilitas Unggulan • Gedung Utama Lt. 2</span>
+          <h2 class="font-headline text-headline-sm text-on-surface">Laboratorium Asuhan Persalinan &amp; OSCE</h2>
+          <p class="font-body text-body-md text-on-surface-variant">Manekin persalinan modern dan ruang observasi praktik terstandar nasional.</p>
+        </div>
+      </article>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <h3 class="font-headline text-headline-sm text-on-surface">Lab Antenatal &amp; Nifas</h3>
+          <p class="font-body text-body-md text-on-surface-variant">Simulasi pemeriksaan kehamilan dan perawatan ibu nifas.</p>
+        </article>
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <h3 class="font-headline text-headline-sm text-on-surface">Klinik Pratama Bunda Cendekia</h3>
+          <p class="font-body text-body-md text-on-surface-variant">Layanan KIA masyarakat dan praktik terawasi mahasiswa.</p>
+        </article>
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-1">
+          <h3 class="font-headline text-headline-sm text-on-surface">Perpustakaan &amp; Ruang CBT</h3>
+          <p class="font-body text-body-md text-on-surface-variant">4.800+ koleksi buku kebidanan dan 50 unit komputer simulasi UKOM.</p>
+        </article>
+      </div>
+    </main>
+
+    <footer class="bg-primary text-on-primary py-6 px-page-margin-mobile font-label text-label-sm text-primary-container">
+      © 2026 Akademi Kebidanan Bunda Cendekia
+    </footer>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk Panel Admin Mobile — Akademi Kebidanan Bunda Cendekia</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between px-page-margin-mobile py-gutter-lg gap-gutter-md">
+
+    <!-- Baris Navigasi Atas -->
+    <header class="flex items-center justify-between gap-2">
+      <a href="../beranda-mobile/BerandaMobile.html" class="inline-flex items-center gap-1.5 font-label text-label-md text-primary hover:underline rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span>Beranda</span>
+      </a>
+      <span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+        Akses Pengelola
+      </span>
+    </header>
+
+    <!-- Kotak Input Login -->
+    <main class="w-full my-auto">
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col items-center text-center gap-1.5">
+          <div class="w-11 h-11 rounded-md bg-primary text-on-primary flex items-center justify-center mb-1">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">health_and_safety</span>
+          </div>
+          <span class="font-label text-label-sm text-secondary">Akademi Kebidanan Bunda Cendekia</span>
+          <h1 class="font-headline text-headline-md text-on-surface">Masuk ke Panel Admin</h1>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Gunakan email institusi terdaftar untuk mengelola data portal Akademi Kebidanan Bunda Cendekia.
+          </p>
+        </div>
+
+        <!-- Tab Peran Interaktif -->
+        
+
+        <!-- Form Utama -->
+        <form id="login-form" class="flex flex-col gap-gutter-md" action="../admin-dashboard-mobile/AdminDashboardMobile.html" method="get" novalidate>
+          <!-- Pesan Status / Error -->
+          <div id="login-feedback" hidden class="p-3 rounded bg-error-container text-on-error-container font-body text-body-md flex items-center gap-2">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">error</span>
+            <span id="login-feedback-text">Mohon lengkapi email dan kata sandi institusi.</span>
+          </div>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-on-surface">Email Institusi</span>
+              
+            </div>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">mail</span>
+              <input id="email-input" type="email" placeholder="lppm@bundacendekia.ac.id" autocomplete="username" required class="w-full rounded border border-outline-variant bg-surface pl-10 pr-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface">Kata Sandi</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">lock</span>
+              <input id="password-input" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password" required class="w-full rounded border border-outline-variant bg-surface pl-10 pr-10 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <button type="button" id="toggle-password-btn" aria-label="Tampilkan kata sandi" class="absolute right-3 text-on-surface-variant hover:text-on-surface rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span id="toggle-password-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <div class="flex items-center justify-between pt-0.5">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" class="rounded border-outline-variant text-primary focus:ring-primary">
+              <span class="font-body text-body-md text-on-surface-variant">Ingat sesi saya</span>
+            </label>
+            <button type="button" id="forgot-toggle-btn" class="font-label text-label-md text-primary hover:underline rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              Lupa sandi?
+            </button>
+          </div>
+
+          <button id="submit-btn" type="submit" class="w-full mt-1 inline-flex items-center justify-center gap-gutter-sm px-5 py-3 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+            <span id="submit-btn-label">Masuk ke Panel Admin</span>
+          </button>
+        </form>
+
+        <!-- Panel Interaktif Lupa Kata Sandi -->
+        <div id="forgot-panel" hidden class="bg-surface-container-low border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface">Atur Ulang Kata Sandi</span>
+            <button type="button" id="forgot-close-btn" aria-label="Tutup panel lupa kata sandi" class="text-on-surface-variant hover:text-on-surface rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant">
+            Masukkan email institusi Anda untuk menerima tautan pemulihan dari unit TI kampus.
+          </p>
+          <div class="flex items-center gap-2">
+            <input id="reset-email-input" type="email" placeholder="nama@bundacendekia.ac.id" class="flex-1 min-w-0 rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <button type="button" id="send-reset-btn" class="px-3.5 py-2 rounded bg-secondary text-on-secondary font-label text-label-md hover:opacity-95 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              Kirim
+            </button>
+          </div>
+          <p id="reset-status" hidden class="font-label text-label-sm text-success">
+            Tautan pemulihan telah dikirim ke email institusi Anda.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center font-label text-label-sm text-on-surface-variant py-1">
+      © 2026 Akademi Kebidanan Bunda Cendekia
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const roleTabs = document.querySelectorAll('.role-tab');
+      const emailInput = document.getElementById('email-input');
+      const passwordInput = document.getElementById('password-input');
+      let currentRole = 'admin';
+
+      roleTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          currentRole = tab.id === 'role-admin' ? 'admin' : 'akademik';
+          emailInput.placeholder = currentRole === 'admin'
+            ? 'lppm@bundacendekia.ac.id'
+            : 'akademik@bundacendekia.ac.id';
+
+          roleTabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'role-tab py-2 px-2.5 rounded bg-surface-container-lowest text-primary font-label text-label-md border border-outline-variant transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary'
+              : 'role-tab py-2 px-2.5 rounded text-on-surface-variant hover:text-on-surface font-label text-label-md border border-transparent transition-colors duration-state-change focus:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          });
+        });
+      });
+
+      const togglePassBtn = document.getElementById('toggle-password-btn');
+      const togglePassIcon = document.getElementById('toggle-password-icon');
+      togglePassBtn.addEventListener('click', () => {
+        const isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        togglePassIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+        togglePassBtn.setAttribute('aria-label', isHidden ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+      });
+
+      document.getElementById('demo-fill-btn').addEventListener('click', () => {
+        emailInput.value = currentRole === 'admin' ? 'lppm@bundacendekia.ac.id' : 'akademik@bundacendekia.ac.id';
+        passwordInput.value = 'BundaCendekia2026!';
+        document.getElementById('login-feedback').hidden = true;
+      });
+
+      const forgotPanel = document.getElementById('forgot-panel');
+      const resetStatus = document.getElementById('reset-status');
+      document.getElementById('forgot-toggle-btn').addEventListener('click', () => {
+        forgotPanel.hidden = !forgotPanel.hidden;
+        resetStatus.hidden = true;
+      });
+      document.getElementById('forgot-close-btn').addEventListener('click', () => {
+        forgotPanel.hidden = true;
+      });
+      document.getElementById('send-reset-btn').addEventListener('click', () => {
+        const resetEmail = document.getElementById('reset-email-input').value.trim();
+        if (resetEmail) {
+          resetStatus.hidden = false;
+        }
+      });
+
+      const form = document.getElementById('login-form');
+      const feedback = document.getElementById('login-feedback');
+      const feedbackText = document.getElementById('login-feedback-text');
+      const submitLabel = document.getElementById('submit-btn-label');
+
+      form.addEventListener('submit', (e) => {
+        if (!emailInput.value.trim() || !passwordInput.value.trim()) {
+          e.preventDefault();
+          feedbackText.textContent = 'Mohon masukkan email institusi dan kata sandi terlebih dahulu.';
+          feedback.hidden = false;
+          return;
+        }
+        feedback.hidden = true;
+        submitLabel.textContent = 'Memproses...';
+      });
+    })();
+  </script>
+
+</body></html>
