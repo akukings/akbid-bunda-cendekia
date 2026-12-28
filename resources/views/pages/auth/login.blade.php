@@ -145,10 +145,11 @@
                     @endif
 
                     @if (session('reset_success'))
-                        <div role="status" class="flex items-start gap-2 rounded-[8px] bg-success-container p-3 text-on-success-container">
-                            <x-icon name="check_circle" class="mt-0.5 shrink-0 text-[18px]" />
-                            <p class="font-body text-body-md">{{ session('reset_success') }}</p>
-                        </div>
+                        <x-flash-popup type="success" :message="session('reset_success')" />
+                    @endif
+
+                    @if (session('reset_status'))
+                        <x-flash-popup type="success" :message="session('reset_status')" />
                     @endif
 
                     <form method="POST" action="{{ route('login.store') }}" class="flex flex-col gap-4" x-data="{ submitting: false }" @submit="submitting = true">
@@ -259,12 +260,6 @@
                                 <p role="alert" class="font-label text-label-sm text-error">{{ $errors->forgotPassword->first('reset_email') }}</p>
                             @endif
                         </form>
-                        @if (session('reset_status'))
-                            <p role="status" class="flex items-start gap-1.5 font-label text-label-sm text-success">
-                                <x-icon name="check_circle" class="shrink-0 text-[16px]" />
-                                <span>{{ session('reset_status') }}</span>
-                            </p>
-                        @endif
                     </div>
                 </div>
 

@@ -58,14 +58,11 @@
 
             <main class="flex min-w-0 flex-1 flex-col gap-4 px-4 py-6 lg:gap-6 lg:p-8">
                 @if (session('success'))
-                    @include('partials.flash')
+                    <x-flash-popup type="success" :message="session('success')" />
                 @endif
 
                 @if (session('error'))
-                    <div role="alert" class="flex items-start gap-2.5 rounded-[8px] border border-error/20 bg-error-container p-3.5 text-on-error-container">
-                        <x-icon name="error" class="mt-0.5 shrink-0 text-[20px]" />
-                        <p class="flex-1 font-body text-body-md">{{ session('error') }}</p>
-                    </div>
+                    <x-flash-popup type="error" :message="session('error')" />
                 @endif
 
                 @yield('content')

@@ -22,9 +22,7 @@
         @endif
 
         @if (session('success'))
-            <div class="mx-auto w-full max-w-[1240px] px-4 pt-4 lg:px-6">
-                @include('partials.flash')
-            </div>
+            <x-flash-popup type="success" :message="session('success')" />
         @endif
 
         <main id="konten" class="flex-1">
