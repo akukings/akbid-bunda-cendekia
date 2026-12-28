@@ -113,6 +113,7 @@
                 type="date"
                 name="activity_date"
                 value="{{ old('activity_date', $service->activity_date?->format('Y-m-d')) }}"
+                min="{{ now()->format('Y-m-d') }}"
                 required
                 @class([
                     $inputBase,

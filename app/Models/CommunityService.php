@@ -138,7 +138,7 @@ class CommunityService extends Model
         foreach (preg_split('/\R/', $this->description) ?: [] as $line) {
             $line = trim($line);
 
-            if (Str::startsWith($line, ['- ', '• '])) {
+            if (Str::startsWith($line, ['- ', '• ', '* '])) {
                 $points[] = ltrim(Str::substr($line, 2));
             }
         }
@@ -154,11 +154,23 @@ class CommunityService extends Model
         $paragraphs = [];
 
         foreach ($this->descriptionBlocks() as $block) {
-            if (Str::startsWith($block, ['- ', '• '])) {
-                continue;
+            $lines = [];
+
+            foreach (preg_split('/\R/', $block) ?: [] as $line) {
+                $line = trim($line);
+
+                if (Str::startsWith($line, ['- ', '• ', '* '])) {
+                    continue;
+                }
+
+                if ($line !== '') {
+                    $lines[] = $line;
+                }
             }
 
-            $paragraphs[] = $block;
+            if ($lines !== []) {
+                $paragraphs[] = implode("\n", $lines);
+            }
         }
 
         return $paragraphs;

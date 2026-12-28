@@ -112,7 +112,7 @@ class NewsAnnouncementPageTest extends TestCase
             'category' => 'Berita',
             'published_at' => now()->subDay(),
             'status' => 'published',
-            'body' => "Paragraf pembuka berita yang cukup panjang untuk ditampilkan.\n\n- Poin pertama yang perlu diketahui\n- Poin kedua yang perlu diketahui",
+            'body' => "Paragraf pembuka berita yang cukup panjang untuk ditampilkan.\n- Poin pertama yang perlu diketahui\n- Poin kedua yang perlu diketahui",
             'user_id' => $author->id,
         ]);
 
@@ -120,7 +120,9 @@ class NewsAnnouncementPageTest extends TestCase
             ->assertOk()
             ->assertSee('Berita Dengan Poin Rincian')
             ->assertSee('Rincian Informasi')
-            ->assertSee('Poin pertama yang perlu diketahui');
+            ->assertSee('Poin pertama yang perlu diketahui')
+            ->assertSee('Paragraf pembuka berita yang cukup panjang untuk ditampilkan.')
+            ->assertDontSee("Paragraf pembuka berita yang cukup panjang untuk ditampilkan.\n- Poin pertama", false);
 
         News::query()->create([
             'title' => 'Berita Draf Detail',

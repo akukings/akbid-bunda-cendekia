@@ -105,6 +105,7 @@
                 type="date"
                 name="published_at"
                 value="{{ $publishedValue }}"
+                min="{{ now()->format('Y-m-d') }}"
                 required
                 @class([
                     $inputBase,

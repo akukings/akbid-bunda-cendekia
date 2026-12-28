@@ -42,11 +42,23 @@ trait HasBodyContent
         $paragraphs = [];
 
         foreach ($this->bodyBlocks() as $block) {
-            if (Str::startsWith($block, ['- ', '• ', '* '])) {
-                continue;
+            $lines = [];
+
+            foreach (preg_split('/\R/', $block) ?: [] as $line) {
+                $line = trim($line);
+
+                if (Str::startsWith($line, ['- ', '• ', '* '])) {
+                    continue;
+                }
+
+                if ($line !== '') {
+                    $lines[] = $line;
+                }
             }
 
-            $paragraphs[] = $block;
+            if ($lines !== []) {
+                $paragraphs[] = implode("\n", $lines);
+            }
         }
 
         return $paragraphs;

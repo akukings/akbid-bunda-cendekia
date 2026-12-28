@@ -51,7 +51,7 @@
                         @include('partials.article-body', [
                             'paragraphs' => $paragraphs,
                             'points' => $points,
-                            'pointsTitle' => 'Rincian Pengumuman',
+                            'pointsTitle' => 'Rincian Informasi',
                             'fallback' => $announcement->body,
                         ])
                     </div>
