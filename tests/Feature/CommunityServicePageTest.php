@@ -77,4 +77,29 @@ class CommunityServicePageTest extends TestCase
 
         $this->get('/pengabdian/slug-yang-tidak-ada')->assertNotFound();
     }
+
+    public function test_detail_pengabdian_menampilkan_nomor_kontak_yang_terhubung_ke_whatsapp(): void
+    {
+        $service = CommunityService::query()->create([
+            'title' => 'Edukasi Kesehatan Ibu Hamil',
+            'activity_date' => '2026-12-30',
+            'location' => 'Posyandu Melati, Sleman',
+            'person_in_charge' => 'Bdn. Rahmawati, S.ST., M.Keb.',
+            'contact_phone' => '0812-3456-7890',
+            'status' => CommunityService::STATUS_UPCOMING,
+            'description' => 'Kegiatan edukasi kesehatan ibu hamil yang lengkap untuk pengujian halaman publik.',
+        ]);
+
+        $expectedUrl = 'https://wa.me/6281234567890?text='.rawurlencode('Halo, saya ingin bertanya tentang kegiatan pengabdian masyarakat "'.$service->title.'".');
+
+        $response = $this->get('/pengabdian/'.$service->slug);
+
+        $response->assertOk();
+        $response->assertSee('Informasi Pelaksanaan');
+        $response->assertSee('Nomor Kontak');
+        $response->assertSee('0812-3456-7890');
+        $response->assertSee($expectedUrl, false);
+        $response->assertSee('target="_blank"', false);
+        $response->assertSee('rel="noopener"', false);
+    }
 }

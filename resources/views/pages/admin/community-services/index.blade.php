@@ -2,6 +2,15 @@
 
 @section('title', 'Kelola Pengabdian Masyarakat — Panel Admin')
 
+@section('mobile_title', 'Pengabdian')
+
+@section('mobile_action')
+    <a href="{{ route('admin.community-services.create') }}" class="inline-flex shrink-0 items-center gap-1 rounded-[8px] bg-primary px-3 py-1.5 font-label text-label-md text-on-primary transition-colors duration-150 hover:bg-primary/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+        <x-icon name="add" class="text-[16px]" />
+        <span>Tambah Kegiatan</span>
+    </a>
+@endsection
+
 @section('content')
     @php
         $adminChips = [

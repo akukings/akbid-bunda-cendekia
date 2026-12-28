@@ -80,6 +80,19 @@
                                 <p class="font-label text-label-md text-on-surface">{{ $service->person_in_charge }}</p>
                             </div>
                         </div>
+                        @if ($service->contact_phone)
+                            <div class="flex items-start gap-2.5">
+                                <x-icon name="chat" class="mt-0.5 shrink-0 text-[18px] text-primary" />
+                                <div>
+                                    <p class="font-label text-label-sm text-on-surface-variant">Nomor Kontak</p>
+                                    @if ($service->whatsapp_url)
+                                        <a href="{{ $service->whatsapp_url }}" target="_blank" rel="noopener" class="font-label text-label-md text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">{{ $service->contact_phone }}</a>
+                                    @else
+                                        <p class="font-label text-label-md text-on-surface">{{ $service->contact_phone }}</p>
+                                    @endif
+                                </div>
+                            </div>
+                        @endif
                         @if ($service->partner)
                             <div class="flex items-start gap-2.5">
                                 <x-icon name="handshake" class="mt-0.5 shrink-0 text-[18px] text-primary" />
@@ -116,6 +129,14 @@
                             </div>
                         @endif
                     </div>
+
+                    {{-- Kartu bagikan khusus mobile: tepat di bawah isi artikel --}}
+                    <x-share-card
+                        title="Kolaborasi &amp; Publikasi"
+                        description="Bagikan informasi kegiatan ini kepada keluarga, rekan mahasiswa, atau mitra kampus."
+                        button-label="Bagikan Informasi"
+                        class="lg:hidden"
+                    />
                 </article>
 
                 <aside class="hidden flex-col gap-5 lg:col-span-4 lg:flex lg:gap-6">
@@ -157,6 +178,23 @@
                                 </div>
                             </div>
 
+                            @if ($service->contact_phone)
+                                <div class="flex items-start gap-3">
+                                    <x-icon name="chat" class="mt-0.5 shrink-0 text-[20px] text-primary" />
+                                    <div>
+                                        <p class="font-label text-label-sm text-on-surface-variant">Nomor Kontak</p>
+                                        @if ($service->whatsapp_url)
+                                            <a href="{{ $service->whatsapp_url }}" target="_blank" rel="noopener" aria-label="Hubungi {{ $service->contact_phone }} melalui WhatsApp" class="inline-flex items-center gap-1.5 rounded-sm font-label text-label-lg text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                                <span>{{ $service->contact_phone }}</span>
+                                                <x-icon name="chat" class="text-[16px]" />
+                                            </a>
+                                        @else
+                                            <p class="font-label text-label-lg text-on-surface">{{ $service->contact_phone }}</p>
+                                        @endif
+                                    </div>
+                                </div>
+                            @endif
+
                             <div class="flex items-start gap-3">
                                 <x-icon name="schedule" class="mt-0.5 shrink-0 text-[20px] text-primary" />
                                 <div>
@@ -172,14 +210,14 @@
                     <div class="flex flex-col gap-3 rounded-xl border border-outline-variant bg-surface-container-low p-6">
                         <h3 class="font-headline text-headline-sm text-on-surface">Kolaborasi &amp; Publikasi</h3>
                         <p class="font-body text-body-md text-on-surface-variant">
-                            Kegiatan ini melibatkan dosen dan mahasiswa Program Studi D-III Kebidanan sebagai fasilitator lapangan bersama mitra di wilayah binaan.
+                            Bagikan informasi kegiatan ini kepada keluarga, rekan mahasiswa, atau mitra kampus.
                         </p>
                         <div class="pt-2">
                             <button
                                 type="button"
                                 x-data="{ copied: false, async share() { if (await window.sharePage()) { this.copied = true; setTimeout(() => this.copied = false, 2200); } } }"
                                 @click="share()"
-                                class="inline-flex w-full items-center justify-center gap-2 rounded-[8px] bg-primary px-4 py-2.5 font-label text-label-lg text-on-primary transition-colors duration-150 hover:bg-primary/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                                class="inline-flex w-full items-center justify-center gap-2 rounded-[8px] bg-primary px-4 py-2.5 font-label text-label-lg text-on-primary transition-colors duration-150 hover:bg-primary/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 cursor-pointer"
                             >
                                 <x-icon name="share" x-show="!copied" class="text-[18px]" />
                                 <x-icon name="check" x-show="copied" x-cloak class="text-[18px]" />

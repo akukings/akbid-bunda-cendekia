@@ -38,6 +38,19 @@ class CommunityServiceRequest extends FormRequest
             'longitude' => ['nullable', 'numeric', 'between:-180,180'],
             'partner' => ['nullable', 'string', 'max:255'],
             'person_in_charge' => ['required', 'string', 'max:255'],
+            'contact_phone' => [
+                'nullable',
+                'string',
+                'max:30',
+                function (string $attribute, mixed $value, \Closure $fail): void {
+                    $digits = preg_replace('/\D+/', '', (string) $value) ?? '';
+                    $length = strlen($digits);
+
+                    if ($length < 8 || $length > 15) {
+                        $fail('Nomor kontak harus berisi 8 sampai 15 digit angka.');
+                    }
+                },
+            ],
             'description' => ['required', 'string', 'min:20', 'max:20000'],
             'image' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
             'remove_image' => ['nullable', 'boolean'],
@@ -63,6 +76,7 @@ class CommunityServiceRequest extends FormRequest
             'longitude.numeric' => 'Titik peta tidak valid.',
             'longitude.between' => 'Titik peta tidak valid.',
             'person_in_charge.required' => 'Ketua tim pelaksana wajib diisi.',
+            'contact_phone.max' => 'Nomor kontak maksimal 30 karakter.',
             'description.required' => 'Deskripsi kegiatan wajib diisi.',
             'description.min' => 'Deskripsi kegiatan minimal 20 karakter.',
             'description.max' => 'Deskripsi kegiatan terlalu panjang.',
@@ -86,6 +100,7 @@ class CommunityServiceRequest extends FormRequest
             'location' => 'lokasi',
             'partner' => 'mitra sasaran',
             'person_in_charge' => 'ketua tim pelaksana',
+            'contact_phone' => 'nomor kontak',
             'description' => 'deskripsi kegiatan',
             'image' => 'foto dokumentasi',
             'remove_image' => 'hapus foto dokumentasi',

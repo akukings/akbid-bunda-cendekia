@@ -141,16 +141,6 @@
 
             @include('pages.admin.study-programs._profile-fields', ['program' => $program])
 
-            <div class="flex flex-col gap-2 border-t border-outline-variant pt-4 lg:flex-row lg:items-center lg:justify-end">
-                <button
-                    type="submit"
-                    :disabled="submitting"
-                    class="inline-flex w-full items-center justify-center gap-2 rounded-[8px] bg-primary px-5 py-2.5 font-label text-label-lg text-on-primary transition-colors duration-150 hover:bg-primary/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-70 lg:hidden"
-                >
-                    <x-icon name="save" class="text-[18px]" />
-                    <span x-text="submitting ? 'Menyimpan...' : 'Simpan Perubahan'">Simpan Perubahan</span>
-                </button>
-            </div>
         </form>
 
         {{-- Tabel Mata Kuliah Inti --}}

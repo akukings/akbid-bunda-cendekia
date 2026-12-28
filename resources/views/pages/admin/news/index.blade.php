@@ -5,10 +5,16 @@
 @section('mobile_title', 'Berita & Info')
 
 @section('mobile_action')
-    <a href="{{ route('admin.news.create') }}" class="inline-flex shrink-0 items-center gap-1 rounded-[8px] bg-primary px-3 py-1.5 font-label text-label-md text-on-primary transition-colors duration-150 hover:bg-primary/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
-        <x-icon name="add" class="text-[16px]" />
-        <span>Tambah</span>
-    </a>
+    <div class="flex shrink-0 items-center gap-1">
+        <a href="{{ route('admin.announcements.create') }}" aria-label="Tambah Pengumuman" title="Tambah Pengumuman" class="inline-flex shrink-0 items-center gap-1 rounded-[8px] border border-outline-variant bg-surface-container-lowest px-2 py-1.5 font-label text-label-md text-primary transition-colors duration-150 hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <x-icon name="add" class="text-[16px]" />
+            <span>Pengumuman</span>
+        </a>
+        <a href="{{ route('admin.news.create') }}" aria-label="Tambah Berita" title="Tambah Berita" class="inline-flex shrink-0 items-center gap-1 rounded-[8px] bg-primary px-2 py-1.5 font-label text-label-md text-on-primary transition-colors duration-150 hover:bg-primary/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <x-icon name="add" class="text-[16px]" />
+            <span>Berita</span>
+        </a>
+    </div>
 @endsection
 
 @section('content')
@@ -86,13 +92,6 @@
             </div>
             <span class="font-label text-label-md text-on-surface-variant tabular-nums">Menampilkan {{ $articles->count() }} dari {{ $articles->total() }} artikel</span>
         </form>
-
-        <div class="lg:hidden">
-            <a href="{{ route('admin.announcements.create') }}" class="inline-flex w-full items-center justify-center gap-1.5 rounded-[8px] border border-outline-variant bg-surface-container-lowest px-3 py-2 font-label text-label-md text-primary transition-colors duration-150 hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
-                <x-icon name="add" class="text-[16px]" />
-                <span>Tambah Pengumuman</span>
-            </a>
-        </div>
 
         {{-- Daftar artikel --}}
         <div class="overflow-hidden rounded-lg border border-outline-variant bg-surface-container-lowest">

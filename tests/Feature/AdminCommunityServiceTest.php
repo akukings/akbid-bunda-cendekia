@@ -35,6 +35,7 @@ class AdminCommunityServiceTest extends TestCase
             'location' => 'Posyandu Melati, Desa Sukamaju',
             'partner' => 'Puskesmas Depok II',
             'person_in_charge' => 'Bdn. Rahmawati, S.ST., M.Keb.',
+            'contact_phone' => '0812-3456-7890',
             'description' => 'Kegiatan ini memberikan edukasi kesehatan gigi dan mulut bagi ibu hamil untuk mencegah komplikasi kehamilan.',
         ], $overrides);
     }
@@ -70,6 +71,9 @@ class AdminCommunityServiceTest extends TestCase
         $this->assertSame('PKM-2027-01', $first->code);
         $this->assertSame('penyuluhan-kesehatan-gigi-ibu-hamil', $first->slug);
         $this->assertSame('upcoming', $first->status);
+        $this->assertSame('0812-3456-7890', $first->contact_phone);
+        $this->assertSame('6281234567890', $first->whatsapp_number);
+        $this->assertStringStartsWith('https://wa.me/6281234567890?text=', $first->whatsapp_url);
         $this->assertDatabaseHas('community_services', [
             'title' => 'Penyuluhan Kesehatan Gigi Ibu Hamil',
             'code' => 'PKM-2027-01',
@@ -96,6 +100,7 @@ class AdminCommunityServiceTest extends TestCase
                 'status' => 'berlangsung',
                 'location' => '',
                 'person_in_charge' => '',
+                'contact_phone' => 'bukan-nomor',
                 'description' => 'pendek',
                 'image' => UploadedFile::fake()->createWithContent('catatan.txt', 'bukan gambar'),
             ])
@@ -106,6 +111,7 @@ class AdminCommunityServiceTest extends TestCase
                 'status',
                 'location',
                 'person_in_charge',
+                'contact_phone',
                 'description',
                 'image',
             ]);

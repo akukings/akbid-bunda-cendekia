@@ -30,6 +30,7 @@ class CommunityService extends Model
         'longitude',
         'partner',
         'person_in_charge',
+        'contact_phone',
         'status',
         'category',
         'description',
@@ -106,6 +107,36 @@ class CommunityService extends Model
         $plain = trim(preg_replace('/\s+/', ' ', strip_tags($this->description)) ?? '');
 
         return Str::limit($plain, 135);
+    }
+
+    public function getWhatsappNumberAttribute(): ?string
+    {
+        $digits = preg_replace('/\D+/', '', (string) $this->contact_phone) ?? '';
+
+        if ($digits === '') {
+            return null;
+        }
+
+        if (Str::startsWith($digits, '0')) {
+            $digits = '62'.Str::substr($digits, 1);
+        } elseif (Str::startsWith($digits, '8')) {
+            $digits = '62'.$digits;
+        }
+
+        return $digits;
+    }
+
+    public function getWhatsappUrlAttribute(): ?string
+    {
+        $number = $this->whatsapp_number;
+
+        if ($number === null) {
+            return null;
+        }
+
+        $message = 'Halo, saya ingin bertanya tentang kegiatan pengabdian masyarakat "'.$this->title.'".';
+
+        return 'https://wa.me/'.$number.'?text='.rawurlencode($message);
     }
 
     public function getImageUrlAttribute(): ?string

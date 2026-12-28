@@ -256,26 +256,50 @@
 
     </div>
 
-    {{-- Baris 4: Ketua Tim --}}
-    <label class="flex w-full flex-col gap-1 lg:w-1/2">
-        <span class="{{ $labelClass }}">Ketua Tim Pelaksana <span class="text-error" aria-hidden="true">*</span></span>
-        <input
-            type="text"
-            name="person_in_charge"
-            value="{{ old('person_in_charge', $service->person_in_charge) }}"
-            placeholder="Contoh: Bdn. Rahmawati, S.ST., M.Keb."
-            required
-            maxlength="255"
-            @class([
-                $inputBase,
-                'border-error' => $errors->has('person_in_charge'),
-                'border-outline-variant' => ! $errors->has('person_in_charge'),
-            ])
-        >
-        @error('person_in_charge')
-            <span class="font-label text-label-sm text-error">{{ $message }}</span>
-        @enderror
-    </label>
+    {{-- Baris 4: Ketua Tim + Nomor Kontak --}}
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
+        <label class="flex flex-col gap-1">
+            <span class="{{ $labelClass }}">Ketua Tim Pelaksana <span class="text-error" aria-hidden="true">*</span></span>
+            <input
+                type="text"
+                name="person_in_charge"
+                value="{{ old('person_in_charge', $service->person_in_charge) }}"
+                placeholder="Contoh: Bdn. Rahmawati, S.ST., M.Keb."
+                required
+                maxlength="255"
+                @class([
+                    $inputBase,
+                    'border-error' => $errors->has('person_in_charge'),
+                    'border-outline-variant' => ! $errors->has('person_in_charge'),
+                ])
+            >
+            @error('person_in_charge')
+                <span class="font-label text-label-sm text-error">{{ $message }}</span>
+            @enderror
+        </label>
+
+        <label class="flex flex-col gap-1">
+            <span class="{{ $labelClass }}">Nomor Kontak WhatsApp</span>
+            <input
+                type="tel"
+                name="contact_phone"
+                value="{{ old('contact_phone', $service->contact_phone) }}"
+                placeholder="Contoh: 0812-3456-7890"
+                maxlength="30"
+                inputmode="tel"
+                autocomplete="tel"
+                @class([
+                    $inputBase,
+                    'border-error' => $errors->has('contact_phone'),
+                    'border-outline-variant' => ! $errors->has('contact_phone'),
+                ])
+            >
+            <span class="font-label text-label-sm text-on-surface-variant">Ditampilkan di halaman publik dan terhubung ke WhatsApp dengan pesan otomatis.</span>
+            @error('contact_phone')
+                <span class="font-label text-label-sm text-error">{{ $message }}</span>
+            @enderror
+        </label>
+    </div>
 
     {{-- Deskripsi --}}
     <label class="flex flex-col gap-1">
