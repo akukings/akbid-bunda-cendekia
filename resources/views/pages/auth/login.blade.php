@@ -34,7 +34,7 @@
 
     <div
         class="min-h-screen lg:grid lg:grid-cols-12"
-        x-data="{ activeSlide: 0, showPassword: false, showForgot: false, resetSent: false }"
+        x-data="{ activeSlide: 0, showPassword: false, showForgot: @js($errors->forgotPassword->any() || session()->has('reset_status') || old('reset_email') !== null) }"
     >
         {{-- Panel kiri: showcase kampus (desktop) --}}
         <aside class="relative hidden min-h-screen flex-col justify-between overflow-hidden bg-primary p-8 text-on-primary lg:col-span-7 lg:flex">
@@ -144,6 +144,13 @@
                         </div>
                     @endif
 
+                    @if (session('reset_success'))
+                        <div role="status" class="flex items-start gap-2 rounded-[8px] bg-success-container p-3 text-on-success-container">
+                            <x-icon name="check_circle" class="mt-0.5 shrink-0 text-[18px]" />
+                            <p class="font-body text-body-md">{{ session('reset_success') }}</p>
+                        </div>
+                    @endif
+
                     <form method="POST" action="{{ route('login.store') }}" class="flex flex-col gap-4" x-data="{ submitting: false }" @submit="submitting = true">
                         @csrf
 
@@ -203,7 +210,7 @@
                                 <input type="checkbox" name="remember" value="1" @checked(old('remember')) class="h-4 w-4 rounded border-outline-variant accent-primary focus:ring-primary">
                                 <span class="font-body text-body-md text-on-surface-variant">Ingat sesi saya</span>
                             </label>
-                            <button type="button" @click="showForgot = !showForgot; resetSent = false" class="rounded-sm font-label text-label-md text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+                            <button type="button" @click="showForgot = !showForgot" class="rounded-sm font-label text-label-md text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
                                 Lupa kata sandi?
                             </button>
                         </div>
@@ -226,17 +233,38 @@
                             </button>
                         </div>
                         <p class="font-body text-body-md text-on-surface-variant">
-                            Masukkan email institusi Anda untuk menerima tautan pemulihan kata sandi dari unit TI kampus.
+                            Masukkan email institusi Anda untuk menerima tautan atur ulang kata sandi melalui email.
                         </p>
-                        <form class="flex items-center gap-2" @submit.prevent="resetSent = true">
-                            <input type="email" required placeholder="nama@bundacendekia.ac.id" aria-label="Email institusi untuk pemulihan kata sandi" class="min-w-0 flex-1 rounded-[8px] border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
-                            <button type="submit" class="shrink-0 rounded-[8px] bg-secondary px-3.5 py-2 font-label text-label-md text-on-secondary transition-colors duration-150 hover:bg-secondary/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 cursor-pointer">
-                                Kirim
-                            </button>
+                        <form method="POST" action="{{ route('password.email') }}" class="flex flex-col gap-2">
+                            @csrf
+                            <div class="flex items-center gap-2">
+                                <input
+                                    type="email"
+                                    name="reset_email"
+                                    value="{{ old('reset_email') }}"
+                                    required
+                                    placeholder="nama@bundacendekia.ac.id"
+                                    aria-label="Email institusi untuk pemulihan kata sandi"
+                                    @class([
+                                        'min-w-0 flex-1 rounded-[8px] border bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20',
+                                        'border-error' => $errors->forgotPassword->has('reset_email'),
+                                        'border-outline-variant' => ! $errors->forgotPassword->has('reset_email'),
+                                    ])
+                                >
+                                <button type="submit" class="shrink-0 rounded-[8px] bg-secondary px-3.5 py-2 font-label text-label-md text-on-secondary transition-colors duration-150 hover:bg-secondary/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 cursor-pointer">
+                                    Kirim
+                                </button>
+                            </div>
+                            @if ($errors->forgotPassword->has('reset_email'))
+                                <p role="alert" class="font-label text-label-sm text-error">{{ $errors->forgotPassword->first('reset_email') }}</p>
+                            @endif
                         </form>
-                        <p x-show="resetSent" x-cloak role="status" class="font-label text-label-sm text-success">
-                            Permintaan pemulihan telah dicatat. Silakan hubungi unit TI kampus untuk verifikasi.
-                        </p>
+                        @if (session('reset_status'))
+                            <p role="status" class="flex items-start gap-1.5 font-label text-label-sm text-success">
+                                <x-icon name="check_circle" class="shrink-0 text-[16px]" />
+                                <span>{{ session('reset_status') }}</span>
+                            </p>
+                        @endif
                     </div>
                 </div>
 

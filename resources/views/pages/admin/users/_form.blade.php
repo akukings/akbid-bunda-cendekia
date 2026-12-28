@@ -10,7 +10,7 @@
     method="POST"
     action="{{ $action }}"
     class="flex flex-col gap-5 rounded-lg border border-outline-variant bg-surface-container-lowest p-4 lg:gap-6 lg:rounded-xl lg:p-8"
-    x-data="{ submitting: false }"
+    x-data="{ submitting: false, showPassword: false, showPasswordConfirmation: false }"
     @submit="submitting = true"
     novalidate
 >
@@ -121,18 +121,31 @@
         <div class="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
             <label class="flex flex-col gap-1">
                 <span class="{{ $labelClass }}">Kata Sandi {{ $isEdit ? '' : '*' }}</span>
-                <input
-                    type="password"
-                    name="password"
-                    placeholder="{{ $isEdit ? 'Kosongkan jika tidak diubah' : 'Minimal 8 karakter' }}"
-                    @required(! $isEdit)
-                    autocomplete="new-password"
-                    @class([
-                        $inputBase,
-                        'border-error' => $errors->has('password'),
-                        'border-outline-variant' => ! $errors->has('password'),
-                    ])
-                >
+                <div class="relative flex items-center">
+                    <input
+                        type="password"
+                        name="password"
+                        :type="showPassword ? 'text' : 'password'"
+                        placeholder="{{ $isEdit ? 'Kosongkan jika tidak diubah' : 'Minimal 8 karakter' }}"
+                        @required(! $isEdit)
+                        autocomplete="new-password"
+                        @class([
+                            $inputBase.' pr-10',
+                            'border-error' => $errors->has('password'),
+                            'border-outline-variant' => ! $errors->has('password'),
+                        ])
+                    >
+                    <button
+                        type="button"
+                        @click.prevent="showPassword = !showPassword"
+                        :aria-label="showPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'"
+                        aria-label="Tampilkan kata sandi"
+                        class="absolute right-3 rounded-sm text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    >
+                        <x-icon name="visibility" x-show="!showPassword" class="cursor-pointer text-[18px]" />
+                        <x-icon name="visibility_off" x-show="showPassword" x-cloak class="cursor-pointer text-[18px]" />
+                    </button>
+                </div>
                 @error('password')
                     <span class="font-label text-label-sm text-error">{{ $message }}</span>
                 @enderror
@@ -140,14 +153,27 @@
 
             <label class="flex flex-col gap-1">
                 <span class="{{ $labelClass }}">Konfirmasi Kata Sandi {{ $isEdit ? '' : '*' }}</span>
-                <input
-                    type="password"
-                    name="password_confirmation"
-                    placeholder="Ulangi kata sandi"
-                    @required(! $isEdit)
-                    autocomplete="new-password"
-                    class="{{ $inputBase }} border-outline-variant"
-                >
+                <div class="relative flex items-center">
+                    <input
+                        type="password"
+                        name="password_confirmation"
+                        :type="showPasswordConfirmation ? 'text' : 'password'"
+                        placeholder="Ulangi kata sandi"
+                        @required(! $isEdit)
+                        autocomplete="new-password"
+                        class="{{ $inputBase }} border-outline-variant pr-10"
+                    >
+                    <button
+                        type="button"
+                        @click.prevent="showPasswordConfirmation = !showPasswordConfirmation"
+                        :aria-label="showPasswordConfirmation ? 'Sembunyikan konfirmasi kata sandi' : 'Tampilkan konfirmasi kata sandi'"
+                        aria-label="Tampilkan konfirmasi kata sandi"
+                        class="absolute right-3 rounded-sm text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    >
+                        <x-icon name="visibility" x-show="!showPasswordConfirmation" class="cursor-pointer text-[18px]" />
+                        <x-icon name="visibility_off" x-show="showPasswordConfirmation" x-cloak class="cursor-pointer text-[18px]" />
+                    </button>
+                </div>
             </label>
         </div>
     </div>
