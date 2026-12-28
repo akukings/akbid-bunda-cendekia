@@ -89,7 +89,6 @@
                             <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant">Kode</th>
                             <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant">Foto</th>
                             <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant">Judul Kegiatan</th>
-                            <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant">Lokasi</th>
                             <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant">Ketua Tim</th>
                             <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant">Tanggal</th>
                             <th scope="col" class="px-4 py-3.5 text-center font-label text-label-md text-on-surface-variant">Status</th>
@@ -117,7 +116,6 @@
                                         </a>
                                     </div>
                                 </td>
-                                <td class="max-w-[210px] px-4 py-3.5 font-body text-body-md text-on-surface-variant">{{ $service->location }}</td>
                                 <td class="max-w-[200px] px-4 py-3.5 font-body text-body-md text-on-surface-variant">{{ $service->person_in_charge }}</td>
                                 <td class="whitespace-nowrap px-4 py-3.5 font-body text-body-md text-on-surface-variant tabular-nums">{{ $service->activity_date?->translatedFormat('d M Y') }}</td>
                                 <td class="px-4 py-3.5">

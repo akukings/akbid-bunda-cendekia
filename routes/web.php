@@ -12,6 +12,7 @@ use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
+use App\Http\Controllers\ReverseGeocodeController;
 use App\Http\Controllers\Site\AnnouncementController as PublicAnnouncementController;
 use App\Http\Controllers\Site\CommunityServiceController;
 use App\Http\Controllers\Site\HomeController;
@@ -19,6 +20,10 @@ use App\Http\Controllers\Site\NewsController as PublicNewsController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+
+Route::get('/lokasi/alamat', ReverseGeocodeController::class)
+    ->middleware('throttle:60,1')
+    ->name('location.reverse-geocode');
 
 Route::get('/pengabdian', [CommunityServiceController::class, 'index'])->name('community-services.index');
 Route::get('/pengabdian/{slug}', [CommunityServiceController::class, 'show'])->name('community-services.show');

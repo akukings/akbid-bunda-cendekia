@@ -38,28 +38,26 @@ window.communityAddressLookup = (latitude, longitude, fallbackAddress = '') => (
         }
 
         try {
-            const url = new URL('https://photon.komoot.io/reverse');
-            url.searchParams.set('lat', latitude);
-            url.searchParams.set('lon', longitude);
-            url.searchParams.set('lang', 'default');
-            url.searchParams.set('limit', '1');
-            const response = await fetch(url);
+            const url = new URL('/lokasi/alamat', window.location.origin);
+            url.searchParams.set('latitude', latitude);
+            url.searchParams.set('longitude', longitude);
+            const response = await fetch(url, { headers: { Accept: 'application/json' } });
             if (!response.ok) {
                 throw new Error('Reverse geocoding gagal.');
             }
 
-            const properties = (await response.json()).features?.[0]?.properties;
-            const address = properties?.address ?? {};
+            const result = await response.json();
             const parts = [
-                address.road || properties?.street || properties?.name,
-                address.village || address.suburb || address.neighbourhood || address.locality || properties?.locality || properties?.district,
-                address.city || address.town || address.municipality || properties?.city || properties?.county,
-                address.state || address.state_district || properties?.state,
-                address.postcode || properties?.postcode,
-                address.country || properties?.country,
+                result.street || result.landmark,
+                result.village,
+                result.district,
+                result.city,
+                result.province,
+                result.postcode,
+                result.country,
             ].filter(Boolean);
 
-            this.address = properties?.display_name || [...new Set(parts)].join(', ') || fallbackAddress;
+            this.address = result.display_name || [...new Set(parts)].join(', ') || fallbackAddress;
         } catch (error) {
             this.address = fallbackAddress || 'Alamat koordinat tidak dapat dimuat.';
         }
@@ -266,12 +264,13 @@ window.communityLocationPicker = (initialLatitude = null, initialLongitude = nul
                 lastLookupAt = Date.now();
 
                 try {
-                    const url = new URL('https://photon.komoot.io/reverse');
-                    url.searchParams.set('lat', this.latitude);
-                    url.searchParams.set('lon', this.longitude);
-                    url.searchParams.set('lang', 'default');
-                    url.searchParams.set('limit', '1');
-                    const response = await fetch(url, { signal: lookupController.signal });
+                    const url = new URL('/lokasi/alamat', window.location.origin);
+                    url.searchParams.set('latitude', this.latitude);
+                    url.searchParams.set('longitude', this.longitude);
+                    const response = await fetch(url, {
+                        signal: lookupController.signal,
+                        headers: { Accept: 'application/json' },
+                    });
 
                     if (version !== lookupVersion) {
                         return;
@@ -282,36 +281,20 @@ window.communityLocationPicker = (initialLatitude = null, initialLongitude = nul
                     }
 
                     const result = await response.json();
-                    const properties = result.features?.[0]?.properties;
-                    const address = properties?.address ?? {};
-                    const street = address.road
-                        || properties?.street
-                        || properties?.name;
-                    const village = address.village
-                        || address.suburb
-                        || address.neighbourhood
-                        || address.locality
-                        || properties?.locality
-                        || properties?.district;
-                    const city = address.city
-                        || address.town
-                        || address.municipality
-                        || properties?.city
-                        || properties?.county;
-                    const province = address.state
-                        || address.state_district
-                        || properties?.state;
-                    const postcode = address.postcode || properties?.postcode;
-                    const country = address.country || properties?.country;
-                    const addressParts = [street, village, city, province, postcode, country]
+                    const street = result.street || result.landmark || '';
+                    const village = result.village || '';
+                    const district = result.district || '';
+                    const city = result.city || '';
+                    const province = result.province || '';
+                    const postcode = result.postcode || '';
+                    const addressParts = [street, village, district, city, province, postcode]
                         .filter((part) => Boolean(part));
 
-                    this.locationDetail = properties
-                        ? (properties.display_name || addressParts.join(', ') || properties.name || '')
-                        : '';
+                    this.locationDetail = result.display_name || addressParts.join(', ') || '';
                     this.addressRows = [
                         ['Jalan', street],
                         ['Kelurahan/Desa', village],
+                        ['Kecamatan', district],
                         ['Kota/Kabupaten', city],
                         ['Provinsi', province],
                         ['Kode pos', postcode],
