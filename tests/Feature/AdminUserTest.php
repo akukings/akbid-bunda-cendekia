@@ -27,7 +27,7 @@ class AdminUserTest extends TestCase
 
     public function test_admin_dapat_melihat_daftar_dan_form_pengguna(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
         $admin = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
 
         $this->actingAs($admin)
@@ -47,7 +47,7 @@ class AdminUserTest extends TestCase
 
     public function test_admin_dapat_menambah_mengubah_dan_menghapus_pengguna(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
         $admin = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
 
         $this->actingAs($admin)
@@ -101,7 +101,7 @@ class AdminUserTest extends TestCase
 
     public function test_validasi_server_pengguna(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
         $admin = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
 
         $this->actingAs($admin)
@@ -121,7 +121,7 @@ class AdminUserTest extends TestCase
 
     public function test_admin_tidak_dapat_menghapus_atau_menurunkan_peran_akun_sendiri(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
         $admin = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
 
         $this->actingAs($admin)
@@ -175,7 +175,7 @@ class AdminUserTest extends TestCase
 
     public function test_pencarian_dan_filter_peran_pengguna(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
         $admin = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
 
         $this->actingAs($admin)

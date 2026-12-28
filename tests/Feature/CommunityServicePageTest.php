@@ -12,7 +12,7 @@ class CommunityServicePageTest extends TestCase
 
     public function test_daftar_pengabdian_menampilkan_enam_kegiatan_per_halaman(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
 
         $response = $this->get('/pengabdian');
 
@@ -34,7 +34,7 @@ class CommunityServicePageTest extends TestCase
 
     public function test_pencarian_dan_filter_status_bekerja_serta_mempertahankan_query(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
 
         $search = $this->get('/pengabdian?q=stunting');
         $search->assertOk();
@@ -61,7 +61,7 @@ class CommunityServicePageTest extends TestCase
 
     public function test_halaman_detail_pengabdian_tampil_berdasarkan_slug_dan_404_untuk_slug_tidak_ada(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
 
         $service = CommunityService::query()->where('code', 'PKM-2026-04')->firstOrFail();
 

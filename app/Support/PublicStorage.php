@@ -2,7 +2,6 @@
 
 namespace App\Support;
 
-use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 final class PublicStorage
@@ -26,8 +25,9 @@ final class PublicStorage
             return asset($path);
         }
 
-        if (config('filesystems.disks.public.driver') !== 'local') {
-            return Storage::disk('public')->url($path);
+        $supabaseUrl = app(SupabaseStorage::class)->publicUrl($path);
+        if ($supabaseUrl !== null) {
+            return $supabaseUrl;
         }
 
         return asset('storage/'.ltrim($path, '/'));

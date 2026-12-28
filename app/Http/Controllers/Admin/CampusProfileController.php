@@ -5,12 +5,14 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\CampusProfileRequest;
 use App\Models\CampusProfile;
+use App\Support\SupabaseStorage;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Storage;
 
 class CampusProfileController extends Controller
 {
+    public function __construct(private readonly SupabaseStorage $storage) {}
+
     public function edit(): View
     {
         return view('pages.admin.campus-profile.edit', [
@@ -31,7 +33,7 @@ class CampusProfileController extends Controller
         $photoChanged = false;
 
         if ($request->hasFile('director_photo')) {
-            $data['director_photo'] = $request->file('director_photo')->store('campus-profile', 'public');
+            $data['director_photo'] = $this->storage->upload($request->file('director_photo'), 'campus-profile');
             $photoChanged = true;
         } elseif ($removePhoto) {
             $data['director_photo'] = null;
@@ -42,7 +44,7 @@ class CampusProfileController extends Controller
         $heroImageChanged = false;
 
         if ($request->hasFile('hero_image')) {
-            $data['hero_image'] = $request->file('hero_image')->store('campus-profile', 'public');
+            $data['hero_image'] = $this->storage->upload($request->file('hero_image'), 'campus-profile');
             $heroImageChanged = true;
         } elseif ($removeHeroImage) {
             $data['hero_image'] = null;
@@ -52,11 +54,11 @@ class CampusProfileController extends Controller
         $profile->update($data);
 
         if ($photoChanged && filled($oldPhoto) && ! str_starts_with($oldPhoto, 'images/')) {
-            Storage::disk('public')->delete($oldPhoto);
+            $this->storage->delete($oldPhoto);
         }
 
         if ($heroImageChanged && filled($oldHeroImage) && ! str_starts_with($oldHeroImage, 'images/')) {
-            Storage::disk('public')->delete($oldHeroImage);
+            $this->storage->delete($oldHeroImage);
         }
 
         return redirect()

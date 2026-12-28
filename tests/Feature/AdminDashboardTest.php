@@ -12,7 +12,7 @@ class AdminDashboardTest extends TestCase
 
     public function test_admin_dan_editor_dapat_membuka_dashboard_dengan_ringkasan_data(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
 
         $admin = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
 
@@ -35,6 +35,19 @@ class AdminDashboardTest extends TestCase
             ->assertOk()
             ->assertSee('Dashboard Portal Akademik')
             ->assertSee('Kegiatan Pengabdian Terbaru');
+    }
+
+    public function test_admin_lppm_dapat_membuka_dashboard_saat_database_baru_berisi_admin_saja(): void
+    {
+        $this->seed();
+
+        $admin = User::query()->where('email', 'lppm@bundacendekia.ac.id')->firstOrFail();
+
+        $this->actingAs($admin)
+            ->get('/admin')
+            ->assertOk()
+            ->assertSee('Dashboard Portal Akademik')
+            ->assertViewHas('totalServices', 0);
     }
 
     public function test_editor_tidak_melihat_menu_admin_khusus_di_sidebar(): void

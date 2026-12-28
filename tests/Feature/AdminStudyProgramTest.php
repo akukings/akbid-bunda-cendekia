@@ -56,7 +56,7 @@ class AdminStudyProgramTest extends TestCase
 
     public function test_admin_dapat_melihat_form_prodi_dan_daftar_mata_kuliah(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
         $admin = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
 
         $this->actingAs($admin)
@@ -79,7 +79,7 @@ class AdminStudyProgramTest extends TestCase
 
     public function test_admin_dapat_memperbarui_profil_program_studi(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
         $admin = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
         $program = StudyProgram::query()->firstOrFail();
 
@@ -142,7 +142,7 @@ class AdminStudyProgramTest extends TestCase
 
     public function test_admin_dapat_menambah_mengubah_menghapus_mata_kuliah(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
         $admin = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
         $program = StudyProgram::query()->firstOrFail();
 
@@ -180,7 +180,7 @@ class AdminStudyProgramTest extends TestCase
 
     public function test_validasi_mata_kuliah_kode_unik_per_prodi_dan_semester(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
         $admin = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
         $program = StudyProgram::query()->firstOrFail();
 
@@ -200,7 +200,7 @@ class AdminStudyProgramTest extends TestCase
 
     public function test_mata_kuliah_tidak_boleh_diubah_melalui_prodi_lain(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
         $admin = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
         $program = StudyProgram::query()->firstOrFail();
 

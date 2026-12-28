@@ -7,15 +7,17 @@ use App\Http\Requests\Admin\StoreNewsRequest;
 use App\Http\Requests\Admin\UpdateNewsRequest;
 use App\Models\Announcement;
 use App\Models\News;
+use App\Support\SupabaseStorage;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
-use Illuminate\Support\Facades\Storage;
 
 class NewsController extends Controller
 {
+    public function __construct(private readonly SupabaseStorage $storage) {}
+
     public function index(Request $request): View
     {
         $search = trim((string) $request->query('q', ''));
@@ -38,8 +40,8 @@ class NewsController extends Controller
             if ($search !== '') {
                 $newsQuery->where(function (Builder $builder) use ($search): void {
                     $builder
-                        ->where('title', 'like', "%{$search}%")
-                        ->orWhere('body', 'like', "%{$search}%");
+                        ->whereLike('title', "%{$search}%")
+                        ->orWhereLike('body', "%{$search}%");
                 });
             }
 
@@ -78,8 +80,8 @@ class NewsController extends Controller
             if ($search !== '') {
                 $announcementQuery->where(function (Builder $builder) use ($search): void {
                     $builder
-                        ->where('title', 'like', "%{$search}%")
-                        ->orWhere('body', 'like', "%{$search}%");
+                        ->whereLike('title', "%{$search}%")
+                        ->orWhereLike('body', "%{$search}%");
                 });
             }
 
@@ -158,7 +160,7 @@ class NewsController extends Controller
         $data['user_id'] = $request->user()->id;
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('news', 'public');
+            $data['image'] = $this->storage->upload($request->file('image'), 'news');
         }
 
         $news = News::query()->create($data);
@@ -188,7 +190,7 @@ class NewsController extends Controller
         $imageChanged = false;
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('news', 'public');
+            $data['image'] = $this->storage->upload($request->file('image'), 'news');
             $imageChanged = true;
         } elseif ($removeImage && $oldImageWasUploaded) {
             $data['image'] = null;
@@ -198,7 +200,7 @@ class NewsController extends Controller
         $news->update($data);
 
         if ($imageChanged && $oldImageWasUploaded && $oldImage) {
-            Storage::disk('public')->delete($oldImage);
+            $this->storage->delete($oldImage);
         }
 
         return redirect()
@@ -211,7 +213,7 @@ class NewsController extends Controller
         $title = $news->title;
 
         if ($news->hasUploadedImage() && $news->image) {
-            Storage::disk('public')->delete($news->image);
+            $this->storage->delete($news->image);
         }
 
         $news->delete();

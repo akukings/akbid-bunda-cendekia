@@ -61,7 +61,7 @@ class CommunityService extends Model
         $year ??= now()->year;
         $prefix = 'PKM-'.$year.'-';
         $lastCode = static::query()
-            ->where('code', 'like', $prefix.'%')
+            ->whereLike('code', $prefix.'%')
             ->orderByDesc('code')
             ->value('code');
 

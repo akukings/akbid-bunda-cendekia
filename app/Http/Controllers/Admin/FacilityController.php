@@ -6,12 +6,14 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreFacilityRequest;
 use App\Http\Requests\Admin\UpdateFacilityRequest;
 use App\Models\Facility;
+use App\Support\SupabaseStorage;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Storage;
 
 class FacilityController extends Controller
 {
+    public function __construct(private readonly SupabaseStorage $storage) {}
+
     public function index(): View
     {
         $facilities = Facility::query()
@@ -43,7 +45,7 @@ class FacilityController extends Controller
         }
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('facilities', 'public');
+            $data['image'] = $this->storage->upload($request->file('image'), 'facilities');
         }
 
         $facility = Facility::query()->create($data);
@@ -70,10 +72,10 @@ class FacilityController extends Controller
 
         if ($request->hasFile('image')) {
             $oldImage = $facility->image;
-            $data['image'] = $request->file('image')->store('facilities', 'public');
+            $data['image'] = $this->storage->upload($request->file('image'), 'facilities');
 
             if ($facility->hasUploadedImage() && $oldImage) {
-                Storage::disk('public')->delete($oldImage);
+                $this->storage->delete($oldImage);
             }
         }
 
@@ -89,7 +91,7 @@ class FacilityController extends Controller
         $name = $facility->name;
 
         if ($facility->hasUploadedImage() && $facility->image) {
-            Storage::disk('public')->delete($facility->image);
+            $this->storage->delete($facility->image);
         }
 
         $facility->delete();

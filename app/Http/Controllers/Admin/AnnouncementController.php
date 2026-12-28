@@ -6,12 +6,14 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreAnnouncementRequest;
 use App\Http\Requests\Admin\UpdateAnnouncementRequest;
 use App\Models\Announcement;
+use App\Support\SupabaseStorage;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Support\Facades\Storage;
 
 class AnnouncementController extends Controller
 {
+    public function __construct(private readonly SupabaseStorage $storage) {}
+
     public function create(): View
     {
         return view('pages.admin.announcements.create', [
@@ -31,7 +33,7 @@ class AnnouncementController extends Controller
         $data['user_id'] = $request->user()->id;
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('announcements', 'public');
+            $data['image'] = $this->storage->upload($request->file('image'), 'announcements');
         }
 
         $announcement = Announcement::query()->create($data);
@@ -61,7 +63,7 @@ class AnnouncementController extends Controller
         $imageChanged = false;
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('announcements', 'public');
+            $data['image'] = $this->storage->upload($request->file('image'), 'announcements');
             $imageChanged = true;
         } elseif ($removeImage && $oldImageWasUploaded) {
             $data['image'] = null;
@@ -71,7 +73,7 @@ class AnnouncementController extends Controller
         $announcement->update($data);
 
         if ($imageChanged && $oldImageWasUploaded && $oldImage) {
-            Storage::disk('public')->delete($oldImage);
+            $this->storage->delete($oldImage);
         }
 
         return redirect()
@@ -84,7 +86,7 @@ class AnnouncementController extends Controller
         $title = $announcement->title;
 
         if ($announcement->hasUploadedImage() && $announcement->image) {
-            Storage::disk('public')->delete($announcement->image);
+            $this->storage->delete($announcement->image);
         }
 
         $announcement->delete();

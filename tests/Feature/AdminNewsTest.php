@@ -7,11 +7,12 @@ use App\Models\News;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Storage;
+use Tests\Concerns\FakesSupabaseStorage;
 use Tests\TestCase;
 
 class AdminNewsTest extends TestCase
 {
+    use FakesSupabaseStorage;
     use RefreshDatabase;
 
     private function fakePng(string $name = 'artikel.png'): UploadedFile
@@ -51,7 +52,7 @@ class AdminNewsTest extends TestCase
 
     public function test_editor_dapat_melihat_daftar_gabungan_dan_form_berita(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
         $editor = User::query()->where('role', User::ROLE_EDITOR)->firstOrFail();
 
         $this->actingAs($editor)
@@ -69,7 +70,7 @@ class AdminNewsTest extends TestCase
 
     public function test_filter_kategori_dan_pencarian_pada_daftar_gabungan(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
         $editor = User::query()->where('role', User::ROLE_EDITOR)->firstOrFail();
 
         $this->actingAs($editor)
@@ -130,7 +131,7 @@ class AdminNewsTest extends TestCase
 
     public function test_editor_dapat_membuat_mengubah_menghapus_berita_dengan_upload_gambar(): void
     {
-        Storage::fake('public');
+        $this->fakeSupabaseStorage();
         $editor = User::factory()->create(['role' => User::ROLE_EDITOR]);
 
         $this->actingAs($editor)
@@ -142,7 +143,7 @@ class AdminNewsTest extends TestCase
         $this->assertSame('workshop-asuhan-persalinan-terbaru-2027', $news->slug);
         $this->assertSame($editor->id, $news->user_id);
         $this->assertStringStartsWith('news/', $news->image);
-        Storage::disk('public')->assertExists($news->image);
+        $this->assertSupabaseFileUploaded($news->image);
 
         $firstImage = $news->image;
 
@@ -160,8 +161,8 @@ class AdminNewsTest extends TestCase
         $this->assertSame('draft', $news->status);
         $this->assertSame('Prestasi', $news->category);
         $this->assertSame('workshop-asuhan-persalinan-terbaru-2027-revisi', $news->slug);
-        Storage::disk('public')->assertMissing($firstImage);
-        Storage::disk('public')->assertExists($news->image);
+        $this->assertSupabaseFileDeleted($firstImage);
+        $this->assertSupabaseFileUploaded($news->image);
 
         $secondImage = $news->image;
 
@@ -171,12 +172,12 @@ class AdminNewsTest extends TestCase
             ->assertSessionHas('success');
 
         $this->assertDatabaseMissing('news', ['id' => $news->id]);
-        Storage::disk('public')->assertMissing($secondImage);
+        $this->assertSupabaseFileDeleted($secondImage);
     }
 
     public function test_admin_dapat_menghapus_foto_berita_tanpa_menghapus_artikel(): void
     {
-        Storage::fake('public');
+        $this->fakeSupabaseStorage();
         $editor = User::factory()->create(['role' => User::ROLE_EDITOR]);
 
         $this->actingAs($editor)
@@ -185,7 +186,7 @@ class AdminNewsTest extends TestCase
 
         $news = News::query()->firstOrFail();
         $image = $news->image;
-        Storage::disk('public')->assertExists($image);
+        $this->assertSupabaseFileUploaded($image);
 
         $this->actingAs($editor)
             ->get('/admin/news/'.$news->id.'/edit')
@@ -200,13 +201,13 @@ class AdminNewsTest extends TestCase
 
         $news->refresh();
         $this->assertNull($news->image);
-        Storage::disk('public')->assertMissing($image);
+        $this->assertSupabaseFileDeleted($image);
         $this->assertDatabaseHas('news', ['id' => $news->id]);
     }
 
     public function test_unggah_foto_baru_berita_menggantikan_foto_lama_meski_remove_image_dikirim(): void
     {
-        Storage::fake('public');
+        $this->fakeSupabaseStorage();
         $editor = User::factory()->create(['role' => User::ROLE_EDITOR]);
 
         $this->actingAs($editor)
@@ -226,13 +227,13 @@ class AdminNewsTest extends TestCase
         $news->refresh();
         $this->assertNotNull($news->image);
         $this->assertNotSame($oldImage, $news->image);
-        Storage::disk('public')->assertMissing($oldImage);
-        Storage::disk('public')->assertExists($news->image);
+        $this->assertSupabaseFileDeleted($oldImage);
+        $this->assertSupabaseFileUploaded($news->image);
     }
 
     public function test_daftar_admin_bisa_difilter_status_dicari_di_isi_dan_menautkan_halaman_publik(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
         $editor = User::query()->where('role', User::ROLE_EDITOR)->firstOrFail();
         $publishedNews = News::query()->where('status', 'published')->firstOrFail();
 
@@ -390,7 +391,7 @@ class AdminNewsTest extends TestCase
 
     public function test_editor_dapat_menambah_mengganti_dan_menghapus_foto_pengumuman(): void
     {
-        Storage::fake('public');
+        $this->fakeSupabaseStorage();
         $editor = User::factory()->create(['role' => User::ROLE_EDITOR]);
 
         $this->actingAs($editor)
@@ -402,7 +403,7 @@ class AdminNewsTest extends TestCase
 
         $announcement = Announcement::query()->firstOrFail();
         $this->assertStringStartsWith('announcements/', $announcement->image);
-        Storage::disk('public')->assertExists($announcement->image);
+        $this->assertSupabaseFileUploaded($announcement->image);
         $firstImage = $announcement->image;
 
         $this->actingAs($editor)
@@ -420,8 +421,8 @@ class AdminNewsTest extends TestCase
 
         $announcement->refresh();
         $this->assertNotSame($firstImage, $announcement->image);
-        Storage::disk('public')->assertMissing($firstImage);
-        Storage::disk('public')->assertExists($announcement->image);
+        $this->assertSupabaseFileDeleted($firstImage);
+        $this->assertSupabaseFileUploaded($announcement->image);
         $secondImage = $announcement->image;
 
         $this->actingAs($editor)
@@ -432,7 +433,7 @@ class AdminNewsTest extends TestCase
 
         $announcement->refresh();
         $this->assertNull($announcement->image);
-        Storage::disk('public')->assertMissing($secondImage);
+        $this->assertSupabaseFileDeleted($secondImage);
         $this->assertDatabaseHas('announcements', ['id' => $announcement->id]);
 
         $this->actingAs($editor)
@@ -449,12 +450,12 @@ class AdminNewsTest extends TestCase
             ->assertRedirect(route('admin.news.index'));
 
         $this->assertDatabaseMissing('announcements', ['id' => $announcement->id]);
-        Storage::disk('public')->assertMissing($thirdImage);
+        $this->assertSupabaseFileDeleted($thirdImage);
     }
 
     public function test_berita_dan_pengumuman_draf_tidak_tampil_di_beranda_publik(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
 
         News::query()->create([
             'title' => 'Berita Draf Internal',

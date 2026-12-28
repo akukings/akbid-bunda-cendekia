@@ -12,7 +12,7 @@ class HomeTest extends TestCase
 
     public function test_beranda_menampilkan_seluruh_bagian_portal(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
 
         $response = $this->get('/');
 
@@ -31,7 +31,7 @@ class HomeTest extends TestCase
 
     public function test_beranda_menampilkan_konten_kartu_program_studi_dari_database(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
 
         \App\Models\StudyProgram::query()->firstOrFail()->update([
             'program_label' => 'Program Studi Terakreditasi',
@@ -59,9 +59,18 @@ class HomeTest extends TestCase
         $response->assertSee('Mitra Praktik Baru');
     }
 
+    public function test_beranda_tetap_tampil_saat_konten_database_masih_kosong(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertOk();
+        $response->assertSee('Mencetak Bidan Profesional, Hangat, dan Berintegritas');
+        $response->assertSee('Program Studi D-III Kebidanan');
+    }
+
     public function test_beranda_menampilkan_badge_status_yang_sesuai(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
 
         CommunityService::query()->where('code', 'PKM-2026-18')->update(['status' => 'done']);
 

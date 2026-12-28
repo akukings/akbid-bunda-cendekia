@@ -23,11 +23,11 @@ class CommunityServiceController extends Controller
         if ($search !== '') {
             $query->where(function ($builder) use ($search): void {
                 $builder
-                    ->where('title', 'like', "%{$search}%")
-                    ->orWhere('location', 'like', "%{$search}%")
-                    ->orWhere('partner', 'like', "%{$search}%")
-                    ->orWhere('person_in_charge', 'like', "%{$search}%")
-                    ->orWhere('code', 'like', "%{$search}%");
+                    ->whereLike('title', "%{$search}%")
+                    ->orWhereLike('location', "%{$search}%")
+                    ->orWhereLike('partner', "%{$search}%")
+                    ->orWhereLike('person_in_charge', "%{$search}%")
+                    ->orWhereLike('code', "%{$search}%");
             });
         }
 

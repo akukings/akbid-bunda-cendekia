@@ -6,12 +6,12 @@ use App\Models\CampusProfile;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\URL;
+use Tests\Concerns\FakesSupabaseStorage;
 use Tests\TestCase;
 
 class AdminCampusProfileTest extends TestCase
 {
+    use FakesSupabaseStorage;
     use RefreshDatabase;
 
     private function fakePng(string $name = 'direktur.png'): UploadedFile
@@ -46,7 +46,7 @@ class AdminCampusProfileTest extends TestCase
 
     public function test_admin_dapat_melihat_dan_memperbarui_profil_kampus(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
         $admin = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
 
         $this->actingAs($admin)
@@ -101,8 +101,8 @@ class AdminCampusProfileTest extends TestCase
 
     public function test_admin_dapat_mengunggah_mengganti_dan_menghapus_foto_direktur(): void
     {
-        Storage::fake('public');
-        $this->seed();
+        $this->fakeSupabaseStorage();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
         $admin = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
 
         $this->actingAs($admin)
@@ -116,17 +116,11 @@ class AdminCampusProfileTest extends TestCase
         $firstPhoto = $profile->director_photo;
 
         $this->assertStringStartsWith('campus-profile/', $firstPhoto);
-        Storage::disk('public')->assertExists($firstPhoto);
+        $this->assertSupabaseFileUploaded($firstPhoto);
         $this->assertTrue($profile->hasUploadedDirectorPhoto());
 
-        URL::forceRootUrl('http://localhost/akbid-bunda-cendekia/public');
-        $this->assertSame(
-            'http://localhost/akbid-bunda-cendekia/public/storage/'.$firstPhoto,
-            $profile->director_photo_url,
-        );
-        URL::forceRootUrl(null);
-
-        $expectedPhotoUrl = asset('storage/'.$firstPhoto);
+        $expectedPhotoUrl = $this->supabasePublicUrl($firstPhoto);
+        $this->assertSame($expectedPhotoUrl, $profile->director_photo_url);
 
         $this->get('/')
             ->assertOk()
@@ -148,8 +142,8 @@ class AdminCampusProfileTest extends TestCase
         $secondPhoto = $profile->director_photo;
 
         $this->assertNotSame($firstPhoto, $secondPhoto);
-        Storage::disk('public')->assertMissing($firstPhoto);
-        Storage::disk('public')->assertExists($secondPhoto);
+        $this->assertSupabaseFileDeleted($firstPhoto);
+        $this->assertSupabaseFileUploaded($secondPhoto);
 
         $this->actingAs($admin)
             ->put('/admin/campus-profile', $this->validPayload([
@@ -160,7 +154,7 @@ class AdminCampusProfileTest extends TestCase
         $profile->refresh();
         $this->assertNull($profile->director_photo);
         $this->assertFalse($profile->hasUploadedDirectorPhoto());
-        Storage::disk('public')->assertMissing($secondPhoto);
+        $this->assertSupabaseFileDeleted($secondPhoto);
         $this->assertStringEndsWith('images/direktur_potret.jpg', $profile->director_photo_url);
     }
 

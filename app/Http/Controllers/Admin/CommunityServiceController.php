@@ -6,13 +6,15 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\StoreCommunityServiceRequest;
 use App\Http\Requests\Admin\UpdateCommunityServiceRequest;
 use App\Models\CommunityService;
+use App\Support\SupabaseStorage;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class CommunityServiceController extends Controller
 {
+    public function __construct(private readonly SupabaseStorage $storage) {}
+
     public function index(Request $request): View
     {
         $search = trim((string) $request->query('q', ''));
@@ -27,10 +29,10 @@ class CommunityServiceController extends Controller
         if ($search !== '') {
             $query->where(function ($builder) use ($search): void {
                 $builder
-                    ->where('code', 'like', "%{$search}%")
-                    ->orWhere('title', 'like', "%{$search}%")
-                    ->orWhere('location', 'like', "%{$search}%")
-                    ->orWhere('person_in_charge', 'like', "%{$search}%");
+                    ->whereLike('code', "%{$search}%")
+                    ->orWhereLike('title', "%{$search}%")
+                    ->orWhereLike('location', "%{$search}%")
+                    ->orWhereLike('person_in_charge', "%{$search}%");
             });
         }
 
@@ -81,7 +83,7 @@ class CommunityServiceController extends Controller
         }
 
         if ($request->hasFile('image')) {
-            $data['image'] = $request->file('image')->store('community-services', 'public');
+            $data['image'] = $this->storage->upload($request->file('image'), 'community-services');
         }
 
         $service = CommunityService::query()->create($data);
@@ -116,13 +118,13 @@ class CommunityServiceController extends Controller
 
         if ($request->hasFile('image')) {
             $oldImage = $communityService->image;
-            $data['image'] = $request->file('image')->store('community-services', 'public');
+            $data['image'] = $this->storage->upload($request->file('image'), 'community-services');
 
             if ($communityService->hasUploadedImage() && $oldImage) {
-                Storage::disk('public')->delete($oldImage);
+                $this->storage->delete($oldImage);
             }
         } elseif ($removeImage && $communityService->hasUploadedImage() && $communityService->image) {
-            Storage::disk('public')->delete($communityService->image);
+            $this->storage->delete($communityService->image);
             $data['image'] = null;
         }
 
@@ -138,7 +140,7 @@ class CommunityServiceController extends Controller
         $title = $communityService->title;
 
         if ($communityService->hasUploadedImage() && $communityService->image) {
-            Storage::disk('public')->delete($communityService->image);
+            $this->storage->delete($communityService->image);
         }
 
         $communityService->delete();

@@ -14,7 +14,7 @@ class NewsAnnouncementPageTest extends TestCase
 
     public function test_beranda_menautkan_kartu_berita_dan_pengumuman_ke_halaman_detail(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
 
         $news = News::query()->where('status', 'published')->firstOrFail();
         $announcement = Announcement::query()->where('status', 'published')->firstOrFail();
@@ -29,7 +29,7 @@ class NewsAnnouncementPageTest extends TestCase
 
     public function test_daftar_berita_berpaginasi_bisa_dicari_dan_difilter(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
         $author = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
 
         for ($i = 1; $i <= 5; $i++) {
@@ -72,7 +72,7 @@ class NewsAnnouncementPageTest extends TestCase
 
     public function test_daftar_pengumuman_berpaginasi_bisa_dicari_dan_difilter(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
 
         $this->get('/pengumuman')
             ->assertOk()
@@ -95,7 +95,7 @@ class NewsAnnouncementPageTest extends TestCase
 
     public function test_halaman_detail_berita_menampilkan_isi_lengkap_dan_menolak_draf(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
         $author = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
 
         $news = News::query()->where('title', 'Tingkat Kelulusan Uji Kompetensi Bidan Mencapai 98,4%')->firstOrFail();
@@ -139,7 +139,7 @@ class NewsAnnouncementPageTest extends TestCase
 
     public function test_halaman_detail_pengumuman_menampilkan_isi_lengkap_dan_menolak_draf(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
 
         $announcement = Announcement::query()
             ->where('title', 'Jadwal Pengisian KRS Semester Ganjil 2026/2027')

@@ -24,7 +24,7 @@ class AuthTest extends TestCase
 
     public function test_admin_dan_editor_dapat_masuk_ke_panel_admin(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
 
         $this->post('/login', [
             'email' => 'lppm@bundacendekia.ac.id',
@@ -48,7 +48,7 @@ class AuthTest extends TestCase
 
     public function test_login_ditolak_bila_kata_sandi_salah_atau_isian_tidak_valid(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
 
         $this->from('/login')
             ->post('/login', [

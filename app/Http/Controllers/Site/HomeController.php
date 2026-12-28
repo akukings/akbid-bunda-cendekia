@@ -15,7 +15,14 @@ class HomeController extends Controller
 {
     public function index(): View
     {
-        $profile = CampusProfile::query()->firstOrFail();
+        $profile = CampusProfile::query()->first() ?? new CampusProfile([
+            'director_name' => 'Dr. Hj. Ratna Kusumawardani, S.SiT., M.Keb.',
+            'director_role' => 'Direktur Akademi Kebidanan Bunda Cendekia',
+            'address' => 'Jl. Pendidikan Kesehatan No. 45, Sleman, Daerah Istimewa Yogyakarta 55281',
+            'phone' => '(0274) 558-2190',
+            'email' => 'info@bundacendekia.ac.id',
+            'office_hours' => 'Senin–Jumat, 08.00–16.00 WIB',
+        ]);
 
         $news = News::query()
             ->published()

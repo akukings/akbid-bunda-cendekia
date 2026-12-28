@@ -6,11 +6,12 @@ use App\Models\Facility;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Storage;
+use Tests\Concerns\FakesSupabaseStorage;
 use Tests\TestCase;
 
 class AdminFacilityTest extends TestCase
 {
+    use FakesSupabaseStorage;
     use RefreshDatabase;
 
     private function fakePng(string $name = 'fasilitas.png'): UploadedFile
@@ -36,7 +37,7 @@ class AdminFacilityTest extends TestCase
 
     public function test_admin_dapat_melihat_grid_fasilitas_dan_form_tambah(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
         $admin = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
 
         $this->actingAs($admin)
@@ -60,7 +61,7 @@ class AdminFacilityTest extends TestCase
 
     public function test_admin_dapat_membuat_mengubah_menghapus_fasilitas_dengan_upload_gambar(): void
     {
-        Storage::fake('public');
+        $this->fakeSupabaseStorage();
         $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
 
         $this->actingAs($admin)
@@ -72,7 +73,7 @@ class AdminFacilityTest extends TestCase
         $this->assertSame('LAB-02', $facility->code);
         $this->assertSame(24, $facility->capacity);
         $this->assertStringStartsWith('facilities/', $facility->image);
-        Storage::disk('public')->assertExists($facility->image);
+        $this->assertSupabaseFileUploaded($facility->image);
 
         $firstImage = $facility->image;
 
@@ -96,8 +97,8 @@ class AdminFacilityTest extends TestCase
         $this->assertSame('Laboratorium OSCE Terpadu', $facility->name);
         $this->assertSame('calibration', $facility->status);
         $this->assertSame(30, $facility->capacity);
-        Storage::disk('public')->assertMissing($firstImage);
-        Storage::disk('public')->assertExists($facility->image);
+        $this->assertSupabaseFileDeleted($firstImage);
+        $this->assertSupabaseFileUploaded($facility->image);
 
         $secondImage = $facility->image;
 
@@ -107,12 +108,12 @@ class AdminFacilityTest extends TestCase
             ->assertSessionHas('success');
 
         $this->assertDatabaseMissing('facilities', ['id' => $facility->id]);
-        Storage::disk('public')->assertMissing($secondImage);
+        $this->assertSupabaseFileDeleted($secondImage);
     }
 
     public function test_validasi_server_fasilitas_termasuk_kode_unik(): void
     {
-        $this->seed();
+        $this->seed(\Database\Seeders\DemoContentSeeder::class);
         $admin = User::query()->where('role', User::ROLE_ADMIN)->firstOrFail();
 
         $this->actingAs($admin)

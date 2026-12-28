@@ -25,8 +25,8 @@ class AnnouncementController extends Controller
         if ($search !== '') {
             $query->where(function (Builder $builder) use ($search): void {
                 $builder
-                    ->where('title', 'like', "%{$search}%")
-                    ->orWhere('body', 'like', "%{$search}%");
+                    ->whereLike('title', "%{$search}%")
+                    ->orWhereLike('body', "%{$search}%");
             });
         }
 

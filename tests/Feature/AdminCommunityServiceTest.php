@@ -6,11 +6,12 @@ use App\Models\CommunityService;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Storage;
+use Tests\Concerns\FakesSupabaseStorage;
 use Tests\TestCase;
 
 class AdminCommunityServiceTest extends TestCase
 {
+    use FakesSupabaseStorage;
     use RefreshDatabase;
 
     private function fakePng(string $name = 'dokumentasi.png'): UploadedFile
@@ -121,7 +122,7 @@ class AdminCommunityServiceTest extends TestCase
 
     public function test_upload_gambar_dan_penggantian_serta_penghapusan_berkas_lama(): void
     {
-        Storage::fake('public');
+        $this->fakeSupabaseStorage();
         $editor = User::factory()->create(['role' => User::ROLE_EDITOR]);
 
         $this->actingAs($editor)
@@ -135,7 +136,7 @@ class AdminCommunityServiceTest extends TestCase
 
         $this->assertNotNull($firstImage);
         $this->assertStringStartsWith('community-services/', $firstImage);
-        Storage::disk('public')->assertExists($firstImage);
+        $this->assertSupabaseFileUploaded($firstImage);
 
         $this->actingAs($editor)
             ->get('/admin/community-services/'.$service->id.'/edit')
@@ -158,8 +159,8 @@ class AdminCommunityServiceTest extends TestCase
         $this->assertNotSame($firstImage, $secondImage);
         $this->assertSame('done', $service->status);
         $this->assertSame('penyuluhan-kesehatan-gigi-ibu-hamil-revisi', $service->slug);
-        Storage::disk('public')->assertMissing($firstImage);
-        Storage::disk('public')->assertExists($secondImage);
+        $this->assertSupabaseFileDeleted($firstImage);
+        $this->assertSupabaseFileUploaded($secondImage);
 
         $this->actingAs($editor)
             ->delete('/admin/community-services/'.$service->id)
@@ -167,7 +168,7 @@ class AdminCommunityServiceTest extends TestCase
             ->assertSessionHas('success');
 
         $this->assertDatabaseMissing('community_services', ['id' => $service->id]);
-        Storage::disk('public')->assertMissing($secondImage);
+        $this->assertSupabaseFileDeleted($secondImage);
     }
 
     public function test_role_selain_admin_dan_editor_mendapat_403(): void
