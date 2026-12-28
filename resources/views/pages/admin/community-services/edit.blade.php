@@ -42,7 +42,7 @@
             <form method="POST" action="{{ route('admin.community-services.destroy', $service) }}" onsubmit="return confirm('Hapus kegiatan ini? Tindakan ini tidak dapat dibatalkan.')" class="shrink-0">
                 @csrf
                 @method('DELETE')
-                <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-[8px] border border-error/30 bg-error-container px-4 py-2 font-label text-label-md text-on-error-container transition-opacity duration-150 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error lg:w-auto">
+                <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-[8px] border border-error/30 bg-error-container px-4 py-2 font-label text-label-md text-on-error-container transition-opacity duration-150 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error lg:w-auto cursor-pointer">
                     <x-icon name="delete" class="text-[18px]" />
                     <span>Hapus Kegiatan</span>
                 </button>

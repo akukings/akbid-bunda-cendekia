@@ -105,7 +105,7 @@
                             <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant">Kategori</th>
                             <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant">Tanggal Terbit</th>
                             <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant">Status</th>
-                            <th scope="col" class="px-6 py-3.5 text-right font-label text-label-md text-on-surface-variant">Aksi</th>
+                            <th scope="col" class="px-6 py-3.5 text-center font-label text-label-md text-on-surface-variant">Aksi</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-outline-variant">
@@ -146,7 +146,7 @@
                                         <form method="POST" action="{{ $article['destroy_url'] }}" onsubmit="return confirm('Hapus artikel ini? Tindakan ini tidak dapat dibatalkan.')">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" aria-label="Hapus artikel {{ $article['title'] }}" title="Hapus artikel" class="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-outline-variant text-error transition-colors duration-150 hover:bg-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">
+                                            <button type="submit" aria-label="Hapus artikel {{ $article['title'] }}" title="Hapus artikel" class="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-outline-variant text-error transition-colors duration-150 hover:bg-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error cursor-pointer">
                                                 <x-icon name="delete" class="text-[16px]" />
                                             </button>
                                         </form>
@@ -191,7 +191,7 @@
                                 <form method="POST" action="{{ $article['destroy_url'] }}" onsubmit="return confirm('Hapus artikel ini? Tindakan ini tidak dapat dibatalkan.')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="rounded-sm font-label text-label-md text-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">Hapus</button>
+                                    <button type="submit" class="rounded-sm font-label text-label-md text-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error cursor-pointer">Hapus</button>
                                 </form>
                             </div>
                         </div>

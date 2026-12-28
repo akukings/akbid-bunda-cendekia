@@ -18,10 +18,10 @@
                 <p class="font-body text-body-md text-on-surface-variant">Perbarui sambutan direktur, visi, misi, dan informasi kontak resmi kampus untuk portal publik.</p>
             </div>
             <div class="flex shrink-0 items-center gap-3">
-                <a href="{{ route('home') }}" class="inline-flex items-center justify-center rounded-[8px] border border-outline-variant bg-surface-container-lowest px-4 py-2.5 font-label text-label-lg text-primary transition-colors duration-150 hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                <a href="{{ route('home') }}" class="inline-flex items-center justify-center rounded-[8px] border border-outline-variant bg-surface-container-lowest px-4 py-2.5 font-label text-label-lg text-primary transition-colors duration-150 hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 cursor-pointer">
                     Lihat Halaman Publik
                 </a>
-                <button type="submit" form="campus-profile-form" class="inline-flex items-center justify-center gap-2 rounded-[8px] bg-primary px-5 py-2.5 font-label text-label-lg text-on-primary transition-colors duration-150 hover:bg-primary/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                <button type="submit" form="campus-profile-form" class="inline-flex items-center justify-center gap-2 rounded-[8px] bg-primary px-5 py-2.5 font-label text-label-lg text-on-primary transition-colors duration-150 hover:bg-primary/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 cursor-pointer">
                     <x-icon name="save" class="text-[18px]" />
                     <span>Simpan Perubahan</span>
                 </button>
@@ -106,10 +106,10 @@
                             <template x-if="!preview && existing && !removeExisting"><img :src="existing" alt="Foto hero saat ini" class="h-full w-full object-cover"></template>
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
-                            <button type="button" x-show="preview || (existing && !removeExisting)" @click="startAdjust()" class="inline-flex w-fit items-center gap-1.5 rounded-[8px] border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-label text-label-md text-primary hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                            <button type="button" x-show="preview || (existing && !removeExisting)" @click="startAdjust()" class="inline-flex w-fit items-center gap-1.5 rounded-[8px] border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-label text-label-md text-primary hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
                                 <x-icon name="crop" class="text-[16px]" /><span x-text="preview ? 'Sesuaikan Lagi' : 'Sesuaikan Foto Saat Ini'">Sesuaikan Foto</span>
                             </button>
-                            <button type="button" x-show="preview" x-cloak @click="clearSelection()" class="inline-flex w-fit items-center gap-1.5 rounded-[8px] border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-label text-label-md text-on-surface-variant hover:border-error hover:text-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">
+                            <button type="button" x-show="preview" x-cloak @click="clearSelection()" class="inline-flex w-fit items-center gap-1.5 rounded-[8px] border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-label text-label-md text-on-surface-variant hover:border-error hover:text-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error cursor-pointer">
                                 <x-icon name="close" class="text-[16px]" /><span>Batalkan pilihan foto</span>
                             </button>
                             @if ($profile->hasUploadedHeroImage())
@@ -222,7 +222,7 @@
                                     type="button"
                                     x-show="preview || existing"
                                     @click="startAdjust()"
-                                    class="inline-flex w-fit items-center gap-1.5 rounded-[8px] border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-label text-label-md text-primary transition-colors duration-150 hover:border-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                    class="inline-flex w-fit items-center gap-1.5 rounded-[8px] border border-outline-variant bg-surface-container-lowest px-3 py-1.5 font-label text-label-md text-primary transition-colors duration-150 hover:border-primary hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
                                 >
                                     <x-icon name="crop" class="text-[16px]" />
                                     <span x-text="preview ? 'Sesuaikan Lagi' : 'Sesuaikan Foto Saat Ini'">Sesuaikan Foto</span>
@@ -510,7 +510,7 @@
             <button
                 type="submit"
                 :disabled="submitting"
-                class="inline-flex w-full items-center justify-center gap-2 rounded-[8px] bg-primary px-5 py-2.5 font-label text-label-lg text-on-primary transition-colors duration-150 hover:bg-primary/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-70 lg:hidden"
+                class="inline-flex w-full items-center justify-center gap-2 rounded-[8px] bg-primary px-5 py-2.5 font-label text-label-lg text-on-primary transition-colors duration-150 hover:bg-primary/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-70 lg:hidden cursor-pointer"
             >
                 <x-icon name="save" class="text-[18px]" />
                 <span x-text="submitting ? 'Menyimpan...' : 'Simpan Perubahan'">Simpan Perubahan</span>

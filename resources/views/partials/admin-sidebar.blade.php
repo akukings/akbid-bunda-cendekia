@@ -38,7 +38,7 @@
 
         <form method="POST" action="{{ route('logout') }}">
             @csrf
-            <button type="submit" class="flex w-full items-center gap-3 rounded-[8px] px-3.5 py-2 text-left font-label text-label-md text-error transition-colors duration-150 hover:bg-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">
+            <button type="submit" class="flex w-full items-center gap-3 rounded-[8px] px-3.5 py-2 text-left font-label text-label-md text-error transition-colors duration-150 hover:bg-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error cursor-pointer">
                 <x-icon name="logout" class="text-[18px]" />
                 <span>Keluar</span>
             </button>

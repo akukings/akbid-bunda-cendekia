@@ -192,8 +192,8 @@
                                     aria-label="Tampilkan kata sandi"
                                     class="absolute right-3 rounded-sm text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                                 >
-                                    <x-icon name="visibility" x-show="!showPassword" class="text-[18px]" />
-                                    <x-icon name="visibility_off" x-show="showPassword" x-cloak class="text-[18px]" />
+                                    <x-icon name="visibility" x-show="!showPassword" class="text-[18px] cursor-pointer" />
+                                    <x-icon name="visibility_off" x-show="showPassword" x-cloak class="text-[18px] cursor-pointer" />
                                 </button>
                             </div>
                         </label>
@@ -203,7 +203,7 @@
                                 <input type="checkbox" name="remember" value="1" @checked(old('remember')) class="h-4 w-4 rounded border-outline-variant accent-primary focus:ring-primary">
                                 <span class="font-body text-body-md text-on-surface-variant">Ingat sesi saya</span>
                             </label>
-                            <button type="button" @click="showForgot = !showForgot; resetSent = false" class="rounded-sm font-label text-label-md text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                            <button type="button" @click="showForgot = !showForgot; resetSent = false" class="rounded-sm font-label text-label-md text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
                                 Lupa kata sandi?
                             </button>
                         </div>
@@ -211,7 +211,7 @@
                         <button
                             type="submit"
                             :disabled="submitting"
-                            class="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-[8px] bg-primary px-5 py-3 font-label text-label-lg text-on-primary transition-colors duration-150 hover:bg-primary/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-70"
+                            class="mt-1 inline-flex w-full items-center justify-center gap-2 rounded-[8px] bg-primary px-5 py-3 font-label text-label-lg text-on-primary transition-colors duration-150 hover:bg-primary/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:cursor-wait disabled:opacity-70 cursor-pointer"
                         >
                             <x-icon name="login" class="text-[18px]" />
                             <span x-text="submitting ? 'Memproses...' : 'Masuk ke Panel Admin'">Masuk ke Panel Admin</span>
@@ -221,7 +221,7 @@
                     <div x-show="showForgot" x-cloak x-transition.origin.top.duration.200ms class="flex flex-col gap-2.5 rounded-lg border border-outline-variant bg-surface-container-low p-4">
                         <div class="flex items-center justify-between gap-2">
                             <span class="font-label text-label-lg text-on-surface">Atur Ulang Kata Sandi</span>
-                            <button type="button" @click="showForgot = false" aria-label="Tutup panel lupa kata sandi" class="rounded-sm text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                            <button type="button" @click="showForgot = false" aria-label="Tutup panel lupa kata sandi" class="rounded-sm text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
                                 <x-icon name="close" class="text-[18px]" />
                             </button>
                         </div>
@@ -230,7 +230,7 @@
                         </p>
                         <form class="flex items-center gap-2" @submit.prevent="resetSent = true">
                             <input type="email" required placeholder="nama@bundacendekia.ac.id" aria-label="Email institusi untuk pemulihan kata sandi" class="min-w-0 flex-1 rounded-[8px] border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
-                            <button type="submit" class="shrink-0 rounded-[8px] bg-secondary px-3.5 py-2 font-label text-label-md text-on-secondary transition-colors duration-150 hover:bg-secondary/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2">
+                            <button type="submit" class="shrink-0 rounded-[8px] bg-secondary px-3.5 py-2 font-label text-label-md text-on-secondary transition-colors duration-150 hover:bg-secondary/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 cursor-pointer">
                                 Kirim
                             </button>
                         </form>

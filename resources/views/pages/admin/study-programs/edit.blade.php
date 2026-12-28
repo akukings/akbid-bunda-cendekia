@@ -82,7 +82,7 @@
                 <a href="{{ route('home') }}#program-studi" class="inline-flex items-center justify-center rounded-[8px] border border-outline-variant bg-surface-container-lowest px-4 py-2.5 font-label text-label-lg text-primary transition-colors duration-150 hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
                     Lihat Halaman Publik
                 </a>
-                <button type="submit" form="study-program-form" class="inline-flex items-center justify-center gap-2 rounded-[8px] bg-primary px-5 py-2.5 font-label text-label-lg text-on-primary transition-colors duration-150 hover:bg-primary/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+                <button type="submit" form="study-program-form" class="inline-flex items-center justify-center gap-2 rounded-[8px] bg-primary px-5 py-2.5 font-label text-label-lg text-on-primary transition-colors duration-150 hover:bg-primary/95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 cursor-pointer">
                     <x-icon name="save" class="text-[18px]" />
                     <span>Simpan Perubahan</span>
                 </button>
@@ -163,7 +163,7 @@
                 <button
                     type="button"
                     @click="showCreate()"
-                    class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[8px] border border-primary bg-surface-container-lowest px-4 py-2 font-label text-label-md text-primary transition-colors duration-150 hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                    class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-[8px] border border-primary bg-surface-container-lowest px-4 py-2 font-label text-label-md text-primary transition-colors duration-150 hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 cursor-pointer"
                 >
                     <x-icon name="add" class="text-[18px]" />
                     <span>Tambah Mata Kuliah</span>
@@ -291,7 +291,7 @@
             <form method="POST" action="{{ route('admin.study-programs.destroy', $program) }}" onsubmit="return confirm('Hapus program studi ini beserta seluruh mata kuliahnya? Tindakan ini tidak dapat dibatalkan.')" class="shrink-0">
                 @csrf
                 @method('DELETE')
-                <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-[8px] border border-error/30 bg-error-container px-4 py-2 font-label text-label-md text-on-error-container transition-opacity duration-150 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error lg:w-auto">
+                <button type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-[8px] border border-error/30 bg-error-container px-4 py-2 font-label text-label-md text-on-error-container transition-opacity duration-150 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error lg:w-auto cursor-pointer">
                     <x-icon name="delete" class="text-[18px]" />
                     <span>Hapus Program Studi</span>
                 </button>

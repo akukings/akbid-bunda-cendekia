@@ -125,7 +125,7 @@
                                         <form method="POST" action="{{ route('admin.community-services.destroy', $service) }}" onsubmit="return confirm('Hapus kegiatan ini? Tindakan ini tidak dapat dibatalkan.')">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" aria-label="Hapus kegiatan {{ $service->title }}" title="Hapus kegiatan" class="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-outline-variant text-error transition-colors duration-150 hover:bg-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">
+                                            <button type="submit" aria-label="Hapus kegiatan {{ $service->title }}" title="Hapus kegiatan" class="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-outline-variant text-error transition-colors duration-150 hover:bg-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error cursor-pointer">
                                                 <x-icon name="delete" class="text-[16px]" />
                                             </button>
                                         </form>
