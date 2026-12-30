@@ -260,7 +260,7 @@
                             <form method="POST" action="{{ route('admin.study-programs.courses.destroy', [$program, $course]) }}" onsubmit="return confirm('Hapus mata kuliah ini? Tindakan ini tidak dapat dibatalkan.')">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="rounded-[8px] bg-error-container px-3 py-1.5 font-label text-label-md text-on-error-container transition-opacity duration-150 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error cursor-pointer">
+                                <button type="submit" class="rounded-[8px] border border-outline-variant bg-error-container px-3 py-1.5 font-label text-label-md text-on-error-container transition-opacity duration-150 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error cursor-pointer">
                                     Hapus
                                 </button>
                             </form>
