@@ -191,18 +191,22 @@
                                 <td class="whitespace-nowrap px-4 py-4 font-body text-body-md text-on-surface-variant">Semester {{ $course->semester }}</td>
                                 <td class="whitespace-nowrap px-4 py-4 font-mono text-mono-sm text-on-surface">{{ $course->credit_label }}</td>
                                 <td class="px-6 py-4 text-right">
-                                    <div class="inline-flex items-center gap-3">
+                                    <div class="inline-flex items-center gap-1.5">
                                         <button
                                             type="button"
                                             @click='showEdit(@json($courseEditData))'
-                                            class="rounded-sm font-label text-label-md text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                            aria-label="Ubah mata kuliah {{ $course->name }}"
+                                            title="Ubah mata kuliah"
+                                            class="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-outline-variant text-on-surface-variant transition-colors duration-150 hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
                                         >
-                                            Ubah
+                                            <x-icon name="edit" class="text-[16px]" />
                                         </button>
                                         <form method="POST" action="{{ route('admin.study-programs.courses.destroy', [$program, $course]) }}" onsubmit="return confirm('Hapus mata kuliah ini? Tindakan ini tidak dapat dibatalkan.')">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="rounded-sm font-label text-label-md text-error hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">Hapus</button>
+                                            <button type="submit" aria-label="Hapus mata kuliah {{ $course->name }}" title="Hapus mata kuliah" class="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-outline-variant text-error transition-colors duration-150 hover:bg-error-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error cursor-pointer">
+                                                <x-icon name="delete" class="text-[16px]" />
+                                            </button>
                                         </form>
                                     </div>
                                 </td>
@@ -245,18 +249,20 @@
                         </div>
                         <h3 class="font-label text-label-lg text-on-surface">{{ $course->name }}</h3>
                         <p class="font-body text-body-md text-on-surface-variant">Semester {{ $course->semester }}</p>
-                        <div class="flex items-center justify-end gap-3 border-t border-outline-variant pt-2.5">
+                        <div class="flex flex-wrap items-center justify-end gap-2 border-t border-outline-variant pt-3">
                             <button
                                 type="button"
                                 @click='showEdit(@json($courseEditData))'
-                                class="rounded-sm font-label text-label-md text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                                class="rounded-[8px] border border-outline-variant px-3 py-1.5 font-label text-label-md text-primary transition-colors duration-150 hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer"
                             >
-                                Ubah
+                                Edit
                             </button>
                             <form method="POST" action="{{ route('admin.study-programs.courses.destroy', [$program, $course]) }}" onsubmit="return confirm('Hapus mata kuliah ini? Tindakan ini tidak dapat dibatalkan.')">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="rounded-sm font-label text-label-md text-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">Hapus</button>
+                                <button type="submit" class="rounded-[8px] bg-error-container px-3 py-1.5 font-label text-label-md text-on-error-container transition-opacity duration-150 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error cursor-pointer">
+                                    Hapus
+                                </button>
                             </form>
                         </div>
                     </article>

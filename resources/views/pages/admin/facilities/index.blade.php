@@ -58,13 +58,24 @@
                                 <p class="font-body text-body-md text-on-surface-variant">{{ $facility->description }}</p>
                             </div>
                         </div>
-                        <div class="flex items-center justify-between gap-2 border-t border-outline-variant bg-surface-container-low px-4 py-3 lg:px-6">
+                        <div class="flex flex-col gap-3 border-t border-outline-variant bg-surface-container-low px-4 py-3 lg:flex-row lg:items-center lg:justify-between lg:px-6">
                             @if ($facility->capacity !== null)
                                 <span class="font-label text-label-md text-on-surface-variant tabular-nums">Kapasitas: {{ $facility->capacity }} Mahasiswa</span>
                             @else
                                 <span class="font-label text-label-md text-on-surface-variant">Kapasitas belum diisi</span>
                             @endif
-                            <a href="{{ route('admin.facilities.edit', $facility) }}" class="shrink-0 rounded-sm font-label text-label-md text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Edit Data</a>
+                            <div class="flex flex-wrap items-center justify-end gap-2">
+                                <a href="{{ route('admin.facilities.edit', $facility) }}" class="rounded-[8px] border border-outline-variant px-3 py-1.5 font-label text-label-md text-primary transition-colors duration-150 hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                    Edit
+                                </a>
+                                <form method="POST" action="{{ route('admin.facilities.destroy', $facility) }}" onsubmit="return confirm('Hapus fasilitas ini? Tindakan ini tidak dapat dibatalkan.')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="rounded-[8px] bg-error-container px-3 py-1.5 font-label text-label-md text-on-error-container transition-opacity duration-150 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error cursor-pointer">
+                                        Hapus
+                                    </button>
+                                </form>
+                            </div>
                         </div>
                     </article>
                 @endforeach

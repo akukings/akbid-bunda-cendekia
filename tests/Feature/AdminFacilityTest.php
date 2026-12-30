@@ -50,7 +50,8 @@ class AdminFacilityTest extends TestCase
             ->assertSee('Siap Pakai')
             ->assertSee('Kalibrasi Alat')
             ->assertSee('Kapasitas: 24 Mahasiswa')
-            ->assertSee('Edit Data')
+            ->assertSee('Edit')
+            ->assertSee('Hapus')
             ->assertViewHas('facilities', fn ($facilities): bool => $facilities->total() === 3);
 
         $this->actingAs($admin)

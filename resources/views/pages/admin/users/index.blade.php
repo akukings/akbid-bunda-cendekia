@@ -156,18 +156,20 @@
                             </div>
                             <span class="inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2.5 py-0.5 font-label text-label-sm {{ $user->role_badge_class }}">{{ $user->role_label }}</span>
                         </div>
-                        <div class="flex items-center justify-between gap-2 border-t border-outline-variant pt-2.5">
-                            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">{{ $user->created_at?->translatedFormat('d M Y') ?? '—' }}</span>
-                            <div class="flex items-center gap-3">
-                                <a href="{{ route('admin.users.edit', $user) }}" class="rounded-sm font-label text-label-md text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Edit</a>
-                                @if (! $user->is($currentUser))
-                                    <form method="POST" action="{{ route('admin.users.destroy', $user) }}" onsubmit="return confirm('Hapus pengguna ini? Tindakan ini tidak dapat dibatalkan.')">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="rounded-sm font-label text-label-md text-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error">Hapus</button>
-                                    </form>
-                                @endif
-                            </div>
+                        <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums">{{ $user->created_at?->translatedFormat('d M Y') ?? '—' }}</p>
+                        <div class="flex flex-wrap items-center justify-end gap-2 border-t border-outline-variant pt-3">
+                            <a href="{{ route('admin.users.edit', $user) }}" class="rounded-[8px] border border-outline-variant px-3 py-1.5 font-label text-label-md text-primary transition-colors duration-150 hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                Edit
+                            </a>
+                            @if (! $user->is($currentUser))
+                                <form method="POST" action="{{ route('admin.users.destroy', $user) }}" onsubmit="return confirm('Hapus pengguna ini? Tindakan ini tidak dapat dibatalkan.')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="rounded-[8px] bg-error-container px-3 py-1.5 font-label text-label-md text-on-error-container transition-opacity duration-150 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error cursor-pointer">
+                                        Hapus
+                                    </button>
+                                </form>
+                            @endif
                         </div>
                     </article>
                 @empty

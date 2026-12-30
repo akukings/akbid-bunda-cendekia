@@ -135,7 +135,7 @@
                                 <td class="px-6 py-4 text-right">
                                     <div class="inline-flex items-center gap-1.5">
                                         @if (! empty($article['view_url']))
-                                            <a href="{{ $article['view_url'] }}" target="_blank" rel="noopener" aria-label="Lihat artikel {{ $article['title'] }} di portal publik" title="Lihat di portal publik" class="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-outline-variant text-primary transition-colors duration-150 hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                            <a href="{{ $article['view_url'] }}" target="_blank" rel="noopener" aria-label="Lihat artikel {{ $article['title'] }} di portal publik" title="Lihat di portal publik" class="inline-flex h-8 w-8 items-center justify-center rounded-[8px] border border-outline-variant text-on-surface-variant transition-colors duration-150 hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
                                                 <x-icon name="open_in_new" class="text-[16px]" />
                                             </a>
                                         @endif
@@ -173,26 +173,29 @@
             {{-- Kartu mobile --}}
             <div class="flex flex-col gap-3 p-4 lg:hidden">
                 @forelse ($articles as $article)
-                    <article class="flex flex-col gap-2 rounded-lg border border-outline-variant bg-surface-container-lowest p-4">
+                    <article class="flex flex-col gap-3 rounded-lg border border-outline-variant bg-surface-container-lowest p-4">
                         <div class="flex items-center justify-between gap-2">
                             <span class="inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-0.5 font-label text-label-sm {{ $article['category_class'] }}">{{ $article['category_label'] }}</span>
                             <span class="inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-0.5 font-label text-label-sm {{ $article['status_class'] }}">{{ $article['status_label'] }}</span>
                         </div>
                         <a href="{{ $article['edit_url'] }}" class="rounded-sm font-label text-label-lg text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">{{ $article['title'] }}</a>
                         <p class="font-body text-body-md text-on-surface-variant">{{ $article['author'] }} &middot; {{ $article['published_at']?->translatedFormat('d M Y') }}</p>
-                        <div class="flex items-center justify-between gap-2 border-t border-outline-variant pt-2.5">
-                            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">{{ $article['published_at']?->format('d/m/Y') ?? '—' }}</span>
-                            <div class="flex items-center gap-3">
-                                @if (! empty($article['view_url']))
-                                    <a href="{{ $article['view_url'] }}" target="_blank" rel="noopener" class="rounded-sm font-label text-label-md text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Lihat</a>
-                                @endif
-                                <a href="{{ $article['edit_url'] }}" class="rounded-sm font-label text-label-md text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Edit</a>
-                                <form method="POST" action="{{ $article['destroy_url'] }}" onsubmit="return confirm('Hapus artikel ini? Tindakan ini tidak dapat dibatalkan.')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="rounded-sm font-label text-label-md text-error focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error cursor-pointer">Hapus</button>
-                                </form>
-                            </div>
+                        <div class="flex flex-wrap items-center justify-end gap-2 border-t border-outline-variant pt-3">
+                            @if (! empty($article['view_url']))
+                                <a href="{{ $article['view_url'] }}" target="_blank" rel="noopener" class="rounded-[8px] border border-outline-variant px-3 py-1.5 font-label text-label-md text-on-surface-variant transition-colors duration-150 hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                    Lihat
+                                </a>
+                            @endif
+                            <a href="{{ $article['edit_url'] }}" class="rounded-[8px] border border-outline-variant px-3 py-1.5 font-label text-label-md text-primary transition-colors duration-150 hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                                Edit
+                            </a>
+                            <form method="POST" action="{{ $article['destroy_url'] }}" onsubmit="return confirm('Hapus artikel ini? Tindakan ini tidak dapat dibatalkan.')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="rounded-[8px] bg-error-container px-3 py-1.5 font-label text-label-md text-on-error-container transition-opacity duration-150 hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error cursor-pointer">
+                                    Hapus
+                                </button>
+                            </form>
                         </div>
                     </article>
                 @empty
